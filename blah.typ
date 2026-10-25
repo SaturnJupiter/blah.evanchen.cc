@@ -27,9 +27,22 @@
 #pagebreak()
 
 #include "src/vspace.typ"
+#pagebreak()
+
 #include "src/linmap.typ"
+#pagebreak()
+
 #include "src/dets.typ"
+#pagebreak()
+
 #include "src/eigen.typ"
+#pagebreak()
+
 #include "src/echelon.typ"
+#pagebreak()
+
 #include "src/dot.typ"
+#pagebreak()
+
 #include "src/orthog.typ"
+#pagebreak()
