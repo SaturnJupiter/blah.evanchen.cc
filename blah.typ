@@ -25,3 +25,11 @@
 
 #include "src/preface.typ"
 #pagebreak()
+
+#include "src/vspace.typ"
+#include "src/linmap.typ"
+#include "src/dets.typ"
+#include "src/eigen.typ"
+#include "src/echelon.typ"
+#include "src/dot.typ"
+#include "src/orthog.typ"
