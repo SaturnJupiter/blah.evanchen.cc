@@ -26,6 +26,9 @@
 #include "src/preface.typ"
 #pagebreak()
 
+#include "src/orientation.typ"
+#pagebreak()
+
 #include "src/vspace.typ"
 #pagebreak()
 
