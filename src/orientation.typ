@@ -5,11 +5,13 @@
 There are two things that I'd like every student to know
 before diving into the actual math:
 
-1. Most of basic linear algebra is about making "common sense" precise; and
-2. The high-level roadmap of where we're going,
+- (@sec-instincts) Most of basic linear algebra is about making "common sense" precise; and
+- (@sec-roadmap) The high-level roadmap of where we're going,
    and how it's likely to be different from other textbooks you might have seen before.
 
-== [TEXT] Develop instincts, then use them
+In @sec-notation we mention some conventions used in this book.
+
+== [TEXT] Develop instincts, then use them <sec-instincts>
 
 In mathematics, there are some fields such as number theory
 where theorems can be easy to state but nearly impossible to prove.
@@ -115,7 +117,7 @@ But even though your instructor may ask you to prove things,
 or apply vocabulary that is new to you, *you must never lose sight of common sense*.
 Develop instincts, then use them.
 
-== [TEXT] An overview of the landscape
+== [TEXT] An roadmap of the landscape <sec-roadmap>
 
 This book is divided into three phases.
 
@@ -147,3 +149,21 @@ This book is divided into three phases.
   This usually happens earlier in other treatments,
   but we made the intentional decision to postpone the dot product as much as possible
   just to showcase how much we're able to do with ordinary vector spaces in Phases I and II.
+
+== [TEXT] Conventions used in this book <sec-notation>
+
+=== Conventions for variable name
+
+- Vectors will always be denoted by lowercase bold letters.
+  Examples: $bf(v)$ or $bf(w)_3$.
+- Linear maps and matrices will always be denoted by uppercase Roman letters.
+  Examples: $A$, $M$, $T$.
+- Vector spaces and sets are also denoted by uppercase Roman letters, like $V$.
+- Real numbers are denoted by lowercase Roman or Greek letters.
+  Examples: $c$, $n$, $r$, or $lambda$.
+- $RR$, $QQ$, $CC$ denotes the set of real numbers, rational numbers, and complex numbers.
+
+=== Set theory notation
+
+#todo[Explain $in$]
+#todo[Explain set builder notation]

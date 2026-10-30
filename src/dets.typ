@@ -1,6 +1,6 @@
 #import "@local/evan:1.0.0":*
 
-= Determinants
+= Determinants <sec-dets>
 
 The goal of this chapter is to give the basis-free
 definition of the determinant:

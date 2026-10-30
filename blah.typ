@@ -43,6 +43,9 @@
 #include "src/eigen.typ"
 #pagebreak()
 
+#include "src/jordan.typ"
+#pagebreak()
+
 #include "src/echelon.typ"
 #pagebreak()
 
