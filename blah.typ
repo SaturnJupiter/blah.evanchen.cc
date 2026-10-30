@@ -29,12 +29,14 @@
 #include "src/orientation.typ"
 #pagebreak()
 
+#part[Phase I: Vector spaces and linear maps]
 #include "src/vspace.typ"
 #pagebreak()
 
 #include "src/linmap.typ"
 #pagebreak()
 
+#part[Phase II: Properties of linear maps]
 #include "src/dets.typ"
 #pagebreak()
 
@@ -44,6 +46,7 @@
 #include "src/echelon.typ"
 #pagebreak()
 
+#part[Phase III: Normed vector spaces]
 #include "src/dot.typ"
 #pagebreak()
 
