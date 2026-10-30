@@ -18,7 +18,7 @@ and some "geometric" side.
 
 I promised you two definitions right? So here they are.
 
-#definition[
+#definition(title: [Definition: Dot product])[
   Suppose $bf(v) = vec(a_1, dots.v, a_n)$ and $bf(w) = vec(b_1, dots.v, b_n)$ are two vectors in $RR^n$.
 
   The _algebraic definition_ is to take the sum of the component-wise products:
@@ -234,7 +234,7 @@ That works fine, but it's annoying;
 and so we introduce a new word that works in _both_ cases $theta < 90 degree$
 and $theta > 90 degree$:
 
-#definition(title: [Definition of scalar component])[
+#definition(title: [Definition: Scalar component])[
   The *scalar component* of $bf(v)$ in the direction of $bf(w)$ is the number defined by
   $  op("comp")_(bf(w))(bf(v)) := |bf(v)| cos theta = (bf(v) dot bf(w)) / (|bf(w)|). $
 ]
@@ -419,23 +419,23 @@ And so on in $n$ dimensions.
 
 == [EXER] Exercises
 
-#exer[
+#prob[
   In four-dimensional space $RR^4$, the vectors $chevron.l 1,2,3,4 chevron.r$
   and $chevron.l 5,6,7,t chevron.r$ are perpendicular. Compute $t$.
 ] <exer-dot-perp4d>
 
-#exer[
+#prob[
   - Compute the vector projection of $chevron.l 123,456,789 chevron.r$ in the direction of $ee_1$.
   - Compute the scalar component and vector projection of $bf(v) = chevron.l 1,2,3 chevron.r$
     along the direction of $bf(w) = chevron.l -3000, -4000, 0 chevron.r$.
 ] <exer-dot-proj>
 
-#exer[
+#prob[
   Let $bf(w) = chevron.l 3,4 chevron.r$.
   Compute all unit vectors $bf(v)$ in $RR^2$ for which $bf(v) dot bf(w) = 3$.
 ] <exer-dot-reverse>
 
-#exerstar[
+#prob[
   Determine all possible values of $a x + b y + c z$
   over real numbers $a$, $b$, $c$, $x$, $y$, $z$
   satisfying $a^2 + b^2 + c^2 = 2$ and $x^2 + y^2 + z^2 = 5$.

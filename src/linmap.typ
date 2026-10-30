@@ -5,15 +5,15 @@
 Now we're about to see linear maps, the structure preserving maps
 between vector spaces. Can you guess the definition?
 
-== [TEXT] Definition and examples
+== [TEXT] Definition and examples <sec-linmap-def>
 
-#definition[
-  Let $V$ and $W$ be vector spaces over the same field $k$.
+#definition(title: [Definition: Linear map])[
+  Let $V$ and $W$ be vector spaces.
   A *linear map* is a map $T : V -> W$ such that:
   #set enum(numbering: "(i)")
-  + We have $T(v_1 + v_2) = T(v_1) + T(v_2)$
-    for any $v_1, v_2 in V$.
-  + For any $a in k$ and $v in V$, $T(a dot v) = a dot T(v)$.
+  + We have $T(bf(v)_1 + bf(v)_2) = T(bf(v)_1) + T(bf(v)_2)$
+    for any $bf(v)_1, bf(v)_2 in V$.
+  + For any $a in RR$ and $bf(v) in V$, $T(a dot bf(v)) = a dot T(bf(v))$.
   If this map is a bijection (equivalently, if it has an inverse),
   it is an *isomorphism*.
   We then say $V$ and $W$ are *isomorphic*
@@ -21,7 +21,7 @@ between vector spaces. Can you guess the definition?
 ]
 
 #example(title: [Examples of linear maps])[
-  + For any vector spaces $V$ and $W$ there is a trivial linear map sending everything to $0_W in W$.
+  + For any vector spaces $V$ and $W$ there is a trivial linear map sending everything to $bf(0) in W$.
   + For any vector space $V$, there is the identity isomorphism $op("id") : V -> V$.
   + The map $RR^3 -> RR$ by $(a, b, c) |-> 4a + 2b + c$ is a linear map.
   + Let $V$ be the set of real polynomials of degree at most $2$.
@@ -52,21 +52,21 @@ between vector spaces. Can you guess the definition?
   Note that $T(bf(0)) = bf(0)$ in any linear transformation.
 ]
 
-In the expression $T(a dot v) = a dot T(v)$, note that the first $dot$ is the multiplication of $V$
+In the expression $T(a dot bf(v)) = a dot T(bf(v))$, note that the first $dot$ is the multiplication of $V$
 and the second $dot$ is the multiplication of $W$.
 Note that this notion of isomorphism really only cares about the size of the basis:
 #propn[$n$-dimensional vector spaces are isomorphic][
   If $V$ is an $n$-dimensional vector space, then
-  $V tilde.equiv k^(plus.o n)$.
+  $V tilde.equiv RR^n$.
 ]
-#ques[
-  Let $e_1$, ..., $e_n$ be a basis for $V$.
+#exer[
+  Let $bf(v)_1$, ..., $bf(v)_n$ be a basis for $V$.
   What is the isomorphism?
   (Your first guess is probably right.)
 ]
-#rmk[
+#remark[
   You could technically say that all finite-dimensional vector
-  spaces are just $k^(plus.o n)$ and that no other space is worth
+  spaces are just $RR^n$ and that no other space is worth
   caring about.
   But this seems kind of rude.
   Spaces often are more than just triples: $a x^2 + b x + c$ is a polynomial,
@@ -75,9 +75,9 @@ Note that this notion of isomorphism really only cares about the size of the bas
 
   Moreover, a lot of spaces, like the set of vectors $(x, y, z)$ with $x + y + z = 0$,
   do not have an obvious choice of basis.
-  Thus to cast such a space into $k^(plus.o n)$
+  Thus to cast such a space into $RR^n$
   would require you to make arbitrary decisions.
-] <rem-vector-spaces-have-essence>
+]
 
 == [TEXT] Linear maps are determined by a basis <sec-lintransf-def>
 
@@ -134,7 +134,7 @@ But later on we will generalize this notion to some other settings too.
 A _matrix_ is a way of _encoding_ the _outputs_ of $T$ using as few numbers as possible.
 That is:
 
-#definition[
+#definition(title: [Definition: Matrix encoding])[
   A matrix *encodes all outputs* of a linear transformation $T$
   by *writing the outputs* of $T(ee_1)$, ..., $T(ee_n)$ as a list of *column vectors*.
 ]
@@ -191,9 +191,9 @@ Here's more examples.
 #soln[
   See @fig-rotate-30.
   By looking at the unit circle, we see that
-  $ T(bf(e_1)) = vec(cos 30 degree, sin 30 degree) = (sqrt(3)/2, 1/2). $
+  $ T(ee_1) = vec(cos 30 degree, sin 30 degree) = (sqrt(3)/2, 1/2). $
   The vector $ee_2$ is $90 degree$ further along
-  $ T(bf(e_2)) = vec(cos 120 degree, sin 120 degree) = (-1/2, sqrt(3)/2). $
+  $ T(ee_2) = vec(cos 120 degree, sin 120 degree) = (-1/2, sqrt(3)/2). $
   Glue these together and output $T$ as the matrix
   $ T = mat(sqrt(3)/2, -1/2; 1/2, sqrt(3)/2). #qedhere $
 ]
@@ -329,32 +329,32 @@ given the encodings of $S$ and $T$.
 == [TEXT] General discussion, for any basis
 
 Let's go back to modern language,
-where we work with finite-dimensional spaces over any field,
+where we work with finite-dimensional spaces,
 and any basis of the spaces (rather than a fixed basis like in the previous section).
 
-Pick a finite-dimensional vector space $V$ with _some_ basis $e_1, ..., e_m$
-and a vector space $W$ with basis $w_1, ..., w_n$.
+Pick a finite-dimensional vector space $V$ with _some_ basis $bf(v)_1, ..., bf(v)_m$
+and a vector space $W$ with basis $bf(w)_1, ..., bf(w)_n$.
 Suppose I have a map $T : V -> W$ and I want to tell you what $T$ is.
-It would be awfully inconsiderate of me to try and tell you what $T(v)$
-is at every point $v$.
-But we saw I only have to tell you what $T(e_1)$, ..., $T(e_m)$ are,
+It would be awfully inconsiderate of me to try and tell you what $T(bf(v))$
+is at every point $bf(v)$.
+But we saw I only have to tell you what $T(bf(v)_1)$, ..., $T(bf(v)_m)$ are,
 because from there you can work out
-$T(a_1 e_1 + dots.c + a_m e_m)$ for yourself:
-$ T(a_1 e_1 + dots.c + a_m e_m) = a_1 T(e_1) + dots.c + a_m T(e_m). $
-Since the $e_i$ are a basis, that tells you all you need to know about $T$.
+$T(a_1 bf(v)_1 + dots.c + a_m bf(v)_m)$ for yourself:
+$ T(a_1 bf(v)_1 + dots.c + a_m bf(v)_m) = a_1 T(bf(v)_1) + dots.c + a_m T(bf(v)_m). $
+Since the $bf(v)_i$ are a basis, that tells you all you need to know about $T$.
 #example(title: [Extending linear maps])[
   Let $V = {a x^2 + b x + c | a, b, c in RR}$.
   Then $T(a x^2 + b x + c) = a T(x^2) + b T(x) + c T(1)$.
 ]
 
 Now I can even be more concrete.
-I could tell you what $T(e_1)$ is, but seeing as I have a basis of $W$,
-I can actually just tell you what $T(e_1)$ is in terms of this basis.
-Specifically, there are unique $a_(11), a_(21), ..., a_(n 1) in k$ such that
-$ T(e_1) = a_(11) w_1 + a_(21) w_2 + dots.c + a_(n 1) w_n. $
-So rather than telling you the value of $T(e_1)$ in some abstract space $W$,
+I could tell you what $T(bf(v)_1)$ is, but seeing as I have a basis of $W$,
+I can actually just tell you what $T(bf(v)_1)$ is in terms of this basis.
+Specifically, there are unique $a_(11), a_(21), ..., a_(n 1) in RR$ such that
+$ T(bf(v)_1) = a_(11) bf(w)_1 + a_(21) bf(w)_2 + dots.c + a_(n 1) bf(w)_n. $
+So rather than telling you the value of $T(bf(v)_1)$ in some abstract space $W$,
 I could just tell you what $a_(11), a_(21), ..., a_(n 1)$ were.
-Then I'd repeat this for $T(e_2)$, $T(e_3)$, all the way up to $T(e_m)$,
+Then I'd repeat this for $T(bf(v)_2)$, $T(bf(v)_3)$, all the way up to $T(bf(v)_m)$,
 and that would tell you everything you need to know about $T$.
 
 That's where the matrix $T$ comes from!
@@ -366,7 +366,7 @@ $
   T &= underbrace(
     mat(
       bar.v, bar.v, , bar.v;
-      T(e_1), T(e_2), dots.c, T(e_m);
+      T(bf(v)_1), T(bf(v)_2), dots.c, T(bf(v)_m);
       bar.v, bar.v, , bar.v
     ),
     m "columns"
@@ -386,16 +386,16 @@ To drive this point home,
 
 #example(title: [An example of a matrix])[
   Here is a concrete example in terms of a basis.
-  Let $V = RR^3$ with basis $e_1$, $e_2$, $e_3$
-  and let $W = RR^2$ with basis $w_1$, $w_2$.
+  Let $V = RR^3$ with basis $bf(v)_1$, $bf(v)_2$, $bf(v)_3$
+  and let $W = RR^2$ with basis $bf(w)_1$, $bf(w)_2$.
   If I have $T : V -> W$
   then uniquely determined by three values, for example:
   $
-    T(e_1) &= 4 w_1 + 7 w_2 \
-    T(e_2) &= 2 w_1 + 3 w_2 \
-    T(e_3) &= w_1
+    T(bf(v)_1) &= 4 bf(w)_1 + 7 bf(w)_2 \
+    T(bf(v)_2) &= 2 bf(w)_1 + 3 bf(w)_2 \
+    T(bf(v)_3) &= bf(w)_1
   $
-  The columns then correspond to $T(e_1)$, $T(e_2)$, $T(e_3)$:
+  The columns then correspond to $T(bf(v)_1)$, $T(bf(v)_2)$, $T(bf(v)_3)$:
   $ T = mat(4, 2, 1; 7, 3, 0) $
 ]
 
@@ -436,7 +436,7 @@ doesn't depend on the choice of a basis.
 
 #example(title: [Kernels])[
   The *kernel* of a map $T : V -> W$ (written $ker T$) is
-  the set of $v in V$ such that $T(v) = 0_W$.
+  the set of $bf(v) in V$ such that $T(bf(v)) = bf(0)$.
   It is a subspace of $V$, since it's closed under addition and scaling (why?).
 ]
 
@@ -446,13 +446,13 @@ A very common use case is picking a convenient basis for a map $T$.
 #thm[Picking a basis for linear maps][
   Let $T : V -> W$ be a map of finite-dimensional vector spaces,
   with $n = dim V$, $m = dim W$.
-  Then there exists a basis $e_1, ..., e_n$ of $V$
-  and a basis $f_1, ..., f_m$ of $W$,
+  Then there exists a basis $bf(v)_1, ..., bf(v)_n$ of $V$
+  and a basis $bf(w)_1, ..., bf(w)_m$ of $W$,
   as well as a nonnegative integer $k$, such that
   $
-    T(e_i) = cases(
-      f_i & "if" i <= k,
-      0_W & "if" i > k.
+    T(bf(v)_i) = cases(
+      bf(w)_i & "if" i <= k,
+      bf(0) & "if" i > k.
     )
   $
   Moreover $dim ker T = n - k$ and $dim op("im") T = k$.
@@ -462,11 +462,11 @@ A very common use case is picking a convenient basis for a map $T$.
   it's a repeated application of @thm-basis-completion.
 
   Let $ker T$ have dimension $n - k$.
-  We can pick $e_(k+1), ..., e_n$ a basis of $ker T$.
-  Then extend it to a basis $e_1, ..., e_n$ of $V$.
-  The map $T$ is injective over the span of $e_1, ..., e_k$
-  (since only $0_V$ is in the kernel) so its images in $W$ are linearly independent.
-  Setting $f_i = T(e_i)$ for each $i$,
+  We can pick $bf(v)_(k+1), ..., bf(v)_n$ a basis of $ker T$.
+  Then extend it to a basis $bf(v)_1, ..., bf(v)_n$ of $V$.
+  The map $T$ is injective over the span of $bf(v)_1, ..., bf(v)_k$
+  (since only $bf(0)$ is in the kernel) so its images in $W$ are linearly independent.
+  Setting $bf(w)_i = T(bf(v)_i)$ for each $i$,
   we get some linearly independent set in $W$.
   Then extend it again to a basis of $W$.
 ]
@@ -494,7 +494,7 @@ is the so called rank-nullity theorem.
   If $T : V -> W$, then
   $ dim V = dim ker T + dim op("im") T. $
 ] <thm-rank-nullity>
-#ques[
+#exer[
   Conclude the rank-nullity theorem from @thm-linear-map-basis.
 ]
 
@@ -516,7 +516,7 @@ says there is a unique line joining two points.
   The idea is to consider the vector space $V$
   of polynomials with degree at most $n$,
   as well as the vector space $W = RR^(n+1)$.
-  #ques[
+  #exer[
     Check that $dim V = n + 1 = dim W$.
     This is easiest to do if you pick a basis for $V$,
     but you can then immediately forget about the basis
@@ -590,8 +590,8 @@ but they are not the main objects of study,
 any more than the dates of events are the main objects of study in history.
 
 The other huge downside is that people get the impression
-that the only (real) vector space in existence is $RR^(plus.o n)$.
-As explained in @rem-vector-spaces-have-essence,
+that the only vector space in existence is $RR^n$.
+As explained in the remark in @sec-linmap-def,
 while you _can_ work this way if you're a soulless robot,
 it's very unnatural for humans to do so.
 
@@ -612,7 +612,7 @@ General hint:
 @thm-linear-map-basis will be your best friend
 for many of these problems.
 
-#exer[
+#prob[
   Let $T : RR^2 -> RR^2$ be the linear map that rotates each vector in $RR^2$
   by $30 degree$ counterclockwise about the origin,
   then reflects around the line $y = x$.
@@ -673,7 +673,7 @@ for many of these problems.
   where $V$ is a vector space
   (not necessarily finite-dimensional).
   Suppose $P$ is *idempotent*,
-  meaning $P(P(v)) = P(v)$ for each $v in V$,
+  meaning $P(P(bf(v))) = P(bf(v))$ for each $bf(v) in V$,
   or equivalently $P$ is the identity on its image.
   Prove that $ V = ker P plus.o op("im") P. $
   Thus we can think of $P$ as _projection_

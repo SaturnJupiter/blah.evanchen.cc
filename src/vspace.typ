@@ -6,40 +6,6 @@ This is a pretty light chapter.
 The point of it is to define what a vector space and a basis are.
 These are intuitive concepts that you may already know.
 
-== [TEXT] The definition of a field
-
-I'll very informally define a ring/field here.
-- A *ring* is a structure with a _commutative_
-  addition and multiplication, as well as subtraction, like $ZZ$.
-  It also has an additive identity $0$ and multiplicative identity $1$.
-- If the multiplication is invertible like in $RR$ or $CC$,
-  (meaning $1/x$ makes sense for any $x != 0$),
-  then the ring is called a *field*.
-
-Colloquially, we say that
-#idea[
-  A field is a structure where you can add, subtract, multiply, and divide.
-]
-In fact, if you replace "field" by "$RR$" everywhere in what follows,
-you probably won't lose much.
-It's customary to use the letter $k$ or $K$ for fields.
-
-#example(title: [First examples of fields])[
-  + $QQ$, $RR$, $CC$ are fields,
-    since the notion $1/c$ makes sense in them.
-  + If $p$ is a prime, then $ZZ slash p ZZ$ is a field,
-    which we usually denote by $FF_p$.
-]
-
-#todo[Say a few words about $FF_2 = {0, 1}$ with $1 + 1 = 0$, since it's used as an example below.]
-
-Finally, I should also mention:
-- An *additive abelian group* is a structure
-  with a commutative addition, as well as subtraction,
-  plus an additive identity $0$.
-  It doesn't have to have multiplication.
-  A good example is $RR^3$ (with addition componentwise).
-
 == [TEXT] Vector spaces
 
 You intuitively know already that $RR^n$ is a "vector space":
@@ -47,17 +13,16 @@ its elements can be added together,
 and there's some scaling by real numbers.
 Let's develop this more generally.
 
-Fix a field $k$.
-Then informally,
+Informally,
 #idea[
-  A $k$-vector space is any structure where you can add two elements
-  and scale by elements of $k$.
+  A vector space is any structure where you can add two elements
+  and scale by real numbers.
 ]
 I'll give you the full definition in a moment,
 but first, examples...
 
-#ex[Quadratic polynomials, aka my favorite example][
-  My favorite example of an $RR$-vector space is the
+#example(title: [Quadratic polynomials, aka my favorite example])[
+  My favorite example of a vector space is the
   set of polynomials of degree at most two, namely
   $ {a x^2 + b x + c | a, b, c in RR}. $
   Indeed, you can add any two quadratics, and multiply by constants.
@@ -67,91 +32,112 @@ but first, examples...
 
   In a sense we'll define later, this vector space
   has dimension $3$ (as expected!).
-] <ex-quadratic-vector-space>
+]
 
 #example(title: [All polynomials])[
-  The set of _all_ polynomials with real coefficients is an
-  $RR$-vector space, because you can _add any two polynomials_
+  The set of _all_ polynomials with real coefficients is a
+  vector space, because you can _add any two polynomials_
   and _scale by constants_.
 ]
 
 #example(title: [Euclidean space])[
   + The complex numbers
     $ {a + b i | a, b in RR} $
-    form a real vector space. As we'll see later,
+    form a vector space. As we'll see later,
     it has "dimension $2$".
-  + The real numbers $RR$ form a real vector space of dimension $1$.
+  + The real numbers $RR$ form a vector space of dimension $1$.
   + The set of 3D vectors
     $ {(x, y, z) | x, y, z in RR} $
-    forms a real vector space, because you can add any two triples
+    forms a vector space, because you can add any two triples
     component-wise. Again, we'll later explain
     why it has "dimension $3$".
 ]
 
 #example(title: [More examples of vector spaces])[
-  + The set $ QQ[sqrt(2)] = {a + b sqrt(2) | a, b in QQ} $
-    has a structure of a $QQ$-vector space in the obvious fashion:
-    one can add any two elements, and scale by rational numbers.
-    (It is not an $RR$-vector space --- why?)
   + The set $ {(x, y, z) | x + y + z = 0 "and" x, y, z in RR} $
-    is a $2$-dimensional real vector space.
-  + The set of all functions $f : RR -> RR$ is also a real vector space
+    is a $2$-dimensional vector space.
+  + The set of all functions $f : RR -> RR$ is also a vector space
     (since the notions $f + g$ and $c dot f$ both make sense for $c in RR$).
 ]
 
-#todo[Example of an $FF_2$-vector space, e.g. $FF_2^n$ as strings of $n$ bits.]
-
 Now let me write the actual rules for how this multiplication behaves.
-#definition[
-  Let $k$ be a field.
-  A $k$-*vector space* starts with an additive abelian group $V = (V, +)$
-  whose identity is denoted $0 = 0_V$.
-  We additionally specify a left multiplication by elements of $k$.
-  This multiplication must satisfy the following properties
-  for $r, r_1, r_2 in k$ and $v, v_1, v_2 in V$:
+#definition(title: [Definition: Vector space])[
+  A *vector space* is a set $V$ equipped with an addition $+$
+  and a multiplication by real numbers.
+  The addition must satisfy the following properties
+  for $bf(u), bf(v), bf(w) in V$:
   #set enum(numbering: "(i)")
-  + $r_1 dot (r_2 dot v) = (r_1 r_2) dot v$.
+  + $bf(v) + bf(w) = bf(w) + bf(v)$
+    and $(bf(u) + bf(v)) + bf(w) = bf(u) + (bf(v) + bf(w))$.
+  + There is a *zero vector* $bf(0) in V$ with $bf(v) + bf(0) = bf(v)$ for every $bf(v)$.
+  + Every $bf(v)$ has an additive inverse $-bf(v)$ with $bf(v) + (-bf(v)) = bf(0)$.
+  The multiplication must satisfy the following properties
+  for $r, r_1, r_2 in RR$ and $bf(v), bf(v)_1, bf(v)_2 in V$:
+  #set enum(numbering: "(i)", start: 4)
+  + $r_1 dot (r_2 dot bf(v)) = (r_1 r_2) dot bf(v)$.
   + Multiplication is distributive, meaning
-    $ (r_1 + r_2) dot v = r_1 dot v + r_2 dot v
+    $ (r_1 + r_2) dot bf(v) = r_1 dot bf(v) + r_2 dot bf(v)
       "and"
-      r dot (v_1 + v_2) = r dot v_1 + r dot v_2. $
-  + $1_k dot v = v$.
-  + $0_k dot v = 0_V$.
+      r dot (bf(v)_1 + bf(v)_2) = r dot bf(v)_1 + r dot bf(v)_2. $
+  + $1 dot bf(v) = bf(v)$.
+  + $0 dot bf(v) = bf(0)$.
     (This is actually extraneous;
-    one can deduce it from the first three.)
+    one can deduce it from the others.)
   Its elements are called *vectors*
-  and the members of $k$ are called *scalars*.
+  and real numbers are called *scalars*.
+  We write vectors in bold.
 ]
 
 #remark(title: [Abuse of notation])[
   In the above, we're using the same symbol $+$ for the addition of $V$
-  and the addition of $k$.
+  and the addition of real numbers.
   Sorry about that, but it's kind of hard to avoid, and the point
   of the axioms is that these additions should be related.
-  I'll try to remember to put $r dot v$ for the multiplication of the vector space
-  and $r_1 r_2$ for the multiplication of $k$.
+  I'll try to remember to put $r dot bf(v)$ for the multiplication of the vector space
+  and $r_1 r_2$ for the multiplication of real numbers.
 ]
 
-#ques[
-  In @ex-quadratic-vector-space,
+#remark(title: [Other number systems])[
+  In the definition, nothing stops us from replacing $RR$
+  by another number system in which we can add, subtract, multiply, and divide,
+  such as the rationals $QQ$, the complex numbers $CC$,
+  or even $FF_2 = {0, 1}$ (the integers modulo $2$, so $1 + 1 = 0$).
+  In that case we say we have a $QQ$-vector space, $CC$-vector space, $FF_2$-vector space, and so on,
+  and the scalars are the elements of $QQ$, $CC$, $FF_2$ instead.
+
+  In these notes, "vector space" with no further qualification
+  always means the definition above, with real scalars.
+  We'll only use the other number systems occasionally for examples.
+]
+
+#example(title: [Examples with other scalars])[
+  + The set $ QQ[sqrt(2)] = {a + b sqrt(2) | a, b in QQ} $
+    has a structure of a $QQ$-vector space in the obvious fashion:
+    one can add any two elements, and scale by rational numbers.
+    (It is not a vector space with real scalars --- why?)
+  + The complex numbers $CC$ are a $CC$-vector space,
+    and also a (real) vector space.
+]
+
+#todo[Example of an $FF_2$-vector space, e.g. $FF_2^n$ as strings of $n$ bits.]
+
+#exer[
+  In the quadratic polynomial example,
   I was careful to say "degree at most $2$" instead of "degree $2$".
   What's the reason for this?
   In other words, why is
   $ {a x^2 + b x + c | a, b, c in RR, a != 0} $
-  not an $RR$-vector space?
+  not a vector space?
 ]
 
-#example(title: [Every field is its own vector space])[
-  $RR$ can be thought of as an $RR$-vector space over itself.
+#example(title: [The real numbers are a vector space])[
+  $RR$ can be thought of as a vector space over itself.
   Can you see why?
-  By the same reasoning,
-  we see that _any_ field $k$ can be thought of
-  as a $k$-vector space over itself.
 ]
 
 == [TEXT] Direct sums
 
-Let's return to @ex-quadratic-vector-space, and consider
+Let's return to the quadratic polynomial example, and consider
 $ V = {a x^2 + b x + c | a, b, c in RR}. $
 Even though I haven't told you what a dimension is,
 you can probably see that this vector space "should have" dimension $3$.
@@ -175,14 +161,14 @@ This motivates us to write
 $ V = RR x^2 plus.o RR x plus.o RR. $
 The notion which captures this formally is the *direct sum*.
 
-#definition[
-  Let $V$ be a $k$-vector space.
-  Let $V_1$ and $V_2$ be subsets of $V$ which are themselves $k$-vector spaces.
+#definition(title: [Definition: Direct sum of subspaces])[
+  Let $V$ be a vector space.
+  Let $V_1$ and $V_2$ be subsets of $V$ which are themselves vector spaces.
   Then we write $V = V_1 plus.o V_2$ and say $V$ is a *direct sum*
   of $V_1$ and $V_2$
   if every element from $V$ can be written uniquely as the sum
   of an element from $V_1$ and $V_2$.
-] <def-vector-space-direct-sum>
+]
 
 #example(title: [Euclidean plane])[
   Take the vector space $RR^2 = {(x, y) | x in RR, y in RR}$.
@@ -198,14 +184,14 @@ By applying this idea in reverse, we can also construct
 new vector spaces as follows.
 In a very unfortunate accident, the two names and notations for technically
 distinct things are exactly the same.
-#definition[
-  Let $V$ and $W$ be $k$-vector spaces.
+#definition(title: [Definition: Direct sum of two spaces])[
+  Let $V$ and $W$ be vector spaces.
   We define the *direct sum* $V plus.o W$
-  to be the $k$-vector space whose elements are pairs $(v, w) in V times W$.
+  to be the vector space whose elements are pairs $(bf(v), bf(w)) in V times W$.
   The operations are given by
-  $ (v_1, w_1) + (v_2, w_2) = (v_1 + v_2, w_1 + w_2) $
+  $ (bf(v)_1, bf(w)_1) + (bf(v)_2, bf(w)_2) = (bf(v)_1 + bf(v)_2, bf(w)_1 + bf(w)_2) $
   and
-  $ r dot (v, w) = (r dot v, r dot w). $
+  $ r dot (bf(v), bf(w)) = (r dot bf(v), r dot bf(w)). $
 ]
 
 For example, while we technically wrote $RR^2 = X plus.o Y$,
@@ -220,7 +206,7 @@ we might as well have written $RR^2 tilde.equiv RR plus.o RR$.
     "$V$ _splits_ as a direct sum $W_1 plus.o W_2$" in the way we defined above.
   - If $W_1$ and $W_2$ are two _unrelated_ spaces,
     then $W_1 plus.o W_2$ is _defined_ as the vector space whose _elements_
-    are pairs $(w_1, w_2) in W_1 times W_2$.
+    are pairs $(bf(w)_1, bf(w)_2) in W_1 times W_2$.
   You can see that these definitions "kind of" coincide.
 ]
 
@@ -229,11 +215,6 @@ to $RR plus.o RR plus.o RR$;
 we had $V = RR x^2 plus.o RR x plus.o RR$,
 but the $1$, $x$, $x^2$ don't really talk to each other
 and each of the summands is really just a copy of $RR$ at heart.
-
-#definition[
-  We can also define, for every positive integer $n$, the vector space
-  $ V^(plus.o n) := underbrace(V plus.o V plus.o dots.c plus.o V, n "times"). $
-]
 
 == [TEXT] Linear independence, spans, and basis
 
@@ -245,28 +226,28 @@ This section should be very intuitive, if technical.
 If you can't see why the theorems here "should" be true,
 you're doing it wrong.
 
-Let $V$ be a $k$-vector space now.
+Let $V$ be a vector space now.
 We define three very classical notions that you likely are already familiar with.
 If not, fall upon your notion of Euclidean space or $V$ above.
-#definition[
-  A *linear combination* of some vectors $v_1, ..., v_n$
-  is a sum of the form $r_1 v_1 + dots.c + r_n v_n$,
-  where $r_1, ..., r_n in k$.
+#definition(title: [Definition: Linear combination])[
+  A *linear combination* of some vectors $bf(v)_1, ..., bf(v)_n$
+  is a sum of the form $r_1 bf(v)_1 + dots.c + r_n bf(v)_n$,
+  where $r_1, ..., r_n in RR$.
   The linear combination is called *trivial*
-  if $r_1 = r_2 = dots.c = r_n = 0_k$, and *nontrivial* otherwise.
+  if $r_1 = r_2 = dots.c = r_n = 0$, and *nontrivial* otherwise.
 ]
-#definition[
-  Let $v_1, ..., v_n$ be elements of a $k$-vector space $V$.
+#definition(title: [Definition: Linear independence, spanning, basis])[
+  Let $bf(v)_1, ..., bf(v)_n$ be elements of a vector space $V$.
   - It is called *linearly independent* if there
-    is no nontrivial linear combination with value $0_V$.
-    (Observe that $0_V = 0 dot v_1 + 0 dot v_2 + dots.c + 0 dot v_n$
+    is no nontrivial linear combination with value $bf(0)$.
+    (Observe that $bf(0) = 0 dot bf(v)_1 + 0 dot bf(v)_2 + dots.c + 0 dot bf(v)_n$
     is always true --- the assertion is that there is no other
-    way to express $0_V$ in this form.)
-  - It is called *spanning* if every $v in V$ can be written as
-    a linear combination of the ${v_i}$.
+    way to express $bf(0)$ in this form.)
+  - It is called *spanning* if every $bf(v) in V$ can be written as
+    a linear combination of the ${bf(v)_i}$.
   - It is called a *basis* (plural *bases*)
-    if every $v in V$ can be written
-    _uniquely_ as a linear combination of the ${v_i}$.
+    if every $bf(v) in V$ can be written
+    _uniquely_ as a linear combination of the ${bf(v)_i}$.
   The same definitions apply for an infinite set, with the proviso
   that all sums must be finite.
 ]
@@ -310,19 +291,16 @@ With these new terms, we can say a basis is a linearly independent and spanning 
 Now we state a few results which assert
 that bases in vector spaces behave as nicely as possible.
 #thm[Maximality and minimality of bases][
-  Let $V$ be a vector space over some field $k$
-  and take $e_1, ..., e_n in V$. The following are equivalent:
+  Let $V$ be a vector space
+  and take $bf(v)_1, ..., bf(v)_n in V$. The following are equivalent:
   #set enum(numbering: "(a)")
-  + The $e_i$ form a basis.
-  + The $e_i$ are spanning, but no proper subset is spanning.
-  + The $e_i$ are linearly independent, but adding any other
+  + The $bf(v)_i$ form a basis.
+  + The $bf(v)_i$ are spanning, but no proper subset is spanning.
+  + The $bf(v)_i$ are linearly independent, but adding any other
     element of $V$ makes them not linearly independent.
 ] <thm-vector-best>
 #proof[
   Straightforward, do it yourself if you like.
-  The key point to notice is that you need to divide by scalars for the converse direction,
-  hence $k$ is required to be a field
-  for the implications (b) $==>$ (a) and (c) $==>$ (a).
 ]
 
 #thm[Dimension theorem for vector spaces][
@@ -331,22 +309,22 @@ that bases in vector spaces behave as nicely as possible.
 ] <thm-dimension-theorem>
 #proof[
   We prove something stronger:
-  Assume $v_1, ..., v_n$ is a spanning set
-  while $w_1, ..., w_m$ is linearly independent. We claim that $n >= m$.
-  #ques[
+  Assume $bf(v)_1, ..., bf(v)_n$ is a spanning set
+  while $bf(w)_1, ..., bf(w)_m$ is linearly independent. We claim that $n >= m$.
+  #exer[
     Show that this claim is enough to imply the theorem.
   ]
 
-  Let $A_0 = {v_1, ..., v_n}$ be the spanning set.
-  Throw in $w_1$: by the spanning condition,
-  $w_1 = c_1 v_1 + dots.c + c_n v_n$.
+  Let $A_0 = {bf(v)_1, ..., bf(v)_n}$ be the spanning set.
+  Throw in $bf(w)_1$: by the spanning condition,
+  $bf(w)_1 = c_1 bf(v)_1 + dots.c + c_n bf(v)_n$.
   There's some nonzero coefficient, say $c_n$.
-  Thus $ v_n = 1/c_n w_1 - c_1/c_n v_1 - c_2/c_n v_2 - dots.c. $
-  Thus $A_1 = {v_1, ..., v_(n-1), w_1}$ is spanning.
-  Now do the same thing, throwing in $w_2$,
-  and deleting some element of the $v_i$ as before to get $A_2$;
-  the condition that the $w_i$ are linearly independent
-  ensures that some $v_i$ coefficient
+  Thus $ bf(v)_n = 1/c_n bf(w)_1 - c_1/c_n bf(v)_1 - c_2/c_n bf(v)_2 - dots.c. $
+  Thus $A_1 = {bf(v)_1, ..., bf(v)_(n-1), bf(w)_1}$ is spanning.
+  Now do the same thing, throwing in $bf(w)_2$,
+  and deleting some element of the $bf(v)_i$ as before to get $A_2$;
+  the condition that the $bf(w)_i$ are linearly independent
+  ensures that some $bf(v)_i$ coefficient
   must always not be zero.
   Since we can eventually get to $A_m$, we have $n >= m$.
 ]
@@ -374,41 +352,42 @@ On the other hand, the set of all polynomials
 $RR[x]$ is _infinite-dimensional_
 (which should be intuitively clear).
 
-A basis $e_1, ..., e_n$ of $V$ is really cool
-because it means that to specify $v in V$,
-I only have to specify $a_1, ..., a_n in k$,
-and then let $v = a_1 e_1 + dots.c + a_n e_n$.
-You can even think of $v$ as $(a_1, ..., a_n)$.
-To put it another way, if $V$ is a $k$-vector space we always have
-$ V = e_1 k plus.o e_2 k plus.o dots.c plus.o e_n k. $
+A basis $bf(v)_1, ..., bf(v)_n$ of $V$ is really cool
+because it means that to specify $bf(w) in V$,
+I only have to specify $a_1, ..., a_n in RR$,
+and then let $bf(w) = a_1 bf(v)_1 + dots.c + a_n bf(v)_n$.
+You can even think of $bf(w)$ as $(a_1, ..., a_n)$.
+To put it another way, we always have
+$ V = RR bf(v)_1 plus.o RR bf(v)_2 plus.o dots.c plus.o RR bf(v)_n. $
 
 == [TEXT] Subspaces and picking convenient bases
 
-#definition[
-  Let $V$ be a $k$-vector space.
+#definition(title: [Definition: Subspace])[
+  Let $V$ be a vector space.
   A *subspace* $W$ of $V$ is a vector space $W$
   such that every element of $W$ is also an element of $V$.
 ]
 
 #example(title: [Spans])[
-  Let $V$ be a vector space and $v_1, ..., v_m$ be any vectors of $V$.
+  Let $V$ be a vector space and $bf(v)_1, ..., bf(v)_m$ be any vectors of $V$.
   The *span* of these vectors is defined as the set
-  $ {a_1 v_1 + dots.c + a_m v_m | a_1, ..., a_m in k}. $
+  $ {a_1 bf(v)_1 + dots.c + a_m bf(v)_m | a_1, ..., a_m in RR}. $
   Note that it is a subspace of $V$ as well!
 ]
-#ques[
-  Why is $0_V$ an element of the above example?
-  In general, why must any subspace contain $0_V$?
+#exer[
+  Why is $bf(0)$ an element of the above example?
+  In general, why must any subspace contain $bf(0)$?
 ]
 
 Subspaces behave nicely with respect to bases.
 #thm[Basis completion][
   Let $V$ be an $n$-dimensional space, and $V'$ a subspace of $V$.
   Then
+  #set enum(numbering: "(a)")
   + $V'$ is also finite-dimensional.
-  + If $e_1, ..., e_m$ is a basis of $V'$, then there exist
-    $e_(m+1), ..., e_n$ in $V$ such that
-    $e_1, ..., e_n$ is a basis of $V$.
+  + If $bf(v)_1, ..., bf(v)_m$ is a basis of $V'$, then there exist
+    $bf(v)_(m+1), ..., bf(v)_n$ in $V$ such that
+    $bf(v)_1, ..., bf(v)_n$ is a basis of $V$.
 ] <thm-basis-completion>
 #proof[
   Omitted, since it is intuitive and the proof is not that enlightening.
@@ -422,5 +401,5 @@ Subspaces behave nicely with respect to bases.
   Let's say a _magic square_ is a $3 times 3$ matrix of real numbers
   where the sum of all diagonals, columns, and rows is equal, such as
   $mat(8, 1, 6; 3, 5, 7; 4, 9, 2)$.
-  Find the dimension of the set of magic squares, as a real vector space under addition.
+  Find the dimension of the set of magic squares, as a vector space under addition.
 ]

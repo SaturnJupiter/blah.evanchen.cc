@@ -10,34 +10,34 @@
 
 Our next goal is to give the geometric notion of "perpendicular".
 The definition is easy enough:
-#definition[
-  Two nonzero vectors $v$ and $w$ in $RR^n$
-  are *orthogonal* if $v dot w = 0$.
+#definition(title: [Definition: Orthogonal vectors])[
+  Two nonzero vectors $bf(v)$ and $bf(w)$ in $RR^n$
+  are *orthogonal* if $bf(v) dot bf(w) = 0$.
 ]
 
 As we expect from our geometric intuition in $RR^n$,
 this implies independence:
 #lem[Orthogonal vectors are independent][
-  Any set of pairwise orthogonal vectors $v_1$, $v_2$, ..., $v_n$,
-  with $|v_i| != 0$ for each $i$,
+  Any set of pairwise orthogonal vectors $bf(v)_1$, $bf(v)_2$, ..., $bf(v)_n$,
+  with $|bf(v)_i| != 0$ for each $i$,
   is linearly independent.
 ] <lem-orthog-indep>
 #proof[
   Consider a dependence
-  $ a_1 v_1 + dots.c + a_n v_n = 0 $
+  $ a_1 bf(v)_1 + dots.c + a_n bf(v)_n = bf(0) $
   for $a_i$ in $RR$.
-  Then $ 0 = v_1 dot (sum a_i v_i) = a_1 |v_1|^2. $
-  Hence $a_1 = 0$, since we assumed $|v_1| != 0$.
+  Then $ 0 = bf(v)_1 dot (sum a_i bf(v)_i) = a_1 |bf(v)_1|^2. $
+  Hence $a_1 = 0$, since we assumed $|bf(v)_1| != 0$.
   Similarly $a_2 = dots.c = a_n = 0$.
 ]
 
 In light of this, we can now consider a stronger condition on our bases:
-#definition[
+#definition(title: [Definition: Orthonormal basis])[
   An *orthonormal* basis of a
   subspace $V subset.eq RR^n$
-  is a basis $e_1$, ..., $e_m$ such that
-  $|e_i| = 1$ for every $i$ and
-  $e_i dot e_j = 0$ for any $i != j$.
+  is a basis $bf(v)_1$, ..., $bf(v)_m$ such that
+  $|bf(v)_i| = 1$ for every $i$ and
+  $bf(v)_i dot bf(v)_j = 0$ for any $i != j$.
 ]
 #example(title: [$RR^n$ has a standard basis])[
   In $RR^n$ equipped with the standard dot product,
@@ -50,31 +50,31 @@ This is no loss of generality:
 ] <thm-gram-schmidt>
 #proof[Sketch of proof][
   One constructs the orthonormal basis explicitly from any basis
-  $e_1$, ..., $e_m$ of $V$.
-  Define $op("proj")_u (v) = (v dot u) / (u dot u) u$.
+  $bf(v)_1$, ..., $bf(v)_m$ of $V$.
+  Define $op("proj")_(bf(u)) (bf(w)) = (bf(w) dot bf(u)) / (bf(u) dot bf(u)) bf(u)$.
   Then recursively define
   $
-    u_1 &= e_1 \
-    u_2 &= e_2 - op("proj")_(u_1)(e_2) \
-    u_3 &= e_3 - op("proj")_(u_1)(e_3) - op("proj")_(u_2)(e_3) \
+    bf(u)_1 &= bf(v)_1 \
+    bf(u)_2 &= bf(v)_2 - op("proj")_(bf(u)_1)(bf(v)_2) \
+    bf(u)_3 &= bf(v)_3 - op("proj")_(bf(u)_1)(bf(v)_3) - op("proj")_(bf(u)_2)(bf(v)_3) \
     &dots.v \
-    u_m &= e_m - op("proj")_(u_1)(e_m) - dots.c - op("proj")_(u_(m-1))(e_m).
+    bf(u)_m &= bf(v)_m - op("proj")_(bf(u)_1)(bf(v)_m) - dots.c - op("proj")_(bf(u)_(m-1))(bf(v)_m).
   $
-  One can show the $u_i$ are pairwise orthogonal and not zero.
+  One can show the $bf(u)_i$ are pairwise orthogonal and not zero.
 ]
 Thus, we can generally assume our bases are orthonormal.
 
 Worth remarking:
 #example(title: [The dot product is the "only" inner form])[
   Let $V subset.eq RR^n$ be a subspace,
-  and consider _any_ orthonormal basis $e_1, ..., e_m$.
+  and consider _any_ orthonormal basis $bf(v)_1, ..., bf(v)_m$.
   Then we have that
   $
-    (a_1 e_1 + dots.c + a_m e_m) dot (b_1 e_1 + dots.c + b_m e_m)
-    = sum_(i,j=1)^m a_i b_j (e_i dot e_j)
+    (a_1 bf(v)_1 + dots.c + a_m bf(v)_m) dot (b_1 bf(v)_1 + dots.c + b_m bf(v)_m)
+    = sum_(i,j=1)^m a_i b_j (bf(v)_i dot bf(v)_j)
     = sum_(i=1)^m a_i b_i
   $
-  owing to the fact that the ${e_i}$ are orthonormal.
+  owing to the fact that the ${bf(v)_i}$ are orthonormal.
 ]
 And now you know why the dot product expression is so ubiquitous.
 

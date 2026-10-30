@@ -5,10 +5,10 @@ pair origin = (0,0);
 
 pair v = (4,1);
 pair w = (2,3);
-dot("$0$", origin, dir(225));
-dot("$v = ae_1 + be_2$", v, dir(-45), red);
-dot("$w = ce_1 + de_2$", w, dir(135), red);
-dot("$v+w$", v+w, dir(45));
+dot("$\mathbf{0}$", origin, dir(225));
+dot("$\mathbf{v} = a\mathbf{e}_1 + b\mathbf{e}_2$", v, dir(-45), red);
+dot("$\mathbf{w} = c\mathbf{e}_1 + d\mathbf{e}_2$", w, dir(135), red);
+dot("$\mathbf{v}+\mathbf{w}$", v+w, dir(45));
 label("$ad-bc$", (v+w)/2, blue);
 fill(origin--v--(v+w)--w--cycle, opacity(0.1)+lightcyan);
 draw(origin--v, EndArrow, Margins);

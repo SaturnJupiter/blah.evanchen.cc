@@ -15,7 +15,7 @@ the so-called "Jordan canonical form".
 
 Let's define the relevant term first:
 
-#definition[
+#definition(title: [Definition: Eigenvalue and eigenvector])[
   Suppose $T$ is a matrix or linear transformation, $lambda$ a scalar,
   and $bf(v)$ is a vector such that
   $ T(bf(v)) = lambda bf(v); $
@@ -614,7 +614,7 @@ The answer is that you just get some complex numbers instead.
 
 == [TEXT] Trace and determinant <sec-trace-det>
 
-#definition(title: [Definition of trace])[
+#definition(title: [Definition: Trace])[
   The trace is the sum of the diagonal entries of the matrix.
 ]
 
@@ -704,9 +704,9 @@ $
   ).
 $
 That's perhaps _too_ simple, though.
-If we had a fixed basis $e_1, ..., e_n$
+If we had a fixed basis $bf(v)_1, ..., bf(v)_n$
 then another very "simple" operation
-would just be scaling each basis element $e_i$ by $lambda_i$,
+would just be scaling each basis element $bf(v)_i$ by $lambda_i$,
 i.e. a *diagonal matrix* of the form
 $
   T = mat(
@@ -718,30 +718,30 @@ $
 $
 These maps are more general.
 Indeed, you can, for example, compute $T^(100)$ in a heartbeat:
-the map sends $e_i -> lambda_i^(100) e_i$.
+the map sends $bf(v)_i -> lambda_i^(100) bf(v)_i$.
 (Try doing that with an arbitrary $n times n$ matrix.)
 
 Of course, most linear maps are probably not that nice.
 Or are they?
-#ex[Getting lucky][
+#example(title: [Getting lucky])[
   Let $V$ be some two-dimensional vector space
-  with $e_1$ and $e_2$ as basis elements.
+  with $bf(v)_1$ and $bf(v)_2$ as basis elements.
   Let's consider a map $T : V -> V$
-  by $e_1 |-> 2 e_1$ and $e_2 |-> e_1 + 3 e_2$,
+  by $bf(v)_1 |-> 2 bf(v)_1$ and $bf(v)_2 |-> bf(v)_1 + 3 bf(v)_2$,
   which you can even write concretely as
-  $ T = mat(2, 1; 0, 3) quad "in basis" e_1, e_2. $
+  $ T = mat(2, 1; 0, 3) quad "in basis" bf(v)_1, bf(v)_2. $
   This doesn't look anywhere as nice until we realize we can rewrite it as
   $
-    e_1 &|-> 2 e_1 \
-    e_1 + e_2 &|-> 3(e_1 + e_2).
+    bf(v)_1 &|-> 2 bf(v)_1 \
+    bf(v)_1 + bf(v)_2 &|-> 3(bf(v)_1 + bf(v)_2).
   $
-  So suppose we change to the basis $e_1$ and $e_1 + e_2$.
+  So suppose we change to the basis $bf(v)_1$ and $bf(v)_1 + bf(v)_2$.
   Thus in the new basis,
-  $ T = mat(2, 0; 0, 3) quad "in basis" e_1, e_1 + e_2. $
+  $ T = mat(2, 0; 0, 3) quad "in basis" bf(v)_1, bf(v)_1 + bf(v)_2. $
   So our completely random-looking map,
   under a suitable change of basis,
   looks like the very nice maps we described before!
-] <ex-getting-lucky>
+]
 In the rest of this chapter, we will be _making_ our luck,
 and we will see that our better understanding of matrices
 gives us the right way to think about this.
@@ -749,89 +749,86 @@ gives us the right way to think about this.
 #warning(title: [Warning on assumptions])[
   Most theorems in the rest of this chapter only work for
   - finite-dimensional vector spaces $V$,
-  - over a field $k$ which is _algebraically closed_.
+  - with complex scalars, i.e. $CC$-vector spaces.
   On the other hand, the definitions work fine without
   these assumptions.
 ]
 
 == [TEXT] Eigenspaces
 
-In @ex-getting-lucky, we saw that there were two very nice
-vectors, $e_1$ and $e_1 + e_2$, for which $T$ did something very simple.
+In the "getting lucky" example, we saw that there were two very nice
+vectors, $bf(v)_1$ and $bf(v)_1 + bf(v)_2$, for which $T$ did something very simple.
 These are exactly the eigenvectors.
 Note there is no mention of a basis anywhere in the definition of eigenvector.
 
 We will sometimes abbreviate
-"$v$ is an eigenvector with eigenvalue $lambda$"
-to just "$v$ is a $lambda$-eigenvector".
+"$bf(v)$ is an eigenvector with eigenvalue $lambda$"
+to just "$bf(v)$ is a $lambda$-eigenvector".
 
 #example(title: [An example of an eigenvector and eigenvalue])[
   Consider the example earlier with
   $T = mat(2, 1; 0, 3)$.
-  + Note that $e_1$ and $e_1 + e_2$ are
+  + Note that $bf(v)_1$ and $bf(v)_1 + bf(v)_2$ are
     $2$-eigenvectors and $3$-eigenvectors.
-  + Of course, $5 e_1$ is also a $2$-eigenvector.
-  + And, $7 e_1 + 7 e_2$ is also a $3$-eigenvector.
+  + Of course, $5 bf(v)_1$ is also a $2$-eigenvector.
+  + And, $7 bf(v)_1 + 7 bf(v)_2$ is also a $3$-eigenvector.
 ]
 So you can quickly see the following observation.
-#ques[
-  Show that the $lambda$-eigenvectors, together with ${0}$
+#exer[
+  Show that the $lambda$-eigenvectors, together with ${bf(0)}$
   form a subspace.
 ]
-#definition[
+#definition(title: [Definition: Eigenspace])[
   For any $lambda$, we define the $lambda$-*eigenspace*
   as the set of $lambda$-eigenvectors together with $0$.
 ]
 This lets us state succinctly that
 "$2$ is an eigenvalue of $T$
-with one-dimensional eigenspace spanned by $e_1$".
+with one-dimensional eigenspace spanned by $bf(v)_1$".
 
 Unfortunately, it's not exactly true that eigenvalues always exist.
 #example(title: [Eigenvalues need not exist])[
   Let $V = RR^2$ and let $T$ be the map
   which rotates a vector by $90 degree$
   around the origin.
-  Then $T(v)$ is not a multiple of $v$ for any $v in V$,
-  other than the trivial $v = 0$.
+  Then $T(bf(v))$ is not a multiple of $bf(v)$ for any $bf(v) in V$,
+  other than the trivial $bf(v) = bf(0)$.
 ]
 
-However, it is true if we replace $k$ with an
-algebraically closed field.#footnote[A field is *algebraically closed*
-  if all its polynomials have roots,
-  the archetypal example being $CC$.]
-#thm[Eigenvalues always exist over algebraically closed fields][
-  Suppose $k$ is an _algebraically closed_ field.
-  Let $V$ be a finite dimensional $k$-vector space.
+However, it is true if we work with $CC$-vector spaces instead,
+because polynomials with complex coefficients always have roots.
+#thm[Eigenvalues always exist over $CC$][
+  Let $V$ be a finite dimensional $CC$-vector space.
   Then if $T : V -> V$ is a linear map,
-  there exists an eigenvalue $lambda in k$.
+  there exists an eigenvalue $lambda in CC$.
 ] <thm-eigen-exist>
 #proof[
   (From Axler's _Linear Algebra Done Right_.)
   The idea behind this proof is to consider "polynomials" in $T$.
-  For example, $2T^2 - 4T + 5$ would be shorthand for $2T(T(v)) - 4T(v) + 5v$.
+  For example, $2T^2 - 4T + 5$ would be shorthand for $2T(T(bf(v))) - 4T(bf(v)) + 5bf(v)$.
   In this way we can consider "polynomials" $P(T)$;
-  this lets us tie in the "algebraically closed" condition.
+  this lets us tie in the fact that complex polynomials have roots.
   These polynomials behave nicely:
-  #ques[
+  #exer[
     Show that $P(T) + Q(T) = (P + Q)(T)$ and $P(T) compose Q(T) = (P dot Q)(T)$.
   ]
 
-  Let $n = dim V < oo$ and fix any nonzero vector $v in V$,
-  and consider vectors $v$, $T(v)$, ..., $T^n (v)$.
+  Let $n = dim V < oo$ and fix any nonzero vector $bf(v) in V$,
+  and consider vectors $bf(v)$, $T(bf(v))$, ..., $T^n (bf(v))$.
   There are $n + 1$ of them,
   so they can't be linearly independent for dimension reasons;
   thus there is a nonzero polynomial $P$ such that $P(T)$
-  is zero when applied to $v$.
+  is zero when applied to $bf(v)$.
   WLOG suppose $P$ is a monic polynomial,
   and thus $P(z) = (z - r_1) dots.c (z - r_m)$ say.
   Then we get
   $ 0 = (T - r_1 op("id")) compose (T - r_2 op("id")) compose dots.c
-    compose (T - r_m op("id"))(v) $
+    compose (T - r_m op("id"))(bf(v)) $
   (where $op("id")$ is the identity matrix). This means at least one of
   $T - r_i op("id")$ is not injective, i.e. has a nontrivial kernel,
   which is the same as an eigenvector.
 ]
-So in general we like to consider algebraically closed fields.
+So in general we like to consider $CC$-vector spaces.
 This is not a big loss:
 any real matrix can be interpreted as a complex matrix
 whose entries just happen to be real, for example.
@@ -840,7 +837,7 @@ whose entries just happen to be real, for example.
 
 So that you know exactly where I'm going,
 here's the main theorem.
-#definition[
+#definition(title: [Definition: Jordan block])[
   A *Jordan block* is an $n times n$ matrix of the following shape:
   $
     mat(
@@ -861,8 +858,7 @@ here's the main theorem.
 
 #thm[Jordan canonical form][
   Let $T : V -> V$ be a linear map
-  of finite-dimensional vector spaces
-  over an algebraically closed field $k$.
+  of finite-dimensional $CC$-vector spaces.
   Then we can choose a basis of $V$
   such that the matrix $T$ is "block-diagonal"
   with each block being a Jordan block.
@@ -884,7 +880,7 @@ $
     , , , , , , , 0, lambda_m
   )
 $
-#ques[
+#exer[
   Check that diagonal matrices are the special case
   when each block is $1 times 1$.
 ]
@@ -896,8 +892,8 @@ $ V = J_1 plus.o J_2 plus.o dots.c plus.o J_m $
 and $T$ acts on each of these subspaces independently.
 These subspaces correspond to the blocks in the matrix above.
 In the simplest case, $dim J_i = 1$,
-so $J_i$ has a basis element $e$
-for which $T(e) = lambda_i e$;
+so $J_i$ has a basis element $bf(v)$
+for which $T(bf(v)) = lambda_i bf(v)$;
 in other words, we just have a simple eigenvalue.
 But on occasion, the situation is not quite so simple,
 and we have a block of size greater than $1$;
@@ -910,7 +906,7 @@ we still have a basis element
 which is an eigenvector with eigenvalue $lambda_i$.
 
 #example(title: [A concrete example of Jordan form])[
-  Let $T : k^6 -> k^6$ and suppose $T$ is given by the matrix
+  Let $T : CC^6 -> CC^6$ and suppose $T$ is given by the matrix
   $
     T = mat(
       5, 0, 0, 0, 0, 0;
@@ -922,31 +918,31 @@ which is an eigenvector with eigenvalue $lambda_i$.
     ).
   $
   Reading the matrix, we can compute all the eigenvectors and eigenvalues:
-  for any constants $a, b in k$ we have
+  for any constants $a, b in CC$ we have
   $
-    T(a dot e_1) &= 5a dot e_1 \
-    T(a dot e_2) &= 2a dot e_2 \
-    T(a dot e_4) &= 7a dot e_4 \
-    T(a dot e_5 + b dot e_6) &= 3 [a dot e_5 + b dot e_6].
+    T(a dot ee_1) &= 5a dot ee_1 \
+    T(a dot ee_2) &= 2a dot ee_2 \
+    T(a dot ee_4) &= 7a dot ee_4 \
+    T(a dot ee_5 + b dot ee_6) &= 3 [a dot ee_5 + b dot ee_6].
   $
-  The element $e_3$ on the other hand,
-  is not an eigenvector since $T(e_3) = e_2 + 2 e_3$.
+  The element $ee_3$ on the other hand,
+  is not an eigenvector since $T(ee_3) = ee_2 + 2 ee_3$.
 ]
 
 == [TEXT] Nilpotent maps
 
 Bear with me for a moment. First, define:
-#definition[
+#definition(title: [Definition: Nilpotent map])[
   A map $T : V -> V$ is *nilpotent* if $T^m$ is the zero map for some integer $m$.
   (Here $T^m$ means "$T$ applied $m$ times".)
 ]
 What's an example of a nilpotent map?
 #example(title: [The "descending staircase"])[
-  Let $V = k^(plus.o 3)$ have basis $e_1$, $e_2$, $e_3$.
+  Let $V = RR^3$ have basis $ee_1$, $ee_2$, $ee_3$.
   Then the map $T$ which sends
-  $ e_3 |-> e_2 |-> e_1 |-> 0 $
-  is nilpotent, since $T(e_1) = T^2(e_2) = T^3(e_3) = 0$,
-  and hence $T^3(v) = 0$ for all $v in V$.
+  $ ee_3 |-> ee_2 |-> ee_1 |-> bf(0) $
+  is nilpotent, since $T(ee_1) = T^2(ee_2) = T^3(ee_3) = bf(0)$,
+  and hence $T^3(bf(v)) = bf(0)$ for all $bf(v) in V$.
 ]
 The $3 times 3$ descending staircase has matrix representation
 $ T = mat(0, 1, 0; 0, 0, 1; 0, 0, 0). $
@@ -959,9 +955,9 @@ You'll notice this is a Jordan block.
 That's a pretty nice example.
 As another example, we can have multiple such staircases.
 #example(title: [Double staircase])[
-  Let $V = k^(plus.o 5)$ have basis $e_1$, $e_2$, $e_3$, $e_4$, $e_5$.
+  Let $V = RR^5$ have basis $ee_1$, $ee_2$, $ee_3$, $ee_4$, $ee_5$.
   Then the map
-  $ e_3 |-> e_2 |-> e_1 |-> 0 "and" e_5 |-> e_4 |-> 0 $
+  $ ee_3 |-> ee_2 |-> ee_1 |-> bf(0) "and" ee_5 |-> ee_4 |-> bf(0) $
   is nilpotent.
 ]
 Picture, with some zeros omitted for emphasis:
@@ -980,19 +976,18 @@ it's just the same idea repeated multiple times.
 And in fact we now claim that _all_
 nilpotent maps have essentially that form.
 #thm[Nilpotent Jordan][
-  Let $V$ be a finite-dimensional vector space
-  over an algebraically closed field $k$.
+  Let $V$ be a finite-dimensional $CC$-vector space.
   Let $T : V -> V$ be a nilpotent map.
   Then we can write $V = plus.o.big_(i=1)^m V_i$
   where each $V_i$ has a basis of the form
-  $v_i$, $T(v_i)$, ..., $T^(dim V_i - 1)(v_i)$
-  for some $v_i in V_i$, and such that $T^(dim V_i)(v_i) = 0$.
+  $bf(v)_i$, $T(bf(v)_i)$, ..., $T^(dim V_i - 1)(bf(v)_i)$
+  for some $bf(v)_i in V_i$, and such that $T^(dim V_i)(bf(v)_i) = bf(0)$.
 ] <thm-nilpotent-jordan>
 Hence:
 #idea[
   Every nilpotent map can be viewed as independent staircases.
 ]
-Each chain $v_i$, $T(v_i)$, $T(T(v_i))$, ... is just one staircase.
+Each chain $bf(v)_i$, $T(bf(v)_i)$, $T(T(bf(v)_i))$, ... is just one staircase.
 The proof is given later, but first let me point out where this is going.
 
 Here's the punch line.
@@ -1024,16 +1019,16 @@ Then Nilpotent Jordan will finish the job.
 
 == [TEXT] Reducing to the nilpotent case
 
-#definition[
+#definition(title: [Definition: Invariant subspace])[
   Let $T : V -> V$. A subspace $W subset.eq V$
   is called $T$-*invariant*
-  if $T(w) in W$ for any $w in W$.
+  if $T(bf(w)) in W$ for any $bf(w) in W$.
   In this way, $T$ can be thought of as a map $W -> W$.
 ]
 In this way, the Jordan form is a decomposition of $V$ into invariant subspaces.
 
 Now I'm going to be cheap, and define:
-#definition[
+#definition(title: [Definition: Indecomposable map])[
   A map $T : V -> V$ is called *indecomposable*
   if it's impossible to write $V = W_1 plus.o W_2$
   where both $W_1$ and $W_2$ are nontrivial $T$-invariant spaces.
@@ -1068,7 +1063,7 @@ We will also need the following lemma.
 #proof[
   Consider
   $
-    {0} subset.eq ker T subset.eq ker T^2 subset.eq ker T^3 subset.eq dots.c
+    {bf(0)} subset.eq ker T subset.eq ker T^2 subset.eq ker T^3 subset.eq dots.c
     "  and  "
     V supset.eq op("im") T supset.eq op("im") T^2 supset.eq op("im") T^3 supset.eq dots.c.
   $
@@ -1076,7 +1071,7 @@ We will also need the following lemma.
   for some large integer $N$,
   $ker T^N = ker T^(N+1) = dots.c$
   and $op("im") T^N = op("im") T^(N+1) = op("im") T^(N+2) = dots.c$.
-  When this happens, $ker T^N inter op("im") T^N = {0}$,
+  When this happens, $ker T^N inter op("im") T^N = {bf(0)}$,
   since $T^N$ is an automorphism of $op("im") T^N$.
   On the other hand, by rank-nullity we also have
   $dim ker T^N + dim op("im") T^N = dim V$.
@@ -1086,15 +1081,15 @@ We will also need the following lemma.
 Incredibly, with just that we're almost done!
 Consider a decomposition as above,
 so that $T : V_1 -> V_1$ is an indecomposable map.
-Then $T$ has an eigenvalue $lambda_1$, so let $S = T - lambda_1 op("id")$; hence $ker S != {0}$.
-#ques[
+Then $T$ has an eigenvalue $lambda_1$, so let $S = T - lambda_1 op("id")$; hence $ker S != {bf(0)}$.
+#exer[
   Show that $V_1$ is also $S$-invariant, so we can consider $S : V_1 -> V_1$.
 ]
 By @lem-endomorphism-eventual, we have
 $ V_1 = ker S^N plus.o op("im") S^N $
 for some $N$.
 But we assumed $T$ was indecomposable,
-so this can only happen if $op("im") S^N = {0}$ and $ker S^N = V_1$
+so this can only happen if $op("im") S^N = {bf(0)}$ and $ker S^N = V_1$
 (since $ker S^N$ contains our eigenvector).
 Hence $S$ is nilpotent, so it's a collection of staircases.
 In fact, since $T$ is indecomposable, there is only one staircase.
@@ -1105,37 +1100,37 @@ Hence $V_1$ is a Jordan block, as desired.
 The proof is just induction on $dim V$.
 Assume $dim V >= 1$, and let $W = op("im") T$ be the image of $V$.
 Since $T$ is nilpotent, we must have $W subset.neq V$.
-Moreover, if $W = {0}$ (i.e. $T$ is the zero map) then we're already done.
-So assume ${0} subset.neq W subset.neq V$.
+Moreover, if $W = {bf(0)}$ (i.e. $T$ is the zero map) then we're already done.
+So assume ${bf(0)} subset.neq W subset.neq V$.
 
 By the inductive hypothesis, we can select a good basis of $W$:
 $
   cal(B)' =
   {
-    & T(v_1), T(T(v_1)), T(T(T(v_1))), ... \
-    & T(v_2), T(T(v_2)), T(T(T(v_2))), ... \
+    & T(bf(v)_1), T(T(bf(v)_1)), T(T(T(bf(v)_1))), ... \
+    & T(bf(v)_2), T(T(bf(v)_2)), T(T(T(bf(v)_2))), ... \
     & ..., \
-    & T(v_ell), T(T(v_ell)), T(T(T(v_ell))), ... }
+    & T(bf(v)_ell), T(T(bf(v)_ell)), T(T(T(bf(v)_ell))), ... }
 $
-for some $T(v_i) in W$ (here we have taken advantage of the fact that each element of $W$
-is itself of the form $T(v)$ for some $v$).
+for some $T(bf(v)_i) in W$ (here we have taken advantage of the fact that each element of $W$
+is itself of the form $T(bf(v))$ for some $bf(v)$).
 
 Also, note that there are exactly $ell$ elements of $cal(B)'$ which are in $ker T$
 (namely the last element of each of the $ell$ staircases).
-We can thus complete it to a basis $v_(ell+1), ..., v_m$ (where $m = dim ker T$).
+We can thus complete it to a basis $bf(v)_(ell+1), ..., bf(v)_m$ (where $m = dim ker T$).
 (In other words, the last element of each staircase plus the $m - ell$ new ones are a basis for $ker T$.)
 
 Now consider
 $
   cal(B) =
   {
-    & v_1, T(v_1), T(T(v_1)), T(T(T(v_1))), ... \
-    & v_2, T(v_2), T(T(v_2)), T(T(T(v_2))), ... \
+    & bf(v)_1, T(bf(v)_1), T(T(bf(v)_1)), T(T(T(bf(v)_1))), ... \
+    & bf(v)_2, T(bf(v)_2), T(T(bf(v)_2)), T(T(T(bf(v)_2))), ... \
     & ..., \
-    & v_ell, T(v_ell), T(T(v_ell)), T(T(T(v_ell))), ... \
-    & v_(ell+1), v_(ell+2), ..., v_m }.
+    & bf(v)_ell, T(bf(v)_ell), T(T(bf(v)_ell)), T(T(T(bf(v)_ell))), ... \
+    & bf(v)_(ell+1), bf(v)_(ell+2), ..., bf(v)_m }.
 $
-#ques[
+#exer[
   Check that there are exactly $ell + dim W + (dim ker T - ell) = dim V$ elements.
 ]
 #exer[
@@ -1167,40 +1162,40 @@ However, there are two different senses in which you could say it is repeated.
   because it appears five times on the diagonal.
 - _Geometric_: You could say it really only appears two times:
   because there are only two eigen#emph[vectors]
-  with eigenvalue $7$, namely $e_1$ and $e_4$.
+  with eigenvalue $7$, namely $ee_1$ and $ee_4$.
 
-  Indeed, the vector $e_2$ for example has $T(e_2) = 7 e_2 + e_1$,
+  Indeed, the vector $ee_2$ for example has $T(ee_2) = 7 ee_2 + ee_1$,
   so it's not really an eigenvector!
-  If you apply $T - 7 op("id")$ to $e_2$ twice though,
+  If you apply $T - 7 op("id")$ to $ee_2$ twice though,
   you do get zero.
-#ques[
+#exer[
   In this example,
-  how many times do you need to apply $T - 7 op("id")$ to $e_6$ to get zero?
+  how many times do you need to apply $T - 7 op("id")$ to $ee_6$ to get zero?
 ]
 Both these notions are valid,
 so we will name both.
 To preserve generality,
 we first state the "intrinsic" definition.
-#defn[][
+#definition(title: [Definition: Geometric and algebraic multiplicity])[
   Let $T : V -> V$ be a linear map and $lambda$ a scalar.
   - The *geometric multiplicity*
     of $lambda$ is the dimension $dim V_lambda$
     of the $lambda$-eigenspace.
   - Define the *generalized eigenspace*
     $V^lambda$ to be the subspace of $V$
-    for which $(T - lambda op("id"))^n (v) = 0$ for some $n >= 1$.
+    for which $(T - lambda op("id"))^n (bf(v)) = bf(0)$ for some $n >= 1$.
     The *algebraic multiplicity* of $lambda$ is the
     dimension $dim V^lambda$.
   (Silly edge case: we allow "multiplicity zero"
   if $lambda$ is not an eigenvalue at all.)
-] <def-eigen-multiplicity>
+]
 However in practice you should just count the Jordan blocks.
 #example(title: [An example of eigenspaces via Jordan form])[
   Retain the matrix $T$ mentioned earlier and let $lambda = 7$.
-  - The eigenspace $V_lambda$ has basis $e_1$ and $e_4$,
+  - The eigenspace $V_lambda$ has basis $ee_1$ and $ee_4$,
     so the geometric multiplicity is $2$.
-  - The generalized eigenspace $V^lambda$ has basis $e_1$, $e_2$,
-    $e_4$, $e_5$, $e_6$ so the algebraic multiplicity is $5$.
+  - The generalized eigenspace $V^lambda$ has basis $ee_1$, $ee_2$,
+    $ee_4$, $ee_5$, $ee_6$ so the algebraic multiplicity is $5$.
 ]
 
 To be completely explicit, here is how you think of these in practice:
@@ -1220,11 +1215,11 @@ To be completely explicit, here is how you think of these in practice:
     corresponding to those blocks.
 ]
 #proof[
-  @def-eigen-multiplicity was essentially chosen
+  The definition of multiplicity above was essentially chosen
   to be a basis-free rephrasing of this proposition.
 ]
 
-#ques[
+#exer[
   Show that the geometric multiplicity
   is always less than or equal to the algebraic multiplicity.
 ]
@@ -1235,8 +1230,8 @@ This actually gives us a tentative definition:
 - The determinant is the product of the eigenvalues,
   counted with algebraic multiplicity.
 This definition is okay,
-but it has the disadvantage of requiring the ground
-field to be algebraically closed.
+but it has the disadvantage of requiring us
+to work with $CC$-vector spaces.
 It is also not the definition that is easiest
 to work with computationally.
 
@@ -1246,8 +1241,8 @@ to work with computationally.
 == [TEXT] Characteristic polynomials, and Cayley-Hamilton
 
 Let's connect with the theory of determinants.
-Take a map $T : V -> V$, where $V$ is $n$-dimensional
-over an algebraically closed field,
+Take a map $T : V -> V$, where $V$ is an $n$-dimensional
+$CC$-vector space,
 and suppose its eigenvalues
 are $lambda_1$, $lambda_2$, ..., $lambda_n$ (with repetition).
 Then the *characteristic polynomial* is given by
@@ -1288,7 +1283,7 @@ For instance the determinant definition obscures the following theorem,
 which is actually a complete triviality.
 #thm[Cayley-Hamilton][
   Let $T : V -> V$ be a map of finite-dimensional
-  vector spaces over an algebraically closed field.
+  $CC$-vector spaces.
   Then the map $p_T (T)$ is the zero map.
 ] <thm-cayley-hamilton>
 Here, by $p_T (T)$ we mean that if
@@ -1331,32 +1326,31 @@ then the theorem is almost obvious:
   Similarly it's zero on each of the other $J_i$'s --- end of story.
 ]
 #remark[
-  The Cayley-Hamilton theorem holds without the hypothesis that
-  $k$ is algebraically closed:
-  because for example any real matrix can be regarded
+  The Cayley-Hamilton theorem holds for real vector spaces too,
+  because any real matrix can be regarded
   as a matrix with complex coefficients.
 ]
 
 == [EXER] Exercises
 
-#exer[
+#prob[
   Compute the eigenvalues and eigenvectors for the following matrices:
   $ A = mat(1,1;1,1), quad B = mat(5,1;2,4), quad C = mat(9,0;0,9), quad D = mat(6,1;0,6). $
 ] <exer-eigen-warmup>
 
-#exer[
+#prob[
   Give an example of a $2 times 2$ matrix $T$ with four nonzero entries
   whose eigenvalues are $5$ and $7$.
   Then compute the corresponding eigenvectors.
 ] <exer-eigen-example>
 
-#exerstar[
+#prob[
   Compute the eigenvectors and eigenvalues of the $6 times 6$ matrix
   $ mat(5,0,0,0,0,0; 0,-9,0,0,0,0; 0,0,5,0,0,0; 0,0,0,0,0,0; 0,0,0,0,8,0; 0,0,0,0,1,8). $
   (You can do this question without using any determinants.)
 ] <exer-eigen-6x6>
 
-#exerstar[
+#prob[
   Using the procedure described in @sec-matrix-power, show that
   $ mat(4,3;6,7)^(20) = mat(33333333333333333334, 33333333333333333333;
     66666666666666666666, 66666666666666666667). $
@@ -1373,11 +1367,11 @@ then the theorem is almost obvious:
 #prob[The word "diagonalizable"][
   A linear map $T : V -> V$ (where $dim V$ is finite)
   is said to be *diagonalizable*
-  if it has a basis $e_1$, ..., $e_n$
-  such that each $e_i$ is an eigenvector.
+  if it has a basis $bf(v)_1$, ..., $bf(v)_n$
+  such that each $bf(v)_i$ is an eigenvector.
   #set enum(numbering: "(a)")
   + Explain the name "diagonalizable".
-  + Suppose we are working over an algebraically closed field.
+  + Suppose $V$ is a $CC$-vector space.
     Then show that $T$ is diagonalizable if and only if
     for any $lambda$, the geometric multiplicity of $lambda$
     equals the algebraic multiplicity of $lambda$.
@@ -1385,13 +1379,13 @@ then the theorem is almost obvious:
 
 #prob[Switcharoo][
   Let $V$ be the $CC$-vector space
-  with basis $e_1$ and $e_2$.
-  The map $T : V -> V$ sends $T(e_1) = e_2$ and $T(e_2) = e_1$.
+  with basis $bf(v)_1$ and $bf(v)_2$.
+  The map $T : V -> V$ sends $T(bf(v)_1) = bf(v)_2$ and $T(bf(v)_2) = bf(v)_1$.
   Determine the eigenspaces of $T$.
 ]
 
 #prob[
-  Suppose $T : CC^(plus.o 2) -> CC^(plus.o 2)$
+  Suppose $T : CC^2 -> CC^2$
   is a linear map of $CC$-vector spaces such that $T^(2011) = op("id")$.
   Must $T$ be diagonalizable?
 ]
@@ -1422,8 +1416,7 @@ then the theorem is almost obvious:
 ]
 
 #prob[Determinant is product of eigenvalues][
-  Let $V$ be an $n$-dimensional vector space
-  over an algebraically closed field $k$.
+  Let $V$ be an $n$-dimensional $CC$-vector space.
   Let $T : V -> V$ be a linear map with
   eigenvalues $lambda_1$, $lambda_2$, ..., $lambda_n$
   (counted with algebraic multiplicity).
