@@ -36,6 +36,9 @@
 #include "src/linmap.typ"
 #pagebreak()
 
+#include "src/directsum.typ"
+#pagebreak()
+
 #part[Phase II: Properties of linear maps]
 #include "src/dets.typ"
 #pagebreak()
