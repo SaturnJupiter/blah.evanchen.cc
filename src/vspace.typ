@@ -2,13 +2,12 @@
 
 = Vector spaces
 
-== [TEXT] Definition of a vector space
+== [TEXT] Definition and examples of a vector space <sec-example-vspace>
 
 We'll start with the following definition, which is actually a white lie.
-In @sec-full-def we'll give the actual definition.
 
 #definition(title: [Provisional definition: Vector space])[
-  A *vector space* $V$ is any set obeying the following two requirements:
+  A (real) *vector space* $V$ is any set obeying the following two requirements:
 
   - *Addition axiom*:
     If $bf(v)$ and $bf(w)$ are in $V$, so is $bf(v) + bf(w)$.
@@ -16,6 +15,22 @@ In @sec-full-def we'll give the actual definition.
     If $bf(v)$ is in $V$ and $c$ is a real number, then $c dot bf(v)$ is in $V$.
 
   The elements of $V$ are then referred to as "vectors".
+]
+
+I say this is a white lie because I haven't actually defined "addition"
+$bf(v)+bf(w)$ or "scaling" yet. I will do this in @sec-full-def-vspace.
+However, practically speaking in every example of a vector space we encounter,
+it will be obvious what addition or scaling are intended to be.
+
+#warning(title: [Warning: Multiplication of vectors is banned until Phase III])[
+  In contrast, we do _not_ talk about multiplying two vectors yet,
+  and in fact we explicitly prohibit this operation until Phase III
+  (when we define a dot product).
+  That is, we only allow scaling vectors by real numbers.
+
+  So in Phase I and II, any expression like $bf(v) bf(w)$ or
+  $bf(v) dot bf(w)$ will always be considered a
+  #link("https://web.evanchen.cc/upload/1802/tsafe-1802.pdf")[type error].
 ]
 
 This means that _any_ kind of collection $V$ where the two rules above are satisfied
@@ -26,13 +41,6 @@ or its subspaces, in order to make things more concrete for beginners.
 But that won't be good enough for us: for example, @sec-dets
 (where we define the wedge product and determinant)
 will rely critically on our ability to work in this generality.
-
-#warning(title: [Warning: Multiplication of vectors is banned until Phase III])[
-  Note that we do _not_ talk about multiplying two vectors yet;
-  we only allow scaling vectors by real numbers.
-  That is, in Phase I and II, any expression like $bf(v) bf(w)$ or
-  $bf(v) dot bf(w)$ will always be considered a type-error.
-]
 
 Here is one example to start:
 
@@ -81,22 +89,25 @@ By the end of this chapter, we'll make this notion precise.
     It'll turn out to be $2$-dimensional.
 
   + The real numbers $RR$ form a vector space of dimension $1$.
-  + The set of triples of real numbers
-    $ {(x, y, z) | x, y, z in RR} $
+  + Three-dimensional Euclidean space $RR^3$, defined by
+    $ RR^3 := {⟨x,y,z⟩ | x, y, z in RR} $
     forms a $3$-dimensional vector space.
+  + More generally, $n$-dimensional Euclidean space $RR^n$ defined by
+    $ RR^n := {⟨x_1,...,x_n⟩ | x_1, ..., x_n in RR} $
+    forms an $n$-dimensional vector space.
 ]
 
 #example(title: [Important example: the plane $x+y+z=0$])[
   One important further example is
-  $ V = {(x, y, z) | x + y + z = 0 "and" x, y, z in RR} $
-  which is the set of triples of real numbers $(x,y,z)$ such that $x+y+z=0$.
-  For example, $(3,4,-7)$ is a vector in $V$, as is $(2,-8,6)$, as is the sum
-  $ (3,4,-7) + (2,-8,6) = (5,-4,-1). $
+  $ V = {⟨x, y, z⟩ | x + y + z = 0 "and" x, y, z in RR} $
+  which is the set of triples of real numbers $⟨x,y,z⟩$ such that $x+y+z=0$.
+  For example, $⟨3,4,-7⟩$ is a vector in $V$, as is $(2,-8,6)$, as is the sum
+  $ ⟨3,4,-7⟩ + ⟨2,-8,6⟩ = ⟨5,-4,-1⟩. $
 
   There are a few equivalent ways to write $V$, such as (among others):
-  $ V &= {(x,y,-(x+y)) | x,y in RR} \
-    V &= {(x,-(x+z),z) | x,z in RR} \
-    V &= {(-(y+z),y,z) | y,z in RR}. $
+  $ V &= {⟨x,y,-(x+y)⟩ | x,y in RR} \
+    V &= {⟨x,-(x+z),z⟩ | x,z in RR} \
+    V &= {⟨-(y+z),y,z⟩ | y,z in RR}. $
   However, all of them have the property that there are two variables.
   So we ought to suspect $dim V = 2$, and again, at the end of this chapter, we'll prove it.
 ]
@@ -105,7 +116,7 @@ By the end of this chapter, we'll make this notion precise.
 ]
 #exer[
   Consider instead the set
-  $ S = {(x, y, z) | x + y + z = 1 "and" x, y, z in RR}. $
+  $ S = {⟨x, y, z⟩ | x + y + z = 1 "and" x, y, z in RR}. $
   This set $S$ fails _both_ requirements to be a vector space.
   Find a counterexample for each.
 ]
@@ -120,57 +131,16 @@ By the end of this chapter, we'll make this notion precise.
   + The set of all _differentiable_ functions $f : RR -> RR$ is also a vector space.
 ]
 
-== [SIDENOTE] Vector spaces over fields other than $RR$
+== [TEXT] The definition of basis
 
-#todo[write this section]
+Our first goal will be to make precise an official definition of "dimension".
+To do this we need to introduce the notion of a *basis*.
 
-== [SIDENOTE] If someone is telling you about a vector space $V$, it's their job to tell you how to add and scale <sec-full-def>
+Let's go back to the favorite example
+$ V = {a x^2 + b x + c | a, b, c in RR}. $
+The basic idea is that we "$V$ has ${1,x,x^2}$ as a basis".
+And we can quickly write a definition that makes this precise.
 
-#todo[this is way too mature and needs nerf]
-#definition(title: [Definition: Vector space])[
-  A *vector space* is a set $V$ equipped with an addition $+$
-  and a multiplication by real numbers.
-  The addition must satisfy the following properties
-  for $bf(u), bf(v), bf(w) in V$:
-  #set enum(numbering: "(i)")
-  + $bf(v) + bf(w) = bf(w) + bf(v)$
-    and $(bf(u) + bf(v)) + bf(w) = bf(u) + (bf(v) + bf(w))$.
-  + There is a *zero vector* $bf(0) in V$ with $bf(v) + bf(0) = bf(v)$ for every $bf(v)$.
-  + Every $bf(v)$ has an additive inverse $-bf(v)$ with $bf(v) + (-bf(v)) = bf(0)$.
-  The multiplication must satisfy the following properties
-  for $r, r_1, r_2 in RR$ and $bf(v), bf(v)_1, bf(v)_2 in V$:
-  #set enum(numbering: "(i)", start: 4)
-  + $r_1 dot (r_2 dot bf(v)) = (r_1 r_2) dot bf(v)$.
-  + Multiplication is distributive, meaning
-    $ (r_1 + r_2) dot bf(v) = r_1 dot bf(v) + r_2 dot bf(v)
-      "and"
-      r dot (bf(v)_1 + bf(v)_2) = r dot bf(v)_1 + r dot bf(v)_2. $
-  + $1 dot bf(v) = bf(v)$.
-  + $0 dot bf(v) = bf(0)$.
-    (This is actually extraneous;
-    one can deduce it from the others.)
-  Its elements are called *vectors*
-  and real numbers are called *scalars*.
-  We write vectors in bold.
-]
-#example(title: [Examples with other scalars])[
-  + The complex numbers $CC$ are a $CC$-vector space,
-    and also a (real) vector space.
-]
-
-== [TEXT] Linear independence, spans, and basis
-
-The idea of a basis, the topic of this section,
-gives us another way to capture the notion that
-$ V = {a x^2 + b x + c | a, b, c in RR} $
-is sums of copies of ${1, x, x^2}$.
-This section should be very intuitive, if technical.
-If you can't see why the theorems here "should" be true,
-you're doing it wrong.
-
-Let $V$ be a vector space now.
-We define three very classical notions that you likely are already familiar with.
-If not, fall upon your notion of Euclidean space or $V$ above.
 #definition(title: [Definition: Linear combination])[
   A *linear combination* of some vectors $bf(v)_1, ..., bf(v)_n$
   is a sum of the form $r_1 bf(v)_1 + dots.c + r_n bf(v)_n$,
@@ -178,8 +148,9 @@ If not, fall upon your notion of Euclidean space or $V$ above.
   The linear combination is called *trivial*
   if $r_1 = r_2 = dots.c = r_n = 0$, and *nontrivial* otherwise.
 ]
+
 #definition(title: [Definition: Linear independence, spanning, basis])[
-  Let $bf(v)_1, ..., bf(v)_n$ be elements of a vector space $V$.
+  Let $bf(v)_1$, ..., $bf(v)_n$ be elements of a vector space $V$.
   - It is called *linearly independent* if there
     is no nontrivial linear combination with value $bf(0)$.
     (Observe that $bf(0) = 0 dot bf(v)_1 + 0 dot bf(v)_2 + dots.c + 0 dot bf(v)_n$
@@ -335,6 +306,42 @@ Subspaces behave nicely with respect to bases.
   Omitted, since it is intuitive and the proof is not that enlightening.
   (However, we will use this result repeatedly later on,
   so do take the time to internalize it now.)
+]
+
+
+
+== [SIDENOTE] If someone is telling you about a vector space $V$, it's their job to tell you how to add and scale <sec-full-def-vspace>
+
+
+#definition(title: [Actual official definition: Vector space])[
+  A *vector space* is a set $V$ equipped with an addition $+$
+  and a multiplication by real numbers.
+  The addition must satisfy the following properties
+  for $bf(u), bf(v), bf(w) in V$:
+  #set enum(numbering: "(i)")
+  + $bf(v) + bf(w) = bf(w) + bf(v)$
+    and $(bf(u) + bf(v)) + bf(w) = bf(u) + (bf(v) + bf(w))$.
+  + There is a *zero vector* $bf(0) in V$ with $bf(v) + bf(0) = bf(v)$ for every $bf(v)$.
+  + Every $bf(v)$ has an additive inverse $-bf(v)$ with $bf(v) + (-bf(v)) = bf(0)$.
+  The multiplication must satisfy the following properties
+  for $r, r_1, r_2 in RR$ and $bf(v), bf(v)_1, bf(v)_2 in V$:
+  #set enum(numbering: "(i)", start: 4)
+  + $r_1 dot (r_2 dot bf(v)) = (r_1 r_2) dot bf(v)$.
+  + Multiplication is distributive, meaning
+    $ (r_1 + r_2) dot bf(v) = r_1 dot bf(v) + r_2 dot bf(v)
+      "and"
+      r dot (bf(v)_1 + bf(v)_2) = r dot bf(v)_1 + r dot bf(v)_2. $
+  + $1 dot bf(v) = bf(v)$.
+  + $0 dot bf(v) = bf(0)$.
+    (This is actually extraneous;
+    one can deduce it from the others.)
+  Its elements are called *vectors*
+  and real numbers are called *scalars*.
+  We write vectors in bold.
+]
+#example(title: [Examples with other scalars])[
+  + The complex numbers $CC$ are a $CC$-vector space,
+    and also a (real) vector space.
 ]
 
 == [EXER] Exercises
