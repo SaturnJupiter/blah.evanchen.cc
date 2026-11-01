@@ -39,9 +39,9 @@ The notion which captures this formally is the *direct sum*.
 ]
 
 #example(title: [Euclidean plane])[
-  Take the vector space $RR^2 = {(x, y) | x in RR, y in RR}$.
+  Take the vector space $RR^2 = {⟨x, y⟩ | x in RR, y in RR}$.
   We can consider it as a direct sum of its $x$-axis and $y$-axis:
-  $ X = {(x, 0) | x in RR} "and" Y = {(0, y) | y in RR}. $
+  $ X = {⟨x, 0⟩ | x in RR} "and" Y = {⟨0, y⟩ | y in RR}. $
   Then $RR^2 = X plus.o Y$.
 ]
 

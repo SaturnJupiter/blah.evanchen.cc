@@ -154,7 +154,7 @@ should still be zero.
 Just like $ee_1 and ee_2$ was a basis earlier, we can find the basis
 for general $m$ and $n$.
 #propn[Basis of the wedge product][
-  Let $V$ be a vector space with basis $bf(v)_1, ..., bf(v)_n$.
+  Let $V$ be a vector space with basis $bf(v)_1$, ..., $bf(v)_n$.
   A basis for $and.big^m(V)$ consists of the elements
   $ bf(v)_(i_1) and bf(v)_(i_2) and dots.c and bf(v)_(i_m) $
   where

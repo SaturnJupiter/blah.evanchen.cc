@@ -704,7 +704,7 @@ $
   ).
 $
 That's perhaps _too_ simple, though.
-If we had a fixed basis $bf(v)_1, ..., bf(v)_n$
+If we had a fixed basis $bf(v)_1$, ..., $bf(v)_n$
 then another very "simple" operation
 would just be scaling each basis element $bf(v)_i$ by $lambda_i$,
 i.e. a *diagonal matrix* of the form
@@ -1117,7 +1117,7 @@ is itself of the form $T(bf(v))$ for some $bf(v)$).
 
 Also, note that there are exactly $ell$ elements of $cal(B)'$ which are in $ker T$
 (namely the last element of each of the $ell$ staircases).
-We can thus complete it to a basis $bf(v)_(ell+1), ..., bf(v)_m$ (where $m = dim ker T$).
+We can thus complete it to a basis $bf(v)_(ell+1)$, ..., $bf(v)_m$ (where $m = dim ker T$).
 (In other words, the last element of each staircase plus the $m - ell$ new ones are a basis for $ker T$.)
 
 Now consider

@@ -101,7 +101,7 @@ By the end of this chapter, we'll make this notion precise.
   One important further example is
   $ V = {⟨x, y, z⟩ | x + y + z = 0 "and" x, y, z in RR} $
   which is the set of triples of real numbers $⟨x,y,z⟩$ such that $x+y+z=0$.
-  For example, $⟨3,4,-7⟩$ is a vector in $V$, as is $(2,-8,6)$, as is the sum
+  For example, $⟨3,4,-7⟩$ is a vector in $V$, as is $⟨2,-8,6⟩$, as is the sum
   $ ⟨3,4,-7⟩ + ⟨2,-8,6⟩ = ⟨5,-4,-1⟩. $
 
   There are a few equivalent ways to write $V$, such as (among others):
@@ -142,7 +142,7 @@ The basic idea is that we "$V$ has ${1,x,x^2}$ as a basis".
 And we can quickly write a definition that makes this precise.
 
 #definition(title: [Definition: Linear combination])[
-  A *linear combination* of some vectors $bf(v)_1, ..., bf(v)_n$
+  A *linear combination* of some vectors $bf(v)_1$, ..., $bf(v)_n$
   is a sum of the form $r_1 bf(v)_1 + dots.c + r_n bf(v)_n$,
   where $r_1, ..., r_n in RR$.
   The linear combination is called *trivial*
@@ -184,13 +184,13 @@ With these new terms, we can say a basis is a linearly independent and spanning 
     there is an infinite basis ${1, x, x^2, ...}$.
     The condition that we only use finitely many terms just says
     that the polynomials must have finite degree (which is good).
-  + Let $V = {(x, y, z) | x + y + z = 0 "and" x, y, z in RR}$.
+  + Let $V = {⟨x, y, z⟩ | x + y + z = 0 "and" x, y, z in RR}$.
     Then we expect there to be a basis of size $2$, but unlike previous examples
     there is no immediately "obvious" choice.
     Some working examples include:
-    - $(1, -1, 0)$ and $(1, 0, -1)$,
-    - $(0, 1, -1)$ and $(1, 0, -1)$,
-    - $(5, 3, -8)$ and $(2, -1, -1)$.
+    - $⟨1, -1, 0⟩$ and $⟨1, 0, -1⟩$,
+    - $⟨0, 1, -1⟩$ and $⟨1, 0, -1⟩$,
+    - $⟨5, 3, -8⟩$ and $⟨2, -1, -1⟩$.
 ]
 
 #todo[Example of a basis over $FF_2$.]
@@ -222,8 +222,8 @@ that bases in vector spaces behave as nicely as possible.
 ] <thm-dimension-theorem>
 #proof[
   We prove something stronger:
-  Assume $bf(v)_1, ..., bf(v)_n$ is a spanning set
-  while $bf(w)_1, ..., bf(w)_m$ is linearly independent. We claim that $n >= m$.
+  Assume $bf(v)_1$, ..., $bf(v)_n$ is a spanning set
+  while $bf(w)_1$, ..., $bf(w)_m$ is linearly independent. We claim that $n >= m$.
   #exer[
     Show that this claim is enough to imply the theorem.
   ]
@@ -265,11 +265,11 @@ On the other hand, the set of all polynomials
 $RR[x]$ is _infinite-dimensional_
 (which should be intuitively clear).
 
-A basis $bf(v)_1, ..., bf(v)_n$ of $V$ is really cool
+A basis $bf(v)_1$, ..., $bf(v)_n$ of $V$ is really cool
 because it means that to specify $bf(w) in V$,
 I only have to specify $a_1, ..., a_n in RR$,
 and then let $bf(w) = a_1 bf(v)_1 + dots.c + a_n bf(v)_n$.
-You can even think of $bf(w)$ as $(a_1, ..., a_n)$.
+You can even think of $bf(w)$ as $⟨a_1, ..., a_n⟩$.
 To put it another way, we always have
 $ V = RR bf(v)_1 plus.o RR bf(v)_2 plus.o dots.c plus.o RR bf(v)_n. $
 
@@ -282,7 +282,7 @@ $ V = RR bf(v)_1 plus.o RR bf(v)_2 plus.o dots.c plus.o RR bf(v)_n. $
 ]
 
 #example(title: [Spans])[
-  Let $V$ be a vector space and $bf(v)_1, ..., bf(v)_m$ be any vectors of $V$.
+  Let $V$ be a vector space and $bf(v)_1$, ..., $bf(v)_m$ be any vectors of $V$.
   The *span* of these vectors is defined as the set
   $ {a_1 bf(v)_1 + dots.c + a_m bf(v)_m | a_1, ..., a_m in RR}. $
   Note that it is a subspace of $V$ as well!
@@ -298,9 +298,9 @@ Subspaces behave nicely with respect to bases.
   Then
   #set enum(numbering: "(a)")
   + $V'$ is also finite-dimensional.
-  + If $bf(v)_1, ..., bf(v)_m$ is a basis of $V'$, then there exist
-    $bf(v)_(m+1), ..., bf(v)_n$ in $V$ such that
-    $bf(v)_1, ..., bf(v)_n$ is a basis of $V$.
+  + If $bf(v)_1$, ..., $bf(v)_m$ is a basis of $V'$, then there exist
+    $bf(v)_(m+1)$, ..., $bf(v)_n$ in $V$ such that
+    $bf(v)_1$, ..., $bf(v)_n$ is a basis of $V$.
 ] <thm-basis-completion>
 #proof[
   Omitted, since it is intuitive and the proof is not that enlightening.

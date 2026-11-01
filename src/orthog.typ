@@ -67,7 +67,7 @@ Thus, we can generally assume our bases are orthonormal.
 Worth remarking:
 #example(title: [The dot product is the "only" inner form])[
   Let $V subset.eq RR^n$ be a subspace,
-  and consider _any_ orthonormal basis $bf(v)_1, ..., bf(v)_m$.
+  and consider _any_ orthonormal basis $bf(v)_1$, ..., $bf(v)_m$.
   Then we have that
   $
     (a_1 bf(v)_1 + dots.c + a_m bf(v)_m) dot (b_1 bf(v)_1 + dots.c + b_m bf(v)_m)

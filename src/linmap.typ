@@ -23,9 +23,9 @@ between vector spaces. Can you guess the definition?
 #example(title: [Examples of linear maps])[
   + For any vector spaces $V$ and $W$ there is a trivial linear map sending everything to $bf(0) in W$.
   + For any vector space $V$, there is the identity isomorphism $op("id") : V -> V$.
-  + The map $RR^3 -> RR$ by $(a, b, c) |-> 4a + 2b + c$ is a linear map.
+  + The map $RR^3 -> RR$ by $⟨a, b, c⟩ |-> 4a + 2b + c$ is a linear map.
   + Let $V$ be the set of real polynomials of degree at most $2$.
-    The map $RR^3 -> V$ by $(a, b, c) |-> a x^2 + b x + c$ is an _isomorphism_.
+    The map $RR^3 -> V$ by $⟨a, b, c⟩ |-> a x^2 + b x + c$ is an _isomorphism_.
   + Let $V$ be the set of real polynomials of degree at most $2$.
     The map $V -> RR$ by $a x^2 + b x + c |-> 9a + 3b + c$
     is a linear map, which can be described as "evaluation at $3$".
@@ -71,9 +71,9 @@ Note that this notion of isomorphism really only cares about the size of the bas
   But this seems kind of rude.
   Spaces often are more than just triples: $a x^2 + b x + c$ is a polynomial,
   and so it has some "essence" to it that you'd lose if you
-  compressed it into $(a, b, c)$.
+  compressed it into $⟨a, b, c⟩$.
 
-  Moreover, a lot of spaces, like the set of vectors $(x, y, z)$ with $x + y + z = 0$,
+  Moreover, a lot of spaces, like the set of vectors $⟨x, y, z⟩$ with $x + y + z = 0$,
   do not have an obvious choice of basis.
   Thus to cast such a space into $RR^n$
   would require you to make arbitrary decisions.
@@ -193,7 +193,7 @@ Here's more examples.
   By looking at the unit circle, we see that
   $ T(ee_1) = vec(cos 30 degree, sin 30 degree) = (sqrt(3)/2, 1/2). $
   The vector $ee_2$ is $90 degree$ further along
-  $ T(ee_2) = vec(cos 120 degree, sin 120 degree) = (-1/2, sqrt(3)/2). $
+  $ T(ee_2) = vec(cos 120 degree, sin 120 degree) = ⟨-1/2, sqrt(3)/2⟩. $
   Glue these together and output $T$ as the matrix
   $ T = mat(sqrt(3)/2, -1/2; 1/2, sqrt(3)/2). #qedhere $
 ]
@@ -332,8 +332,8 @@ Let's go back to modern language,
 where we work with finite-dimensional spaces,
 and any basis of the spaces (rather than a fixed basis like in the previous section).
 
-Pick a finite-dimensional vector space $V$ with _some_ basis $bf(v)_1, ..., bf(v)_m$
-and a vector space $W$ with basis $bf(w)_1, ..., bf(w)_n$.
+Pick a finite-dimensional vector space $V$ with _some_ basis $bf(v)_1$, ..., $bf(v)_m$
+and a vector space $W$ with basis $bf(w)_1$, ..., $bf(w)_n$.
 Suppose I have a map $T : V -> W$ and I want to tell you what $T$ is.
 It would be awfully inconsiderate of me to try and tell you what $T(bf(v))$
 is at every point $bf(v)$.
@@ -353,7 +353,7 @@ I can actually just tell you what $T(bf(v)_1)$ is in terms of this basis.
 Specifically, there are unique $a_(11), a_(21), ..., a_(n 1) in RR$ such that
 $ T(bf(v)_1) = a_(11) bf(w)_1 + a_(21) bf(w)_2 + dots.c + a_(n 1) bf(w)_n. $
 So rather than telling you the value of $T(bf(v)_1)$ in some abstract space $W$,
-I could just tell you what $a_(11), a_(21), ..., a_(n 1)$ were.
+I could just tell you what $a_(11)$, $a_(21)$, ..., $a_(n 1)$ were.
 Then I'd repeat this for $T(bf(v)_2)$, $T(bf(v)_3)$, all the way up to $T(bf(v)_m)$,
 and that would tell you everything you need to know about $T$.
 
@@ -446,8 +446,8 @@ A very common use case is picking a convenient basis for a map $T$.
 #thm[Picking a basis for linear maps][
   Let $T : V -> W$ be a map of finite-dimensional vector spaces,
   with $n = dim V$, $m = dim W$.
-  Then there exists a basis $bf(v)_1, ..., bf(v)_n$ of $V$
-  and a basis $bf(w)_1, ..., bf(w)_m$ of $W$,
+  Then there exists a basis $bf(v)_1$, ..., $bf(v)_n$ of $V$
+  and a basis $bf(w)_1$, ..., $bf(w)_m$ of $W$,
   as well as a nonnegative integer $k$, such that
   $
     T(bf(v)_i) = cases(
@@ -462,9 +462,9 @@ A very common use case is picking a convenient basis for a map $T$.
   it's a repeated application of @thm-basis-completion.
 
   Let $ker T$ have dimension $n - k$.
-  We can pick $bf(v)_(k+1), ..., bf(v)_n$ a basis of $ker T$.
-  Then extend it to a basis $bf(v)_1, ..., bf(v)_n$ of $V$.
-  The map $T$ is injective over the span of $bf(v)_1, ..., bf(v)_k$
+  We can pick $bf(v)_(k+1)$, ..., $bf(v)_n$ a basis of $ker T$.
+  Then extend it to a basis $bf(v)_1$, ..., $bf(v)_n$ of $V$.
+  The map $T$ is injective over the span of $bf(v)_1$, ..., $bf(v)_k$
   (since only $bf(0)$ is in the kernel) so its images in $W$ are linearly independent.
   Setting $bf(w)_i = T(bf(v)_i)$ for each $i$,
   we get some linearly independent set in $W$.
@@ -504,8 +504,8 @@ Here's a cute application#footnote[Source: Communicated to me
 by Joe Harris at the first Harvard-MIT Undergraduate Math Symposium.]
 of linear algebra to a theorem from high school.
 #thm[Lagrange interpolation][
-  Let $x_1, ..., x_(n+1)$ be distinct real numbers
-  and $y_1, ..., y_(n+1)$ any real numbers.
+  Let $x_1$, ..., $x_(n+1)$ be distinct real numbers
+  and $y_1$, ..., $y_(n+1)$ any real numbers.
   Then there exists a _unique_
   polynomial $P$ of degree at most $n$
   such that $ P(x_i) = y_i $ for every $i$.
@@ -523,7 +523,7 @@ says there is a unique line joining two points.
     once you finish this exercise.
   ]
   Then consider the linear map $T : V -> W$ given by
-  $ P |-> (P(x_1), ..., P(x_(n+1))). $
+  $ P |-> ⟨P(x_1), ..., P(x_(n+1))⟩. $
   This is indeed a linear map because,
   well, $T(P + Q) = T(P) + T(Q)$ and $T(c P) = c T(P)$.
   It also happens to be injective: if $P in ker T$,
