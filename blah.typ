@@ -33,6 +33,9 @@
 #include "src/vspace.typ"
 #pagebreak()
 
+#include "src/subspace.typ"
+#pagebreak()
+
 #include "src/vspace2.typ"
 #pagebreak()
 

@@ -152,7 +152,12 @@ This book is divided into three phases.
 
 == [TEXT] Conventions used in this book <sec-notation>
 
-=== Conventions for variable name
+=== Conventions for notations
+
+The sets $RR$, $QQ$, $CC$ denotes the set of real numbers, rational numbers, and complex numbers.
+The symbol $:=$, borrowed from computer science, means "is defined as".
+
+For variable names:
 
 - Vectors will always be denoted by lowercase bold letters.
   Examples: $bf(v)$ or $bf(w)_3$.
@@ -161,7 +166,23 @@ This book is divided into three phases.
 - Vector spaces and sets are also denoted by uppercase Roman letters, like $V$.
 - Real numbers are denoted by lowercase Roman or Greek letters.
   Examples: $c$, $n$, $r$, or $lambda$.
-- $RR$, $QQ$, $CC$ denotes the set of real numbers, rational numbers, and complex numbers.
+
+When we discuss $RR^n$, we always consider the elements as _column_ vectors;
+the notation $ vec(x_1, dots.v, x_n) $ is most accurate.
+However, this uses up a lot of space, so we also permit the shorter version
+$ ⟨x_1, ..., x_n⟩ := vec(x_1, dots.v, x_n) $
+(note the use of angle brackets).
+
+The vectors $bf(e)_1$, $bf(e)_2$, ..., $bf(e)_n$ always specifically refer to the
+standard basis vectors for $RR^n$:
+$
+  bf(e)_1 := vec(1,0,dots.v,0), #h(1em)
+  bf(e)_2 := vec(0,1,dots.v,0), #h(1em)
+  ..., #h(1em)
+  bf(e)_n := vec(0,0,dots.v,n).
+$
+
+For the zero vector, we use the notation $bf(0)$.
 
 === Set theory notation
 
