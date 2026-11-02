@@ -480,8 +480,8 @@ it follows directly (by looking at each component)
 that adding two vectors in $RR^n$ is commutative too. And so on.
 
 My sense is asking a student to verify these seven axioms for every vector space they encounter
-be more distracting than helpful for less experienced undergraduates.
-That's why this book restricts ourselves to "obvious" addition and scaling operations,
+would be more distracting than helpful for less experienced undergraduates.
+That's why this book restricts attention to "obvious" addition and scaling operations,
 where the truth of the axioms is taken for granted.
 
 == [EXER] Exercises
