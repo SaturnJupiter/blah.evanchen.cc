@@ -17,6 +17,8 @@
 
 #todo[cover artwork]
 
+#image("figures/lovevectors.png")
+
 #pagebreak()
 
 #toc
