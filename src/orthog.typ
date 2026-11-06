@@ -2,9 +2,10 @@
 
 = Orthonormal bases
 
-#todo[Napkin states this section for general inner product spaces;
-  here it's restricted to subspaces of $RR^n$ with the dot product.
-  Decide whether to introduce abstract inner products.]
+#danger[
+  *THIS CHAPTER HAS NOT BEEN WRITTEN YET.*
+  For now, this is just a dump of loosely corresponding content from Napkin/LAMV.
+]
 
 == [TEXT] Orthogonality
 

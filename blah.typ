@@ -15,7 +15,7 @@
   report-style: true,
 )
 
-#todo[cover artwork]
+#todo[provide actual cover artwork rather than placeholder]
 
 #image("figures/lovevectors.png")
 

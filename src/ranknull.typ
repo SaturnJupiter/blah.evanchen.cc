@@ -2,6 +2,11 @@
 
 = Rank <ch-rank>
 
+#danger[
+  *THIS CHAPTER HAS NOT BEEN WRITTEN YET.*
+  For now, this is just a dump of loosely corresponding content from Napkin/LAMV.
+]
+
 == [TEXT] Kernels and rank-nullity
 
 #example(title: [Kernels])[

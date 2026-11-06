@@ -2,6 +2,11 @@
 
 = Linear maps
 
+#danger[
+  *THIS CHAPTER HAS NOT BEEN WRITTEN YET.*
+  For now, this is just a dump of loosely corresponding content from Napkin/LAMV.
+]
+
 == [TEXT] Definition and examples <sec-linmap-def>
 
 #definition(title: [Definition: Linear map])[

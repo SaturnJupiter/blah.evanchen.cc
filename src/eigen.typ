@@ -2,6 +2,11 @@
 
 = Eigenvectors
 
+#danger[
+  *THIS CHAPTER HAS NOT BEEN WRITTEN YET.*
+  For now, this is just a dump of loosely corresponding content from Napkin/LAMV.
+]
+
 In this chapter, we'll define an eigenvalue and eigenvector.
 The first goal of this chapter is that:
 #goal[

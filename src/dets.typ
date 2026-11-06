@@ -2,6 +2,11 @@
 
 = Determinants <sec-dets>
 
+#danger[
+  *THIS CHAPTER HAS NOT BEEN WRITTEN YET.*
+  For now, this is just a dump of loosely corresponding content from Napkin/LAMV.
+]
+
 The goal of this chapter is to give the basis-free
 definition of the determinant:
 that is, we're going to define $det T$

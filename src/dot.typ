@@ -2,6 +2,11 @@
 
 = Dot products <ch-dot>
 
+#danger[
+  *THIS CHAPTER HAS NOT BEEN WRITTEN YET.*
+  For now, this is just a dump of loosely corresponding content from Napkin/LAMV.
+]
+
 The dot product is the first surprising result you'll see in this class,
 because it has _two_ definitions that look nothing alike,
 one algebraic and one geometric.
