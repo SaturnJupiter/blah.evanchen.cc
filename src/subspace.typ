@@ -146,6 +146,11 @@ The notion which captures this formally is the *direct sum*.
 ] <exer-basis-birthday>
 
 #exer[
+  Let $V_1$ and $V_2$ be two three-dimensional subspaces of $RR^5$.
+  Prove that there exists a nonzero vector that is in both $V_1$ and $V_2$.
+]
+
+#exer[
   Let $V$ be a vector space and $S$ a subset of $V$ (not necessarily finite).
   Make sense of the following statement, and prove it:
 

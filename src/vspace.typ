@@ -433,10 +433,11 @@ Here's some practice with the plane $x+y+z=0$ from before:
     element of $V$ makes them not linearly independent.
 ]
 
-#exer[
+#exer[LADW 2.6][
   Suppose that $bf(v)_1$, $bf(v)_2$, and $bf(v)_3$ are three linearly independent vectors
   in a vector space $V$.
-  Prove that $bf(v)_1+bf(v)_2$, $bf(v)_2+bf(v)_3$, and $bf(v)_3+bf(v)_1$ are also three linearly independent vectors.
+  Prove or disprove: $bf(v)_1+bf(v)_2$, $bf(v)_2+bf(v)_3$, and $bf(v)_3+bf(v)_1$
+  must also be linearly independent.
 ]
 
 #exerstar[Napkin 9C][
