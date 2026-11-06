@@ -18,28 +18,14 @@ where theorems can be easy to state but nearly impossible to prove.
 The most famous example to the general public may be Fermat's Last Theorem,
 which states that $a^n + b^n = c^n$ has no positive integer solutions for $n >= 3$.
 
-The first thing to know is that *undergraduate linear algebra is not like number theory*.#footnote[This
-  quote is lifted from an analogous quote in Tom Leinster's _Basic Category Theory_,
-  which is another branch of mathematics.
-  The situation is quite similar there:
-  Leinster goes so far as to say that in beginner-level category theory,
-  "to understand the question is very nearly to know the answer".
+The first thing to know about linear algebra is:
+#idea[
+  Undergraduate linear algebra is not like number theory.
+  In this topic, *to understand the question is very nearly to know the answer.*#footnote[This
+    quote is lifted from an analogous quote in Tom Leinster's _Basic Category Theory_,
+    which is another branch of mathematics where this property is even more pronounced.
+  ]
 ]
-In general, most theorems you will encounter in this course have two distinguishing properties:
-
-1. It will *often seem like the theorem must be true*.
-   That is, if you have done enough concrete examples,
-   the theorem will often be describing something you instinctively know,
-   even if you cannot immediately articulate why.
-
-2. *The proofs will generally not require any "trick"*, or idea coming from thin air.
-   Rather, the proofs are generally carried out by carefully
-   turning your intuition into a full explanation.
-   In the core material, good bookkeeping will tend to trump ingenuity.
-
-There will be some counterexamples to these guidelines, and we'll
-point out such surprising moments when you run into them.
-However, by default your assumption should be "develop instincts, then use them".
 
 Let's give an example that is familiar to you: systems of linear equations.
 Consider the following three systems of equations,
@@ -91,6 +77,22 @@ We can thus summarize this section by saying:
   One major goal of basic linear algebra is to *make this "common sense" precise*.
 ]
 
+To elaborate on this:
+
+1. It will *theorem statements will often "seem" true*.
+   That is, if you have done enough concrete examples,
+   the theorem will often be describing something you instinctively know,
+   even if you cannot immediately articulate why.
+
+2. *The proofs will generally not require any "trick"*, or idea coming from thin air.
+   Rather, the proofs are generally carried out by carefully
+   turning your intuition into a full explanation.
+   In the core material, good bookkeeping will tend to trump ingenuity.
+
+There will be some counterexamples to these guidelines,
+and we'll point out such surprising moments when you run into them.
+However, by default your assumption should be "develop instincts, then use them".
+
 Linear algebra will give you a linguistic framework which will allow you to describe
 what you often already unconsciously know.#footnote[Linguistics
   provides another example of a situation where your brain
@@ -121,8 +123,8 @@ Develop instincts, then use them.
 
 This book is divided into three phases.
 
-- Phase I introduces the concept of a _vector space_ and a _linear map_.
-  We'll define a vector space and a linear map, and be able to see:
+- Phase I and II introduces the concept of a _vector space_ and a _linear map_, respectively.
+  The highlights of each part are showing:
 
   - What a basis of a vector space is, leading us to the concept of dimension
   - How every linear map can be _encoded_ as a matrix,
@@ -134,21 +136,21 @@ This book is divided into three phases.
   where everything is about matrices from beginning to end.
 
   This level of abstraction may be more difficult at the outset.
-  But these notes are intended for potential future math majors, so I make no apology.
+  But these notes are intended for future math majors, so I make no apology.
   And there is a reason for paying this initial cost:
   when foundations are done "correctly", future definitions become _much_ easier to think about.
 
-- In Phase II, we will reap the benefits of the abstractions in Phase I.
+- In Phase III, we will reap the benefits of the abstractions in Phase I.
   For example, we are able to define the determinant much earlier than other textbooks,
   by means of the wedge product.
   From our definition, the formula for a determinant,
   and properties like $det(S T) = det(S) det(T)$, will appear for free.
 
-- In Phase III, we finally introduce the dot product,
+- In Phase IV, we finally introduce the dot product,
   upgrading our ordinary vector spaces into an inner product space instead.
-  This usually happens earlier in other treatments,
-  but we made the intentional decision to postpone the dot product as much as possible
-  just to showcase how much we're able to do with ordinary vector spaces in Phases I and II.
+  The dot product usually happens earlier in other treatments (as early as Lesson 1),
+  but we made the intentional decision to postpone the dot product as much as possible,
+  to showcase how much we're able to do with just ordinary vector spaces first.
 
 == [TEXT] Conventions used in this book <sec-notation>
 

@@ -40,6 +40,8 @@ but otherwise be rather boring.
   Show that this subspace has dimension $n-1$.
 ]
 
+#todo[illustrations from LAMV]
+
 == [TEXT] Spans
 
 Earlier, we referred to the concept that a set of vectors can be spanning.
@@ -72,6 +74,8 @@ $ V' = op("span")(bf(v)_1, ..., bf(v)_k). $
 So spans and subspaces are two ways of expressing the same idea.
 
 #todo[provide examples]
+
+== [RECIPE] Subspaces of $RR^3$
 
 == [TEXT] Completion of bases
 
@@ -126,6 +130,20 @@ The notion which captures this formally is the *direct sum*.
 #todo[mention many directed sums]
 
 == [EXER] Exercises
+
+#todo[$RR^3$ spans from LAMV]
+
+#exer[
+  Take your birthday and write it in eight-digit $Y_1 Y_2 Y_3 Y_4$-$M_1 M_2$-$D_1 D_2$ format.
+  Consider the two vectors
+  $ bf(v)_1 = vec(M_1 M_2, D_1 D_2) " and " bf(v)_2 = vec(Y_1 Y_2, Y_3 Y_4). $
+  For example, if your birthday was May 17, 1994
+  you would take $bf(v)_1 = vec(5, 17)$ and $bf(v)_2 = vec(19, 94)$.
+
+  - Compute the span of those two vectors in $RR^2$.
+  - Find a current or former K-pop idol who gets a different answer from you
+    when they use their birthday.
+] <exer-basis-birthday>
 
 #exer[
   Let $V$ be a vector space and $S$ a subset of $V$ (not necessarily finite).

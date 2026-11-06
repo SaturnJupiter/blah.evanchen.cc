@@ -171,9 +171,7 @@ but this is not true.)
 
 == [EXER] Exercises
 
-#exerstar[
-
-]
+#todo[an exercise about some exotic vector space with + and dot defined weirdly]
 
 #exerstar[
   This exercise gives you a bit of practice with infinite dimensional vector spaces.
@@ -182,7 +180,7 @@ but this is not true.)
     Show that ${1, x, x^2, x^3, ...}$ forms a basis of $RR[x]$.
   - Let $V$ denote the vector space of infinite sequences $(a_1, a_2, a_3, ...)$ of real numbers.
     Let $s_k$ denote the sequence where the $k$'th term is $1$ and the others are $0$, that is,
-    $ s_1 = (1,0,0,0,0,...) \
+    $ s_1 &= (1,0,0,0,0,...) \
       s_2 &= (0,1,0,0,0,...) \
       s_3 &= (0,0,1,0,0,...) \
       &dots.v $

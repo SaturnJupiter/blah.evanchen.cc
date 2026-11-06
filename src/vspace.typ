@@ -23,13 +23,12 @@ I will do this in @sec-full-def-vspace (and you may skip ahead to there if you l
 However, practically speaking in every example of a vector space we encounter,
 it will be obvious what addition or scaling are intended to be.
 
-#warning(title: [Warning: Multiplication of vectors is banned until Phase III])[
+#warning(title: [Warning: Multiplication of vectors is banned until Phase IV])[
   In contrast, we do _not_ talk about multiplying two vectors yet,
-  and in fact we explicitly prohibit this operation until Phase III
+  and in fact we explicitly prohibit this operation until Phase IV
   (when we define a dot product).
   That is, at present, we *only* allow scaling vectors by real numbers.
-
-  So in Phase I and II, any expression like $bf(v) bf(w)$ or
+  Until then, any expression like $bf(v) bf(w)$ or
   $bf(v) dot bf(w)$ will always be considered a
   #link("https://web.evanchen.cc/upload/1802/tsafe-1802.pdf")[type error].
 ]
@@ -145,8 +144,8 @@ Our first goal will be to make precise an official definition of "dimension".
 To do this we need to introduce the notion of a *basis*.
 
 Let's go back to the favorite example
-$ V = {a x^2 + b x + c | a, b, c in RR}. $
-The basic idea is that we "$V$ has ${1,x,x^2}$ as a basis".
+$ PP_2 = {a x^2 + b x + c | a, b, c in RR}. $
+The basic idea is that we "$PP_2$ has ${1,x,x^2}$ as a basis".
 And we can quickly write a definition that makes this precise.
 
 #definition(title: [Definition: Linear combination])[
@@ -157,7 +156,7 @@ And we can quickly write a definition that makes this precise.
   if $r_1 = r_2 = dots.c = r_n = 0$, and *nontrivial* otherwise.
 ]
 Colloquially, the way you should think of this in your head is:
-#align(center)[
+#idea[
   "A linear combination of a set $S$ is a vector you can build out of things in $S$."
 ]
 Some complications arise if $S$ is infinite.
@@ -173,7 +172,7 @@ Let's give a few examples.
 
 #example[
   - For $V = { a x^2 + b x + c | a,b,c in RR }$,
-    the set ${1, x, x^2}$ form a basis of $V$ by definition.
+    the set ${1, x, x^2}$ forms a basis of $V$ by definition.
 
   - For $V = RR^2$ the standard basis vectors $bf(e)_1 = ⟨1,0⟩$ and $bf(e)_2 = ⟨0,1⟩$
     are a basis. Indeed, given any $⟨x,y⟩ in RR^2$, the unique combination is
@@ -403,18 +402,23 @@ Here's some practice with the plane $x+y+z=0$ from before:
 ]
 
 #exer[
-  Recall $PP_n$ denotes the vector space of polynomials of degree at most $n$.
-  Determine $deg PP_n$ as a function of $n$.
+  Show that the following four vectors form a basis of $RR^4$:
+  $
+    vec(1,0,0,0), #h(1em)
+    vec(2,3,0,0), #h(1em)
+    vec(4,5,6,0), #h(1em)
+    vec(7,8,9,10).
+  $
 ]
 
 #exer[
-  Show that the set of $3 times 3$ matrices forms a vector space,
-  and that it is $9$-dimensional.
+  Recall $PP_n$ denotes the vector space of polynomials of degree at most $n$.
+  Determine $dim PP_n$ as a function of $n$.
 ]
 
 #exer[
   Define
-  $ V = {⟨x_1, x_2, ..., x_(100)⟩ | x_1 + x_2 + ... + x_(100) = 0}. $
+  $ V = {⟨x_1, x_2, ..., x_(100)⟩ in RR^(100) | x_1 + x_2 + ... + x_(100) = 0}. $
   Show that $V$ forms a vector space, and calculate its dimension.
 ]
 
@@ -436,9 +440,9 @@ Here's some practice with the plane $x+y+z=0$ from before:
 ]
 
 #exerstar[Napkin 9C][
-  Let's say a _magic square_ is a $3 times 3$ matrix of real numbers
+  Let's say a _magic square_ is a $3 times 3$ array of real numbers
   where the sum of all diagonals, columns, and rows is equal, such as
   $ mat(8, 1, 6; 3, 5, 7; 4, 9, 2). $
   Show that the set of magic squares forms a vector space
-  and calculate its dimension.
+  (with addition and scaling done component-wise) and calculate its dimension.
 ]
