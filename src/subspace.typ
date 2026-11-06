@@ -87,6 +87,43 @@ Subspaces behave nicely with respect to bases.
 
 #todo[prove this]
 
+== [TEXT] Direct sums
+
+#todo[clean this section up]
+
+Let's return to the quadratic polynomial example, and consider
+$ V = {a x^2 + b x + c | a, b, c in RR}. $
+You may have noticed is that somehow
+the $x^2$, $x$ and $1$ terms don't "talk to each other".
+They're totally unrelated.
+In other words, we can consider the three sets
+$
+  RR x^2 &:= {a x^2 | a in RR} \
+  RR x &:= {b x | b in RR} \
+  RR &:= {c | c in RR}.
+$
+Then $V$ quite literally consists of the "sums of these sets".
+Specifically, every element of $V$ can be written _uniquely_
+as the sum of one element from each of these sets.
+This motivates us to write
+$ V = RR x^2 plus.o RR x plus.o RR. $
+The notion which captures this formally is the *direct sum*.
+
+#definition(title: [Definition: Direct sum of subspaces])[
+  Let $V$ be a vector space.
+  Let $V_1$ and $V_2$ be subsets of $V$ which are themselves vector spaces.
+  Then we write $V = V_1 plus.o V_2$ and say $V$ is a *direct sum* of $V_1$ and $V_2$
+  if every element from $V$ can be written uniquely as the sum
+  of an element from $V_1$ and $V_2$.
+]
+
+#example(title: [$RR^2$ is the direct sum of the $x$ and $y$ axes])[
+  Take the vector space $RR^2 = {⟨x, y⟩ | x in RR, y in RR}$.
+  We can consider it as a direct sum of its $x$-axis and $y$-axis:
+  $ X = {⟨x, 0⟩ | x in RR} "and" Y = {⟨0, y⟩ | y in RR}. $
+  Then $RR^2 = X plus.o Y$.
+]
+
 == [EXER] Exercises
 
 #exer[
@@ -96,4 +133,12 @@ Subspaces behave nicely with respect to bases.
   #align(center)[
     "$S$ is a subspace of $V$ if and only if $op("span")(S) = S$".
   ]
+]
+
+#exer[
+  Let $V$ be the vector space consisting of all polynomials of degree at most $100$.
+
+  - Show that the odd polynomials in $V$ form a subspace $V_1$, and compute $deg V_1$.
+  - Show that the even polynomials in $V$ form a subspace $V_2$, and compute $deg V_2$.
+  - Show that $V = V_1 plus.o V_2$.
 ]
