@@ -2,6 +2,16 @@
 
 BLAH is a basic linear algebra textbook aimed at prospective undergraduate math majors.
 
+> [!CAUTION]
+> This is a work in progress and most chapters are not written yet.
+> You probably don't want to use it in production for a while.
+
+## Download link
+
+The outputted textbook can be downloaded at the following link:
+
+> <https://web.evanchen.cc/textbooks/blah.pdf>
+
 ## Status
 
 - Phase I has a skeleton written out.
