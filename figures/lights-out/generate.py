@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Generate the 3x3 Lights Out figures used in src/lights-out.typ.
 Run via `make lights-out` (or `make`) from the repository root.
@@ -88,14 +87,20 @@ def board(lit: set[int], selected: int | None) -> str:
     w, h = x1 - x0, y1 - y0
     lines = [
         '<?xml version="1.0" encoding="UTF-8" standalone="no"?>',
-        '<svg xmlns="http://www.w3.org/2000/svg" '
-        'xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1"',
+        (
+            '<svg xmlns="http://www.w3.org/2000/svg" '
+            'xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1"'
+        ),
         f'\twidth="{w:g}" height="{h:g}" viewBox="{x0:g} {y0:g} {w:g} {h:g}">',
         DEFS,
-        f'\t<rect width="{size}" height="{size}" rx="8" ry="8" x="6" y="6" '
-        'style="fill:#cccccc;stroke:none" />',
-        f'\t<rect width="{size}" height="{size}" rx="8" ry="8" x="0" y="0" '
-        'style="fill:#cccccc;stroke:#000000;stroke-width:2" />',
+        (
+            f'\t<rect width="{size}" height="{size}" rx="8" ry="8" x="6" y="6" '
+            'style="fill:#cccccc;stroke:none" />'
+        ),
+        (
+            f'\t<rect width="{size}" height="{size}" rx="8" ry="8" x="0" y="0" '
+            'style="fill:#cccccc;stroke:#000000;stroke-width:2" />'
+        ),
     ]
     for k in range(1, N * N + 1):
         r, c = divmod(k - 1, N)
@@ -114,7 +119,9 @@ def board(lit: set[int], selected: int | None) -> str:
         r, c = divmod(selected - 1, N)
         x, y = c * CELL, r * CELL
         cx, cy = x + CELL / 2, y + CELL / 2
-        lines.append(f'\t<use xlink:href="#PressHere" transform="translate({x},{y})" />')
+        lines.append(
+            f'\t<use xlink:href="#PressHere" transform="translate({x},{y})" />'
+        )
         lines.append(
             f'\t<use xlink:href="#TheFinger" '
             f'transform="translate({cx},{cy}) scale({FINGER_SCALE})" />'
@@ -129,16 +136,25 @@ def arrow() -> str:
     It has the same height as a board, so sizing both by height lines them up.
     """
     y = N * CELL / 2 - 10
-    return "\n".join([
-        '<?xml version="1.0" encoding="UTF-8" standalone="no"?>',
-        f'<svg xmlns="http://www.w3.org/2000/svg" version="1.1" '
-        f'width="40" height="{BOARD_MAX - BOARD_MIN}" '
-        f'viewBox="0 {BOARD_MIN} 40 {BOARD_MAX - BOARD_MIN}">',
-        f'\t<polygon transform="translate(0,{y})" '
-        'points="23,0 40,10 23,20 23,14 0,14 0,6 23,6" '
-        'style="fill:#0000ff;stroke:none" />',
-        "</svg>",
-    ]) + "\n"
+    return (
+        "\n".join(
+            [
+                '<?xml version="1.0" encoding="UTF-8" standalone="no"?>',
+                (
+                    f'<svg xmlns="http://www.w3.org/2000/svg" version="1.1" '
+                    f'width="40" height="{BOARD_MAX - BOARD_MIN}" '
+                    f'viewBox="0 {BOARD_MIN} 40 {BOARD_MAX - BOARD_MIN}">'
+                ),
+                (
+                    f'\t<polygon transform="translate(0,{y})" '
+                    'points="23,0 40,10 23,20 23,14 0,14 0,6 23,6" '
+                    'style="fill:#0000ff;stroke:none" />'
+                ),
+                "</svg>",
+            ]
+        )
+        + "\n"
+    )
 
 
 def main() -> None:
