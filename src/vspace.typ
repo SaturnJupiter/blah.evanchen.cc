@@ -517,6 +517,10 @@ Anyway, the good news is most of the time we are going to only work with finite 
 when we take about things like linear combinations or choosing a basis.
 Thus this distinction can be mostly swept under the rug.
 
+== [RECAP] Recap
+
+#todo[write a recap]
+
 == [EXER] Exercises
 
 #exer[
