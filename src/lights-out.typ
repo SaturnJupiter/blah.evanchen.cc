@@ -1,15 +1,15 @@
 #import "@local/evan:1.0.0":*
 
-= Bonus Chapter: Lights Out <ch-lights-out>
+= Bonus Chapter: _Lights Out_ <ch-lights-out>
 
 _This chapter is an example application and can be safely skipped._
 
-== [SIDENOTE] Rules of _Lights Out_, and the first few results
+== [SIDENOTE] Rules of _Lights Out_
 
 Here's Wikipedia's description, except I replaced $5$ with $n$:
 
 #quote[
-  Lights Out is an electronic game released by Tiger Electronics in 1995.
+  _Lights Out_ is an electronic game released by Tiger Electronics in 1995.
   The game consists of an $n times n$ grid of lights.
   When the game starts, a random number or a stored pattern of these lights is switched on.
   Pressing any of the lights will toggle it and the adjacent lights.
@@ -20,11 +20,13 @@ Here's a picture of someone playing for $n=5$, making two moves:
 
 #figure(
   image("/media/lo-illustration.svg", width: auto),
-  caption: [Illustration of the Lights Out game.
+  caption: [Illustration of the _Lights Out_ game.
   (Figure in #link("https://commons.wikimedia.org/wiki/File:LightsOutIllustration.svg")[public domain].)],
 ) <fig-lightsout>
 
-In this chapter we'll show that Lights Out is really a linear algebra problem over $FF_2$.
+== [SIDENOTE] Examples of _Lights Out_ theorems
+
+In this chapter we'll show that _Lights Out_ is really a linear algebra problem over $FF_2$.
 As a result, by casting the problem appropriately in linear algebra language,
 we will be able to prove three theorems:
 
@@ -228,22 +230,44 @@ At this point, the first advertised theorem, @thm-lights-num-solvable, is comple
   Combine @prop-lights-span with @prop-2-to-the-dim to conclude @thm-lights-num-solvable.
 ]
 
+== [SIDENOTE] Every $3 times 3$ Lights Out puzzles has a unique solution
+
+In this section, we will still only focus on $n = 3$,
+but these results do _not_ generalize to all $n$.
+Our goal is to prove:
+
+#propn[
+  On a $3 times 3$ board, every _Lights Out_ puzzle has a unique solution.
+] <propn-lights-out-3-unique>
+
+The basic strategy of the proof is to show that $bf(m)_i$ are _spanning_ in $FF_2^9$.
+Then we can apply @propn-50-off-basis to conclude $bf(m)_i$ are a _basis_,
+and then we're done.
+
+#exer[
+  Solve the puzzle when only one edge light is on (e.g., light 2).
+] <exer-one-light>
+
+#exer[
+  Consider any vector with exactly one $1$ (i.e. a standard basis vector for $FF_2^9$).
+  Show that it's in the span of the move vectors, by considering three cases:
+
+  - If the $1$ is on an "edge" (2,4,6,8), use @exer-one-light once.
+  - If the $1$ is on an "corner" (1,3,7,9), use @exer-one-light twice.
+  - If the $1$ is the "center" (5), use the @exer-one-light times.
+
+  Conclude that $bf(m)_1$, ..., $bf(m)_9$ are indeed spanning.
+]
+
+#exer[
+  Finish the proof of @propn-lights-out-3-unique.
+]
+
 == [EXER] Exercises
 
 #exer[
   Prove that every possible $2 times 2$ Lights Out has a unique solution,
   by showing that the $4$ move vectors form a basis.
-]
-
-#exer[
-  We will work on $3 times 3$ Lights Out puzzles.
-
-  - Solve the puzzle when only one edge light is on (e.g., light 2).
-  - Solve the puzzle when only one corner light is on (e.g., light 1),
-    and when only the center light is on (light 5).
-    Reusing your solution to the first part will make this much easier.
-  - Put these together to show that the $9$ move vectors are spanning in $FF_2^9$.
-  - Prove that every possible $3 times 3$ Lights Out has a unique solution.
 ]
 
 #exer[

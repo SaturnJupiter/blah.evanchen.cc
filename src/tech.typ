@@ -54,8 +54,8 @@ That is, we come up with a wishlist of the _properties_ that we can use,
 without telling you necessarily how the object is built.
 That means we can write theorems like @thm-dimension which will apply in
 _every situation where our axioms hold_.
-By taking the wishlist approach rather than the
-rather than only predefined ones like $RR^n$.
+The wishlist approach allows us to cover more ground
+than if we were confined to only predefined vector spaces like $RR^n$.
 
 === The axioms of addition and scaling
 
@@ -66,7 +66,7 @@ Here's the full definition:
 
 #definition(title: [Actual official definition: Vector space axioms])[
   A *vector space* is a set $V$ equipped with an addition $+$
-  and a multiplication by real numbers.
+  and a scaling by real numbers.
 
   Addition must accept two vectors in $V$ and output a vector in $V$.
   The addition is required to satisfy the following axioms:
@@ -78,8 +78,7 @@ Here's the full definition:
     satisfying $bf(v) + bf(0) = bf(v)$ for every $bf(v)$.
   + Every $bf(v)$ has an additive inverse $- bf(v)$ with $bf(v) + (-bf(v)) = bf(0)$.
 
-  Scalar multiplication must accept a real number
-  plus a vector in $V$ and output a vector in $V$.
+  Scaling must accept a real number plus a vector in $V$ and output a vector in $V$.
   The multiplication is required to satisfy the following axioms:
 
   #set enum(numbering: "(i)", start: 5)
@@ -164,26 +163,32 @@ or "linearly independent and spanning".
 However, with infinite-dimensional vector spaces,
 many of the previous theorems we stated no longer apply.
 Roughly speaking, if the theorem has "$n$" in its statement, it is not legal to just set $n = oo$ and pray.
-For example, @propn-50-off-basis no longer makes sense.
-(An optimist might hope that you could replace it with a claim that
-"in an infinite dimensional vector space, an infinite (linearly independent / spanning set) is a basis",
-but this is not true.)
+For example, @propn-50-off-basis no longer makes sense.#footnote[An
+  optimist might hope that you could replace it with something like the following statement:
+  #quote[
+  "In an infinite dimensional vector space, an infinite (linearly independent / spanning set) is a basis."
+  ]
+  But this is not true at all.
+  So the finiteness of the dimension is actually doing something real,
+  because it gives us results like @propn-50-off-basis that don't work otherwise.
+]
 
 == [EXER] Exercises
 
 #todo[an exercise about some exotic vector space with + and dot defined weirdly]
 
-#exerstar[
-  This exercise gives you a bit of practice with infinite dimensional vector spaces.
-
-  - Consider the vector space of all polynomials $RR[x]$.
-    Show that ${1, x, x^2, x^3, ...}$ forms a basis of $RR[x]$.
-  - Let $V$ denote the vector space of infinite sequences $(a_1, a_2, a_3, ...)$ of real numbers.
-    Let $s_k$ denote the sequence where the $k$'th term is $1$ and the others are $0$, that is,
-    $ s_1 &= (1,0,0,0,0,...) \
-      s_2 &= (0,1,0,0,0,...) \
-      s_3 &= (0,0,1,0,0,...) \
-      &dots.v $
-    Show that the $(s_k)$ are linearly independent but not spanning
-    (thus, they do _not_ form a basis).
+#exer[
+  Consider the vector space of all polynomials $RR[x]$.
+  Show that ${1, x, x^2, x^3, ...}$ forms a basis of $RR[x]$.
+]
+#exer[
+  Let $V$ denote the vector space of infinite sequences $(a_1, a_2, a_3, ...)$ of real numbers.
+  (Addition and scaling are done componentwise.)
+  Let $s_k$ denote the sequence where the $k$'th term is $1$ and the others are $0$, that is,
+  $ s_1 &= (1,0,0,0,0,...) \
+    s_2 &= (0,1,0,0,0,...) \
+    s_3 &= (0,0,1,0,0,...) \
+    &dots.v $
+  Show that the $(s_k)$ are linearly independent but not spanning.
+  Thus, in contrast to the example for $RR[x]$, the $s_i$ do _not_ form a basis.
 ]
