@@ -131,7 +131,7 @@ By the end of this chapter, we'll make this notion precise.
   + The set of all _differentiable_ functions $f : RR -> RR$ is also a vector space.
 ]
 
-== [TEXT] The definition of basis
+== [TEXT] The definition of basis <sec-basis>
 
 Our first goal will be to make precise an official definition of "dimension".
 To do this we need to introduce the notion of a *basis*.
@@ -142,20 +142,18 @@ The basic idea is that we "$V$ has ${1,x,x^2}$ as a basis".
 And we can quickly write a definition that makes this precise.
 
 #definition(title: [Definition: Linear combination])[
-  A *linear combination* of some vectors $bf(v)_1$, ..., $bf(v)_n$
-  is a sum of the form $r_1 bf(v)_1 + dots.c + r_n bf(v)_n$,
+  Suppose $S = {bf(v)_1, ..., bf(v)_n}$ is a finite set of vectors.
+  A *linear combination* of some vectors is a sum of the form $r_1 bf(v)_1 + dots.c + r_n bf(v)_n$,
   where $r_1, ..., r_n in RR$.
   The linear combination is called *trivial*
   if $r_1 = r_2 = dots.c = r_n = 0$, and *nontrivial* otherwise.
 ]
-
-#remark[
-  One can also use the same definition as above with _infinitely_ many elements.
-  If one does so, there is a technical assumption needed
-  requiring that in a linear combination, only finite sums are allowed.
-  We will generally not work with such infinite-dimensional vector spaces in this text,
-  so this distinction will not matter here.
+Colloquially, the way you should think of this in your head is:
+#align(center)[
+  "A linear combination of a set $S$ is a vector you can build out of things in $S$."
 ]
+Some complications arise if $S$ is infinite.
+We defer that discussion to @sec-infinite-lincomb.
 
 #definition(title: [Definition: Basis])[
   A *basis* for a vector space $V$ is a set of elements
@@ -167,7 +165,7 @@ Let's give a few examples.
 
 #example[
   - For $V = { a x^2 + b x + c | a,b,c in RR }$,
-    the set ${1, x, x^2}$ is a basis of $V$ by definition.
+    the set ${1, x, x^2}$ form a basis of $V$ by definition.
 
   - For $V = RR^2$ the standard basis vectors $bf(e)_1 = ⟨1,0⟩$ and $bf(e)_2 = ⟨0,1⟩$
     are a basis. Indeed, given any $⟨x,y⟩ in RR^2$, the unique combination is
@@ -214,7 +212,7 @@ There are words for each of these two halves.
 
 #propn[
   Let $bf(v)_1$, ..., $bf(v)_n$ be elements of a vector space $V$.
-  Then ${bf(v)_i}$ is a basis if and only it is both spanning and linearly independent.
+  Then ${bf(v)_i}$ form a basis if and only it is both spanning and linearly independent.
 ] <propn-basis-iff>
 #todo[write proof]
 
@@ -345,8 +343,8 @@ you only have to prove one of the two requirements in @propn-basis-iff.
 #propn[50% off all bases if you know the dimension][
   Let $V$ be an $n$-dimensional vector space.
 
-  - If $bf(v)_1$, ..., $bf(v)_n$ is spanning, it is a basis.
-  - If $bf(v)_1$, ..., $bf(v)_n$ is linearly independent, it is a basis.
+  - If $bf(v)_1$, ..., $bf(v)_n$ are spanning, they they form a basis.
+  - If $bf(v)_1$, ..., $bf(v)_n$ are linearly independent, they they form a basis.
 ] <propn-50-off-basis>
 
 #todo[Write proof]
@@ -375,7 +373,7 @@ This makes @exer-R2-abcd much easier.
 Here's some practice with the plane $x+y+z=0$ from before:
 
 #exer[
-  Show that $⟨5, 3, -8⟩$ and $⟨2, -1, -1⟩$ is a basis of the plane
+  Show that $⟨5, 3, -8⟩$ and $⟨2, -1, -1⟩$ form a basis of the plane
   $ V = {⟨x, y, z⟩ | x + y + z = 0 "and" x, y, z in RR}. $
 ]
 
@@ -483,6 +481,41 @@ My sense is asking a student to verify these seven axioms for every vector space
 would be more distracting than helpful for less experienced undergraduates.
 That's why this book restricts attention to "obvious" addition and scaling operations,
 where the truth of the axioms is taken for granted.
+
+== [TEXT] Linear combinations of infinite sets <sec-infinite-lincomb>
+
+Let's go back briefly to the definition of a linear combination.
+There is an annoying technical point for infinite sets $S$ that we mention here,
+though it won't come up that often.
+
+In general, we don't ever allow sums with infinitely many terms in these notes.
+(As mathematicians, we're generally scared of infinity,
+because it makes definitions harder to think about.)
+So if we have an infinite set $S$ of vectors,
+we instead say that a linear combination of $S$ is a sum built out of _finitely_ many vectors in $S$.
+Here's the official definition:
+
+#definition(title: [Definition: Linear combination])[
+  Let $S$ be a set of vectors (either finite or infinite) in a vector space $V$.
+  A linear combination of $S$ is a sum of the form
+  $ r_1 bf(v)_1 + dots.c + r_k bf(v)_k $
+  where $k$ is a finite nonnegative integer,
+  $r_1, ..., r_k in RR$ and $bf(v)_1, ..., bf(v)_k in S$.
+]
+The difference here is that we are only sampling $k$ of the vectors from $S$.
+
+- When $S = {bf(v)_1, ..., bf(v)_n}$ was finite,
+  this distinction was irrelevant because you could always just pick $k = n$.
+  If you have a vector you don't want to use, just set the coefficient to $0$.
+  So this definition is not any different from the one we saw in @sec-basis.
+
+- However, if $S$ is infinite, the distinction now actually matters.
+  The sum can never sample all the vectors in $S$;
+  you are using just a finite subset at any moment.
+
+Anyway, the good news is most of the time we are going to only work with finite sets $S$
+when we take about things like linear combinations or choosing a basis.
+Thus this distinction can be mostly swept under the rug.
 
 == [EXER] Exercises
 
