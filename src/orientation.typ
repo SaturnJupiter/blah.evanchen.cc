@@ -184,6 +184,17 @@ $
 
 For the zero vector, we use the notation $bf(0)$.
 
+== Polynomials
+
+The notation $PP_n$ refers to the set of single-variable real polynomials in $x$ of degree at most $n$.
+For example, $ PP_2 := { a x^2 + b x + c | a,b,c in RR }$
+refers to the set of polynomials which are at most degree $2$.
+This notation is slightly non-standard, but it's so common it is hard to avoid.
+
+If we need to refer to the space of _all_ polynomials,
+with no constraints on the degree, we instead write $RR[x]$.
+You could think of this as $PP_oo$ if you wanted, but $RR[x]$ is the more common notation.
+
 === Set theory notation
 
 #todo[Explain $in$]

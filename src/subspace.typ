@@ -17,13 +17,12 @@ Given a vector space, many other vector spaces live inside it.
 This short chapter will introduce the words we use to describe them,
 but otherwise be rather boring.
 
-#example(title: [Example: Subspaces of polynomial])[
-  Let $V = { a x^2 + b x + c | a,b,c in RR }$.
-  The following are examples of subspaces of $V$:
+#example(title: [Example: Subspaces of $PP_2$])[
+  The following are examples of subspaces of $PP_2$:
 
-  - The subset of polynomials in $V$ that are even (that is, $b=0$).
-  - The subset of polynomials in $V$ that are divisible by $x-3$.
-  - The subset of polynomials in $V$ which have $x = 2+i$ as a root.
+  - The subset of polynomials in $PP_2$ that are even (that is, $b=0$).
+  - The subset of polynomials in $PP_2$ that are divisible by $x-3$.
+  - The subset of polynomials in $PP_2$ which have $x = 2+i$ as a root.
     (Here $i=sqrt(-1)$.)
 ]
 
@@ -91,8 +90,8 @@ Subspaces behave nicely with respect to bases.
 
 #todo[clean this section up]
 
-Let's return to the quadratic polynomial example, and consider
-$ V = {a x^2 + b x + c | a, b, c in RR}. $
+Let's return to the quadratic polynomial example
+$ PP_2 = {a x^2 + b x + c | a, b, c in RR}. $
 You may have noticed is that somehow
 the $x^2$, $x$ and $1$ terms don't "talk to each other".
 They're totally unrelated.
@@ -124,6 +123,8 @@ The notion which captures this formally is the *direct sum*.
   Then $RR^2 = X plus.o Y$.
 ]
 
+#todo[mention many directed sums]
+
 == [EXER] Exercises
 
 #exer[
@@ -136,9 +137,7 @@ The notion which captures this formally is the *direct sum*.
 ]
 
 #exer[
-  Let $V$ be the vector space consisting of all polynomials of degree at most $100$.
-
-  - Show that the odd polynomials in $V$ form a subspace $V_1$, and compute $deg V_1$.
-  - Show that the even polynomials in $V$ form a subspace $V_2$, and compute $deg V_2$.
-  - Show that $V = V_1 plus.o V_2$.
+  - Show that the odd polynomials in $PP_(100)$ form a subspace $V_1$, and compute $deg V_1$.
+  - Show that the even polynomials in $PP_(100)$ form a subspace $V_2$, and compute $deg V_2$.
+  - Show that $PP_(100) = V_1 plus.o V_2$.
 ]
