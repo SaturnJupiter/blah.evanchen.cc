@@ -1,7 +1,11 @@
 ASY_INPUTS := $(wildcard figures/*.asy)
 SVG_OUTPUTS := $(ASY_INPUTS:.asy=.svg)
 
-all: $(SVG_OUTPUTS) blah.pdf
+# Special case: figures for lights-out
+LO_NAMES := grid press-1 1 2 3 4 5 6 7 8 9 puzzle puzzle-m2 sol-1 sol-2 sol-3 sol-4 arrow
+LO_OUTPUTS := $(foreach n,$(LO_NAMES),figures/lights-out/lo-$(n).svg)
+
+all: $(SVG_OUTPUTS) $(LO_OUTPUTS) blah.pdf
 
 TYPST_PACKAGE_PATH ?= $(shell typst info -f yaml | sed -n 's/^  package-path: //p')
 EVAN_VERSION := 1.0.0
@@ -16,12 +20,17 @@ install-evan:
 	done
 	@echo "I've installed @local/evan:$(EVAN_VERSION) to $(EVAN_DEST)"
 
-figs: $(SVG_OUTPUTS)
+figs: $(SVG_OUTPUTS) lights-out
+
+lights-out: $(LO_OUTPUTS)
 
 figures/%.svg: figures/%.asy
 	cd figures; asy -f svg $(notdir $<) -o $(basename $(notdir $@))
 
-blah.pdf: blah.typ $(wildcard src/*.typ) $(SVG_OUTPUTS)
+$(LO_OUTPUTS) &: figures/lights-out/generate.py
+	python3 $<
+
+blah.pdf: blah.typ $(wildcard src/*.typ) $(SVG_OUTPUTS) $(LO_OUTPUTS)
 	typst compile $<
 
-.PHONY: all figs install-evan
+.PHONY: all figs lights-out install-evan

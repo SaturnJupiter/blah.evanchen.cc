@@ -66,9 +66,12 @@ For this example $PP_2$, we can check the two axioms in the definition above are
 
 From the way $PP_2$ is written, you probably already have a hunch this vector space
 has "dimension $3$", in the sense "it takes three real numbers to specify an element of $PP_2$".
-In general, the correct instinct is "the dimension of a vector space $PP_2$ is
-the number of real numbers needed to specify a vector in $PP_2$".
-By the end of this chapter, we'll make this notion precise.
+In general, the correct instinct is
+#idea[
+  The dimension of a vector space $V$ is
+  the number of real numbers needed to identify a vector in $V$.
+  By the end of this chapter, we'll make this into a real definition.
+]
 
 #exer[
   In the quadratic polynomial example,
@@ -83,11 +86,9 @@ By the end of this chapter, we'll make this notion precise.
   Like in the previous example, we'll mention what the dimension of each example turns out to be,
   to test your instincts (even though we haven't defined dimension officially yet).
 
-  - The complex numbers $CC = {a + b i | a, b in RR}$ are a vector space too.
+  - The complex numbers $CC = {a + b i | a, b in RR}$ are a two-dimensional vector space too.
     (The sum of two complex numbers is a complex number;
     scaling a complex number by a real number gives a complex number.)
-    It'll turn out to be $2$-dimensional.
-
   - The real numbers $RR$ form a vector space of dimension $1$.
   - Three-dimensional Euclidean space $RR^3$, defined by
     $ RR^3 := {⟨x,y,z⟩ | x, y, z in RR} $
@@ -96,7 +97,6 @@ By the end of this chapter, we'll make this notion precise.
     the addition and scaling are done componentwise:
     $ ⟨x_1, y_1, z_1⟩ + ⟨x_2, y_2, z_2⟩ &:= ⟨x_1+x_2, y_1+y_2, z_1+z_2⟩ \
       c dot ⟨x,y,z⟩ &:= ⟨c x, c y, c z⟩. $
-
   - More generally, $n$-dimensional Euclidean space $RR^n$ defined by
     $ RR^n := {⟨x_1,...,x_n⟩ | x_1, ..., x_n in RR} $
     forms an $n$-dimensional vector space, under componentwise addition and scaling.
@@ -263,7 +263,7 @@ From start to finish, there is only thing you can do.
 So in fact for $RR^2$ we know how to describe exactly what the possible bases are?
 Unless... why did we only look at the case of two elements?
 
-== [TEXT] Dimension
+== [TEXT] Dimension <sec-dim>
 
 Well, if you have common sense, you might have instinctively known this
 without even realizing it.

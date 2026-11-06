@@ -1,6 +1,6 @@
 #import "@local/evan:1.0.0":*
 
-= Rank
+= Rank <ch-rank>
 
 == [TEXT] Kernels and rank-nullity
 

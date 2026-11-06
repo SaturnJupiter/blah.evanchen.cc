@@ -9,11 +9,8 @@ However, it's possible to replace $RR$ with many other structures#footnote[The c
 We consider three such replacements:
 
 - $CC$, the complex numbers. This will come up later.
-- $QQ$, the rational numbers.
-  This will mostly come up in a few supplemental examples to concepts later on,
-  but is not a core dependency and can be safely skipped.
-- $FF_2$, the integers modulo $2$.
-  Like $QQ$, this is only for optional supplemental examples and can be skipped.
+- $QQ$, the rational numbers. Used only in the optional chapter @ch-numfield.
+- $FF_2$, the integers modulo $2$. Used only in the optional chapter @ch-lights-out.
 
 Some instructors with more sanity points than me may decide to unilaterally omit this chapter.
 
@@ -104,12 +101,24 @@ we just need to be careful that addition and multiplication are always considere
   $ ⟨0,1,0⟩ + ⟨0,1,1⟩ = ⟨0+0, 1+1, 0+1⟩ = ⟨0,0,1⟩. $
 ]
 
+The nice thing about finite-dimensional $FF_2$-vector spaces is that they
+actually have finitely many _vectors_ in them,
+so we can actually write these more concretely.
+
+#propn[
+  Let $V$ be a $n$-dimensional $FF_2$-vector space.
+  Then $V$ has $2^n$ vectors.
+] <prop-2-to-the-dim>
+#exer[
+  Prove @prop-2-to-the-dim.
+]
+
 In these notes, $FF_2$-vector spaces are only used in the optional chapter @ch-lights-out,
 on the #link("https://en.wikipedia.org/wiki/Lights_Out_(game)")[Lights Out game].
 
 == [EXER] Exercises
 
 #exer[
-  Let $V$ be a $100$-dimensional $FF_2$-vector space.
-  How many vectors are in $V$?
+  Let $V$ be an $n$-dimensional _complex_ vector space.
+  Prove that $V$ can also be regarded as a real vector space, and that $dim V = 2n$.
 ]

@@ -5,29 +5,54 @@
 There are two things that I'd like every student to know
 before diving into the actual math:
 
-- (@sec-instincts) Most of basic linear algebra is about making "common sense" precise; and
-- (@sec-roadmap) The high-level roadmap of where we're going,
+- @sec-instincts: Most of basic linear algebra is about making "common sense" precise; and
+- @sec-roadmap: The high-level roadmap of where we're going,
    and how it's likely to be different from other textbooks you might have seen before.
 
 In @sec-notation we mention some conventions used in this book.
 
 == [TEXT] Develop instincts, then use them <sec-instincts>
 
-In mathematics, there are some fields such as number theory
-where theorems can be easy to state but nearly impossible to prove.
-The most famous example to the general public may be Fermat's Last Theorem,
-which states that $a^n + b^n = c^n$ has no positive integer solutions for $n >= 3$.
-
-The first thing to know about linear algebra is:
-#idea[
-  Undergraduate linear algebra is not like number theory.
-  In this topic, *to understand the question is very nearly to know the answer.*#footnote[This
-    quote is lifted from an analogous quote in Tom Leinster's _Basic Category Theory_,
-    which is another branch of mathematics where this property is even more pronounced.
-  ]
+My favorite quote from the preface of a math textbook
+comes from #link("https://arxiv.org/abs/1612.09375")[Tom Leinster's _Basic Category Theory_],
+which is a branch of math you might see later.
+Here's the quote (emphasis mine):
+#quote[
+  As for the exercises, I join every other textbook author in exhorting you to do them;
+  but there is a further important point.
+  In subjects such as number theory and combinatorics,
+  some questions are simple to state but extremely hard to answer.
+  *Basic category theory is not like that.
+  To understand the question is very nearly to know the answer.*
+  In most of the exercises, there is only one possible way to proceed.
+  So, if you are stuck on an exercise, a likely remedy is to go back through each term
+  in the question and make sure that you understand it _in full_.
+  Take your time. Understanding, rather than problem solving,
+  is the main challenge of learning category theory.
 ]
 
-Let's give an example that is familiar to you: systems of linear equations.
+The first thing to know about linear algebra is that the same kind of advice applies for us:
+#idea[
+  Basic linear algebra works a lot like Leinster's quote.
+  *Understanding, rather than problem solving, is the main challenge*.
+]
+
+To elaborate on this, in linear algebra, the following heuristics often help:
+
+1. *Theorem statements will often "seem" true*.
+   That is, if you have done enough concrete examples,
+   the theorem will often be describing something you instinctively know,
+   even if you cannot immediately articulate why.
+
+2. *The proofs will generally not require any "trick"*, or idea coming from thin air.
+   Rather, the proofs are generally carried out by
+   _carefully unwinding definitions_ and _translating intuition into formal language_.
+   Good bookkeeping will be much more important than ingenuity.
+
+This is not true for a lot of other places in undergraduate math.
+(For example, I would say it's not true for multivariable calculus or real analysis.)
+
+To make this concrete, let's give an example that is familiar to you: systems of linear equations.
 Consider the following three systems of equations,
 where the numbers have been chosen randomly#footnote[Just kidding they're actually the digits of $pi$.].
 
@@ -70,28 +95,13 @@ you may already know what you _expect_ to happen:
 
 At the moment, you probably don't have a way to say exactly what "very likely" means,
 or exactly why you already have these suspicions.
-But you may find that some "common sense" has already taken hold in your head.
+But you may find that some "common sense" has already taken hold in your head:
+there _must_ be _some_ relation between the number of equations and the number of unknowns.
 We can thus summarize this section by saying:
 
 #goal[
   One major goal of basic linear algebra is to *make this "common sense" precise*.
 ]
-
-To elaborate on this:
-
-1. It will *theorem statements will often "seem" true*.
-   That is, if you have done enough concrete examples,
-   the theorem will often be describing something you instinctively know,
-   even if you cannot immediately articulate why.
-
-2. *The proofs will generally not require any "trick"*, or idea coming from thin air.
-   Rather, the proofs are generally carried out by carefully
-   turning your intuition into a full explanation.
-   In the core material, good bookkeeping will tend to trump ingenuity.
-
-There will be some counterexamples to these guidelines,
-and we'll point out such surprising moments when you run into them.
-However, by default your assumption should be "develop instincts, then use them".
 
 Linear algebra will give you a linguistic framework which will allow you to describe
 what you often already unconsciously know.#footnote[Linguistics
@@ -111,17 +121,17 @@ what you often already unconsciously know.#footnote[Linguistics
     though they don't happen to exist, but _vlim_ and _mtar_ couldn't possibly be English."
     This is despite the fact you were never taught what the English constraints are.
 ]
-It does this my giving you a toolbox of new vocabulary and theorem statements
+It does this by giving you a toolbox of new vocabulary and theorem statements
 that pin these instincts into place.
 For example, you will soon be able to replace the words "very likely"
-with "has full rank", or reason in terms of dimensions.
+with "has full rank" (@ch-rank), or reason in terms of dimensions (@sec-dim).
 But even though your instructor may ask you to prove things,
 or apply vocabulary that is new to you, *you must never lose sight of common sense*.
 Develop instincts, then use them.
 
 == [TEXT] An roadmap of the landscape <sec-roadmap>
 
-This book is divided into three phases.
+This book is divided into four phases.
 
 - Phase I and II introduces the concept of a _vector space_ and a _linear map_, respectively.
   The highlights of each part are showing:
@@ -137,27 +147,23 @@ This book is divided into three phases.
 
   This level of abstraction may be more difficult at the outset.
   But these notes are intended for future math majors, so I make no apology.
-  And there is a reason for paying this initial cost:
-  when foundations are done "correctly", future definitions become _much_ easier to think about.
+  And there is a reason for paying this initial down payment:
+  with foundations done correctly, Phases III and IV become way easier.
 
-- In Phase III, we will reap the benefits of the abstractions in Phase I.
+- In Phase III, we will reap the benefits of the foundations in Phase I and II.
   For example, we are able to define the determinant much earlier than other textbooks,
   by means of the wedge product.
   From our definition, the formula for a determinant,
   and properties like $det(S T) = det(S) det(T)$, will appear for free.
 
-- In Phase IV, we finally introduce the dot product,
-  upgrading our ordinary vector spaces into an inner product space instead.
+- In Phase IV, we finally introduce the dot product.
   The dot product usually happens earlier in other treatments (as early as Lesson 1),
   but we made the intentional decision to postpone the dot product as much as possible,
   to showcase how much we're able to do with just ordinary vector spaces first.
 
 == [TEXT] Conventions used in this book <sec-notation>
 
-=== Conventions for notations
-
-The sets $RR$, $QQ$, $CC$ denotes the set of real numbers, rational numbers, and complex numbers.
-The symbol $:=$, borrowed from computer science, means "is defined as".
+=== Variable names
 
 For variable names:
 
@@ -168,6 +174,12 @@ For variable names:
 - Vector spaces and sets are also denoted by uppercase Roman letters, like $V$.
 - Real numbers are denoted by lowercase Roman or Greek letters.
   Examples: $c$, $n$, $r$, or $lambda$.
+
+=== Notations
+
+The sets $RR$, $QQ$, $CC$ denotes the set of real numbers, rational numbers, and complex numbers.
+
+The symbol $:=$, borrowed from computer science, means "is defined as".
 
 When we discuss $RR^n$, we always consider the elements as _column_ vectors;
 the notation $ vec(x_1, dots.v, x_n) $ is most accurate.
@@ -186,18 +198,18 @@ $
 
 For the zero vector, we use the notation $bf(0)$.
 
-== Polynomials
+=== Set theory notation
+
+#todo[Explain $in$]
+#todo[Explain set builder notation]
+
+=== Polynomials
 
 The notation $PP_n$ refers to the set of single-variable real polynomials in $x$ of degree at most $n$.
-For example, $ PP_2 := { a x^2 + b x + c | a,b,c in RR }$
+For example, $ PP_2 := { a x^2 + b x + c | a,b,c in RR } $
 refers to the set of polynomials which are at most degree $2$.
 This notation is slightly non-standard, but it's so common it is hard to avoid.
 
 If we need to refer to the space of _all_ polynomials,
 with no constraints on the degree, we instead write $RR[x]$.
 You could think of this as $PP_oo$ if you wanted, but $RR[x]$ is the more common notation.
-
-=== Set theory notation
-
-#todo[Explain $in$]
-#todo[Explain set builder notation]

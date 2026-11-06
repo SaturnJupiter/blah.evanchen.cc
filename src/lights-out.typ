@@ -2,7 +2,9 @@
 
 = Bonus Chapter: Lights Out <ch-lights-out>
 
-_This chapter is an aside and can be safely skipped._
+_This chapter is an example application and can be safely skipped._
+
+== [SIDENOTE] Rules of _Lights Out_, and the first few results
 
 Here's Wikipedia's description, except I replaced $5$ with $n$:
 
@@ -14,10 +16,240 @@ Here's Wikipedia's description, except I replaced $5$ with $n$:
   The goal of the puzzle is to switch all the lights off.
 ]
 
-Here's a picture of someone trying to play for $n=5$:
+Here's a picture of someone playing for $n=5$, making two moves:
 
 #figure(
-  image("/media/lightsout.svg", width: auto),
+  image("/media/lo-illustration.svg", width: auto),
   caption: [Illustration of the Lights Out game.
   (Figure in #link("https://commons.wikimedia.org/wiki/File:LightsOutIllustration.svg")[public domain].)],
 ) <fig-lightsout>
+
+In this chapter we'll show that Lights Out is really a linear algebra problem over $FF_2$.
+As a result, by casting the problem appropriately in linear algebra language,
+we will be able to prove three theorems:
+
+#thm[
+  The number of solvable _Lights Out_ puzzles is always a power of $2$, i.e.
+  of the form $2^k$ for some nonnegative integer $k$.
+] <thm-lights-num-solvable>
+
+#thm[
+  If a _Lights Out_ puzzle is solvable,
+  the number of ways to solve it (ignoring order of moves or repeated moves) is
+  always the same number, namely $2^(n^2-k)$ (where $2^k$ is the number of solvable puzzles).
+] <thm-lights-num-solutions>
+
+#thm[
+  The _Lights Out_ puzzle where every light is on initially is always solvable.
+] <thm-lights-grobber>
+
+We'll be able to prove @thm-lights-num-solvable by the end of this chapter.
+Proving @thm-lights-num-solutions and @thm-lights-grobber
+will need to wait until the end of @ch-rank,
+at which point we'll provide exercises to complete those proofs.
+
+These are by no means the only results you can prove about Lights Out.
+But they give a starting point and a nice showcase of our general theory.
+
+== [TEXT] Modeling _Lights Out_ using linear algebra
+
+So that we can draw illustrations concretely, we specialize to $n=3$.
+Let's number the cells of the grid from $1$ to $9$ as shown in @fig-lo-grid (left).
+We then consider the nine possible moves,
+encoding each move as a vector in $FF_2^9$.
+For example, selecting the cell marked $1$ would toggle the cells $1$, $2$, $4$,
+so we define the _move vector_
+$ bf(m)_1 := ⟨1,1,0,1,0,0,0,0,0⟩; $
+again as in @fig-lo-grid (center and right).
+
+#figure(
+  grid(
+    columns: 4,
+    column-gutter: (3em, 0.8em, 0.8em),
+    align: center + horizon,
+    image("/figures/lights-out/lo-grid.svg", height: 3.2cm),
+    image("/figures/lights-out/lo-press-1.svg", height: 3.2cm),
+    image("/figures/lights-out/lo-arrow.svg", height: 3.2cm),
+    image("/figures/lights-out/lo-1.svg", height: 3.2cm),
+  ),
+  caption: [The $3 times 3$ grid with cells numbered $1$ to $9$.
+    The move $bf(m)_1 := ⟨1,1,0,1,0,0,0,0,0⟩$ toggles cells $1$, $2$, $4$.]
+) <fig-lo-grid>
+
+To really make everything fully explicit, here are all $9$ move vectors
+and their corresponding illustrations, in @fig-lo-all-moves.
+We've written the components of the vectors in three lines in a suggestive way,
+to make it easier to compare to the image,
+but you should still think of them as vectors in $FF_2^9$.
+
+#figure(
+  grid(
+    columns: 6,
+    align: (center + horizon, left + horizon) * 3,
+    column-gutter: (0.3em, 1.2em) * 3,
+    row-gutter: 0.6em,
+    image("/figures/lights-out/lo-1.svg", width: 1.9cm),
+    $ bf(m)_1 := ⟨ & 1,1,0, \
+              & 1,0,0, \
+              & 0,0,0 ⟩ $,
+    image("/figures/lights-out/lo-2.svg", width: 1.9cm),
+    $ bf(m)_2 := ⟨ & 1,1,1, \
+              & 0,1,0, \
+              & 0,0,0 ⟩ $,
+    image("/figures/lights-out/lo-3.svg", width: 1.9cm),
+    $ bf(m)_3 := ⟨ & 0,1,1, \
+              & 0,0,1, \
+              & 0,0,0 ⟩ $,
+    image("/figures/lights-out/lo-4.svg", width: 1.9cm),
+    $ bf(m)_4 := ⟨ & 1,0,0, \
+              & 1,1,0, \
+              & 1,0,0 ⟩ $,
+    image("/figures/lights-out/lo-5.svg", width: 1.9cm),
+    $ bf(m)_5 := ⟨ & 0,1,0, \
+              & 1,1,1, \
+              & 0,1,0 ⟩ $,
+    image("/figures/lights-out/lo-6.svg", width: 1.9cm),
+    $ bf(m)_6 := ⟨ & 0,0,1, \
+              & 0,1,1, \
+              & 0,0,1 ⟩ $,
+    image("/figures/lights-out/lo-7.svg", width: 1.9cm),
+    $ bf(m)_7 := ⟨ & 0,0,0, \
+              & 1,0,0, \
+              & 1,1,0 ⟩ $,
+    image("/figures/lights-out/lo-8.svg", width: 1.9cm),
+    $ bf(m)_8 := ⟨ & 0,0,0, \
+              & 0,1,0, \
+              & 1,1,1 ⟩ $,
+    image("/figures/lights-out/lo-9.svg", width: 1.9cm),
+    $ bf(m)_9 := ⟨ & 0,0,0, \
+              & 0,0,1, \
+              & 0,1,1 ⟩ $,
+  ),
+  caption: [All nine move vectors for $n=3$.],
+) <fig-lo-all-moves>
+
+Now the punch line is this:
+#idea[
+  Solving a Lights Out puzzle is the same as finding $bf(m)_i$ vectors that sum to the given puzzle.
+]
+
+To illustrate, let's consider the following $3 times 3$ Lights Puzzle:
+#figure(
+  image("/figures/lights-out/lo-puzzle.svg", width: 3.8cm),
+  caption: [A $3 times 3$ puzzle with lights $1$, $3$, $9$ on.],
+) <fig-lo-puzzle>
+We encode the puzzle as a vector as well, in the obvious way:
+$ bf(p) := ⟨ & 1,0,1, \
+          & 0,0,0, \
+          & 0,0,1 ⟩. $
+Then pressing light $2$ corresponds to adding the vector $bf(m)_2$:
+#block(width: 100%, above: 1.2em, below: 1.2em, align(center, grid(
+    columns: 6,
+    align: horizon,
+    column-gutter: 0.6em,
+    $bf(p) + bf(m)_2 =$,
+    $⟨ & 1,0,1, \
+        & 0,0,0, \
+        & 0,0,1 ⟩$,
+    $+$,
+    $⟨ & 1,1,1, \
+        & 0,1,0, \
+        & 0,0,0 ⟩$,
+    $=$,
+    $⟨ & 0,1,0, \
+        & 0,1,0, \
+        & 0,0,1 ⟩.$,
+  )))
+
+#figure(
+  grid(
+    columns: 3,
+    align: center + horizon,
+    column-gutter: 0.8em,
+    image("/figures/lights-out/lo-sol-1.svg", height: 2.4cm), image("/figures/lights-out/lo-arrow.svg", height: 2.4cm), image("/figures/lights-out/lo-puzzle-m2.svg", height: 2.4cm),
+  ),
+  caption: [Selecting cell $2$ in the puzzle $bf(p)$ gives $bf(p) + bf(m)_2$.],
+) <fig-lo-puzzle-m2>
+
+Now, suppose I tell you that the answer to our $bf(p)$ in @fig-lo-puzzle is
+to press the three lights $2$, $3$, $6$ (in any order).
+To check this, you would compute
+#block(width: 100%, above: 1.2em, below: 1.2em, align(center, grid(
+    columns: 9,
+    align: horizon,
+    column-gutter: 0.6em,
+    $bf(m)_2 + bf(m)_3 + bf(m)_6 =$,
+    $⟨ & 1,1,1, \
+        & 0,1,0, \
+        & 0,0,0 ⟩$,
+    $+$,
+    $⟨ & 0,1,1, \
+        & 0,0,1, \
+        & 0,0,0 ⟩$,
+    $+$,
+    $⟨ & 0,0,1, \
+        & 0,1,1, \
+        & 0,0,1 ⟩$,
+    $=$,
+    $⟨ & 1,0,1, \
+        & 0,0,0, \
+        & 0,0,1 ⟩$,
+    $= bf(p)$
+  )))
+which when working modulo $2$ is equivalent to
+$ bf(p) + bf(m)_2 + bf(m)_3 + bf(m)_6 = bf(0) $
+and that's exactly what we wanted.
+
+#figure(
+  grid(
+    columns: 7,
+    align: center + horizon,
+    column-gutter: 0.6em,
+    image("/figures/lights-out/lo-sol-1.svg", height: 2.4cm), image("/figures/lights-out/lo-arrow.svg", height: 2.4cm),
+    image("/figures/lights-out/lo-sol-2.svg", height: 2.4cm), image("/figures/lights-out/lo-arrow.svg", height: 2.4cm),
+    image("/figures/lights-out/lo-sol-3.svg", height: 2.4cm), image("/figures/lights-out/lo-arrow.svg", height: 2.4cm),
+    image("/figures/lights-out/lo-sol-4.svg", height: 2.4cm),
+  ),
+  caption: [Illustration of $bf(p) + bf(m)_2 + bf(m)_3 + bf(m)_6 = bf(0)$.],
+) <fig-lo-puzzle-sol>
+
+In summary, solving Lights Out, for any $n$, is exactly equivalent
+to writing the given puzzle as a linear combination of the move vectors $bf(m)_i$.
+
+#propn[
+  An $n times n$ _Lights Out_ puzzle is solvable if and only if
+  its corresponding $FF_2^(n^2)$ vector is in
+  $op("Span")(bf(m)_1, ..., bf(m)_(n^2))$.
+] <prop-lights-span>
+
+
+At this point, the first advertised theorem, @thm-lights-num-solvable, is complete:
+#exer[
+  Combine @prop-lights-span with @prop-2-to-the-dim to conclude @thm-lights-num-solvable.
+]
+
+== [EXER] Exercises
+
+#exer[
+  Prove that every possible $2 times 2$ Lights Out has a unique solution,
+  by showing that the $4$ move vectors form a basis.
+]
+
+#exer[
+  We will work on $3 times 3$ Lights Out puzzles.
+
+  - Solve the puzzle when only one edge light is on (e.g., light 2).
+  - Solve the puzzle when only one corner light is on (e.g., light 1),
+    and when only the center light is on (light 5).
+    Reusing your solution to the first part will make this much easier.
+  - Put these together to show that the $9$ move vectors are spanning in $FF_2^9$.
+  - Prove that every possible $3 times 3$ Lights Out has a unique solution.
+]
+
+#exer[
+  We will work on $4 times 4$ Lights Out puzzles.
+
+  - Show that if all the lights are on, they can all be turned off.
+  - Show that the solution you found is _not_ unique. (One way is to rotate or reflect.)
+  - Conclude that not every $4 times 4$ Lights Out puzzle can be solved.
+]
