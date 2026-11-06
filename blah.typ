@@ -64,4 +64,7 @@
 #include "src/dot.typ"
 #pagebreak()
 
+#include "src/rowspace.typ"
+#pagebreak()
+
 #include "src/orthog.typ"
