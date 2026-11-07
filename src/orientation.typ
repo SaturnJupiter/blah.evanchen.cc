@@ -136,7 +136,7 @@ This book is divided into four phases.
 - Phase I and II introduces the concept of a _vector space_ and a _linear map_, respectively.
   The highlights of each part are showing:
 
-  - What a basis of a vector space is, leading us to the concept of dimension
+  - What a basis of a vector space is, leading us to the concept of dimension.
   - How every linear map can be _encoded_ as a matrix,
     and concepts like matrix multiplication fall out naturally.
 
@@ -208,7 +208,7 @@ For the zero vector, we use the notation $bf(0)$.
 The notation $PP_n$ refers to the set of single-variable real polynomials in $x$ of degree at most $n$.
 For example, $ PP_2 := { a x^2 + b x + c | a,b,c in RR } $
 refers to the set of polynomials which are at most degree $2$.
-This notation is slightly non-standard, but it's so common it is hard to avoid.
+This notation is slightly non-standard, but we will use it a lot.
 
 If we need to refer to the space of _all_ polynomials,
 with no constraints on the degree, we instead write $RR[x]$.
