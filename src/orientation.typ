@@ -3,11 +3,11 @@
 = Orientation
 
 There are two things that I'd like every student to know
-before diving into the actual math:
+before diving into the actual math.
 
-- @sec-instincts: Most of basic linear algebra is about making "common sense" precise; and
+- @sec-instincts: Most of basic linear algebra is about making "common sense" precise.
 - @sec-roadmap: The high-level roadmap of where we're going,
-   and how it's likely to be different from other textbooks you might have seen before.
+   and how it's likely to be different from other textbooks.
 
 In @sec-notation we mention some conventions used in this book.
 
