@@ -315,6 +315,12 @@ That means spanning sets are always at least as large as linearly independent se
   But it contains every $bf(w)_j$ now, all $m$ of them, so $n >= m$.
 ]
 
+Here are some specific exercises/examples that can help you digest the above proof.
+#todo[
+  Design an example of the exchange lemma for $n=3$ and $m=2$, in $RR^3$.
+  Cherry-pick the numbers so that there's only one way to do it.
+]
+
 From this we can conclude:
 
 #thm[Dimension theorem][
