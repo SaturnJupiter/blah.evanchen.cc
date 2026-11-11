@@ -269,6 +269,17 @@ rather than a corollary of the better definition using wedge products.
 
 == Exercises
 
+#exer[
+  Let $M$ be an $n times n$ matrix whose entries are all digits in ${0,1,...,9}$.
+  Suppose each of the $n$ rows, when read as an $n$-digit decimal number,
+  gives a multiple of $d$, for some positive integer $d$.
+  Show that $det M$ is a multiple of $d$.
+
+  (For example, if $d=163$, then one choice of $M$ might be $M = mat(3,2,6;4,8,9;8,1,5)$,
+  since $326$, $489$, and $815$ are all multiples of $d$.
+  Indeed, $det M = -163$.)
+]
+
 #prob[Column operations][
   Show that for any real numbers $x_(i j)$ (here $1 <= i, j <= n$) we have
   $
