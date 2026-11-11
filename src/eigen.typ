@@ -16,7 +16,7 @@ The first goal of this chapter is that:
 After that, we will develop the theory of eigenvalues and eigenvectors,
 the so-called "Jordan canonical form".
 
-== [TEXT] The problem of finding eigenvectors
+== The problem of finding eigenvectors
 
 Let's define the relevant term first:
 
@@ -50,7 +50,7 @@ Let's define the relevant term first:
 The goal of this chapter is to show, given
 a matrix $T$, how we can find its eigenvectors (besides $bf(0)$).
 
-== [TEXT] How to come up with the recipe for eigenvalues
+== How to come up with the recipe for eigenvalues
 
 For this story, our protagonist will be the matrix
 $ A = mat(5, -2; 3, 10). $
@@ -214,7 +214,7 @@ Indeed, let's check this:
   "the eigenvectors with eigenvalue $8$ are the multiples of $vec(200,-300)$"
   and still get credit, but that's silly.
 
-== [RECAP] Summary
+== Summary
 
 To summarize the story above:
 
@@ -241,7 +241,7 @@ I would rather call it the following interlocked thing:
 - To do the cherry-picking, ensure $det(A - lambda I) = 0$
   so that our system is degenerate.
 
-== [RECIPE] Calculating all the eigenvalues
+== Calculating all the eigenvalues
 
 To repeat the story:
 
@@ -487,7 +487,7 @@ Most of the time it's not like that though.
   $ bf(v)_1 = vec(1, frac(3 + sqrt(17), 2)) , quad bf(v)_2 = vec(1, frac(3 - sqrt(17), 2)) . #qedhere $
 ]
 
-== [TEXT] What to expect when solving degenerate systems
+== What to expect when solving degenerate systems
 
 When carrying out the recipe for finding eigenvectors and eigenvalues,
 after cherry-picking $lambda$, you have to solve a degenerate system of equations.
@@ -552,7 +552,7 @@ for $x$ and $y$, as a function of $z$.
 I think this particular example works out to $x = -109/29 z$, $y = 37/29 z$.
 And it indeed fits the third equation too.
 
-== [SIDENOTE] Complex eigenvalues
+== $star.filled$ Complex eigenvalues
 
 Even in the $2 times 2$ case, you'll find a lot of matrices $M$ with real coefficients
 have no eigenvectors.
@@ -617,7 +617,7 @@ The answer is that you just get some complex numbers instead.
   $ bf(v)_1 = vec(i, 1) , quad bf(v)_2 = vec(- i, 1). #qedhere $
 ]
 
-== [TEXT] Trace and determinant <sec-trace-det>
+== Trace and determinant <sec-trace-det>
 
 #definition(title: [Definition: Trace])[
   The trace is the sum of the diagonal entries of the matrix.
@@ -638,7 +638,7 @@ like the example we got where $(lambda-5)^2 = 0 ==> lambda = 5$.
 You need to define repetition correctly to handle these edge cases;
 we'll do so in @sec-multiplicity.
 
-== [SIDENOTE] Application of eigenvectors: matrix powers <sec-matrix-power>
+== $star.filled$ Application of eigenvectors: matrix powers <sec-matrix-power>
 
 I couldn't resist including this because
 it shows you a good use of eigenvalues in a seemingly unrelated problem,
@@ -693,7 +693,7 @@ But I'll show you how to do it with eigenvectors.
   $ M^(100) = mat(2^(100), 3^(100)-2^(100); 0, 3^(100)). #qedhere $
 ]
 
-== [TEXT] Why you should care about a nice basis
+== Why you should care about a nice basis
 
 We know that a square matrix $T$ is really just
 a linear map from $V$ to $V$.
@@ -759,7 +759,7 @@ gives us the right way to think about this.
   these assumptions.
 ]
 
-== [TEXT] Eigenspaces
+== Eigenspaces
 
 In the "getting lucky" example, we saw that there were two very nice
 vectors, $bf(v)_1$ and $bf(v)_1 + bf(v)_2$, for which $T$ did something very simple.
@@ -838,7 +838,7 @@ This is not a big loss:
 any real matrix can be interpreted as a complex matrix
 whose entries just happen to be real, for example.
 
-== [TEXT] The Jordan form
+== The Jordan form
 
 So that you know exactly where I'm going,
 here's the main theorem.
@@ -934,7 +934,7 @@ which is an eigenvector with eigenvalue $lambda_i$.
   is not an eigenvector since $T(ee_3) = ee_2 + 2 ee_3$.
 ]
 
-== [TEXT] Nilpotent maps
+== Nilpotent maps
 
 Bear with me for a moment. First, define:
 #definition(title: [Definition: Nilpotent map])[
@@ -1022,7 +1022,7 @@ This gives us a plan to proceed: we need to break $V$ into
 a bunch of subspaces such that $T - lambda op("id")$ is nilpotent over each subspace.
 Then Nilpotent Jordan will finish the job.
 
-== [TEXT] Reducing to the nilpotent case
+== Reducing to the nilpotent case
 
 #definition(title: [Definition: Invariant subspace])[
   Let $T : V -> V$. A subspace $W subset.eq V$
@@ -1100,7 +1100,7 @@ Hence $S$ is nilpotent, so it's a collection of staircases.
 In fact, since $T$ is indecomposable, there is only one staircase.
 Hence $V_1$ is a Jordan block, as desired.
 
-== [SIDENOTE] Proof of nilpotent Jordan
+== $star.filled$ Proof of nilpotent Jordan
 
 The proof is just induction on $dim V$.
 Assume $dim V >= 1$, and let $W = op("im") T$ be the image of $V$.
@@ -1145,7 +1145,7 @@ $
 ]
 Hence $cal(B)$ is a basis of the desired form.
 
-== [TEXT] Algebraic and geometric multiplicity <sec-multiplicity>
+== Algebraic and geometric multiplicity <sec-multiplicity>
 
 This is some convenient notation:
 let's consider the matrix in Jordan form
@@ -1243,7 +1243,7 @@ to work with computationally.
 #todo[Napkin says "the next two chapters will give us a better definition" here;
   the determinant chapter now comes before this one, and trace isn't covered yet.]
 
-== [TEXT] Characteristic polynomials, and Cayley-Hamilton
+== Characteristic polynomials, and Cayley-Hamilton
 
 Let's connect with the theory of determinants.
 Take a map $T : V -> V$, where $V$ is an $n$-dimensional
@@ -1336,7 +1336,7 @@ then the theorem is almost obvious:
   as a matrix with complex coefficients.
 ]
 
-== [EXER] Exercises
+== Exercises
 
 #prob[
   Compute the eigenvalues and eigenvectors for the following matrices:

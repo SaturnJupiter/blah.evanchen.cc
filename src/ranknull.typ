@@ -7,7 +7,7 @@
   For now, this is just a dump of loosely corresponding content from Napkin/LAMV.
 ]
 
-== [TEXT] Kernels and rank-nullity
+== Kernels and rank-nullity
 
 #example(title: [Kernels])[
   The *kernel* of a map $T : V -> W$ (written $ker T$) is
@@ -73,7 +73,7 @@ is the so called rank-nullity theorem.
   Conclude the rank-nullity theorem from @thm-linear-map-basis.
 ]
 
-== [SIDENOTE] A cute application: Lagrange interpolation
+== $star.filled$ A cute application: Lagrange interpolation
 
 Here's a cute application#footnote[Source: Communicated to me
 by Joe Harris at the first Harvard-MIT Undergraduate Math Symposium.]

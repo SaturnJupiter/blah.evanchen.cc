@@ -20,7 +20,7 @@ The determinant is only defined for finite-dimensional
 vector spaces, so if you want you can restrict
 your attention to finite-dimensional vector spaces for this chapter.
 
-== [TEXT] Wedge product
+== Wedge product
 
 We're now going to define something called the wedge product.
 
@@ -176,7 +176,7 @@ for general $m$ and $n$.
   in increasing order.
 ]
 
-== [TEXT] The determinant
+== The determinant
 
 Now we're ready to define the determinant.
 Suppose $T : V -> V$ is a square matrix.
@@ -267,7 +267,7 @@ rather than a corollary of the better definition using wedge products.
   yields the Leibniz formula for $n = 3$.
 ]
 
-== [EXER] Exercises
+== Exercises
 
 #prob[Column operations][
   Show that for any real numbers $x_(i j)$ (here $1 <= i, j <= n$) we have

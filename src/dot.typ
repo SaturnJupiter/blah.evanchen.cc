@@ -19,7 +19,7 @@ and some "geometric" side.
 
 #todo[LAMV pointed to its vector-addition parallelogram figure here, which isn't in these notes.]
 
-== [TEXT] Two different definitions of the dot product <sec-dot>
+== Two different definitions of the dot product <sec-dot>
 
 I promised you two definitions right? So here they are.
 
@@ -154,7 +154,7 @@ you'll want to use the dot product.
     $bf(v) dot bf(v) = |bf(v)| |bf(v)| cos(0) = |bf(v)|^2$.
 ]
 
-== [TEXT] Properties of the dot product
+== Properties of the dot product
 
 If you look at the algebraic definition, you should be able to see easily that:
 - $bf(v) dot bf(w) = bf(w) dot bf(v)$, i.e., dot product is commutative.
@@ -165,7 +165,7 @@ I point this out briefly so it's on the record,
 but you'll probably also internalize it automatically as you get
 more practice with actually computing the dot product.
 
-== [TEXT] Projection
+== Projection
 
 Suppose $bf(v)$ and $bf(w)$ are two nonzero vectors in $RR^n$.
 Let $theta$ denote the angle between them.
@@ -219,7 +219,7 @@ See the purple vector in @fig-dot-project1.
   instead of $vec(2,3)$, the answer would be the same.
 ]
 
-== [RECIPE] Projection <sec-recipe-proj>
+== Projection <sec-recipe-proj>
 
 This procedure last section works in general for any vectors, in any number of dimensions.
 The only catch is that we have to pay a bit of attention to $theta < 90 degree$
@@ -324,7 +324,7 @@ Let's also do the example in @fig-dot-project2.
     = (-9)/sqrt(17) vec(4/sqrt(17), 1/sqrt(17)) = vec(-36/17, -9/17). #qedhere $
 ]
 
-== [SIDENOTE] Proofs of the dot product property <sec-dotpf>
+== $star.filled$ Proofs of the dot product property <sec-dotpf>
 
 === Deriving the geometric definition of dot product from the algebraic one  <sec-dotpf-alg>
 
@@ -422,7 +422,7 @@ instead, and replace the parallelogram with a parallelepiped,
 in which case one now has $3$ easy cases.
 And so on in $n$ dimensions.
 
-== [EXER] Exercises
+== Exercises
 
 #prob[
   In four-dimensional space $RR^4$, the vectors $⟨1,2,3,4⟩$

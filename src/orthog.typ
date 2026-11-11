@@ -7,7 +7,7 @@
   For now, this is just a dump of loosely corresponding content from Napkin/LAMV.
 ]
 
-== [TEXT] Orthogonality
+== Orthogonality
 
 Our next goal is to give the geometric notion of "perpendicular".
 The definition is easy enough:
@@ -79,7 +79,7 @@ Worth remarking:
 ]
 And now you know why the dot product expression is so ubiquitous.
 
-== [EXER] Exercises
+== Exercises
 
 #prob[Taiwan IMO camp][
   In a town there are $n$ people and $k$ clubs.

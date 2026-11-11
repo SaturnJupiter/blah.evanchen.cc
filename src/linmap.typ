@@ -7,7 +7,7 @@
   For now, this is just a dump of loosely corresponding content from Napkin/LAMV.
 ]
 
-== [TEXT] Definition and examples <sec-linmap-def>
+== Definition and examples <sec-linmap-def>
 
 #definition(title: [Definition: Linear map])[
   Let $V$ and $W$ be vector spaces.
@@ -81,7 +81,7 @@ Note that this notion of isomorphism really only cares about the size of the bas
   would require you to make arbitrary decisions.
 ]
 
-== [TEXT] Linear maps are determined by a basis <sec-lintransf-def>
+== Linear maps are determined by a basis <sec-lintransf-def>
 
 The important principle to understand is that if you know the values of a transformation $T$
 at enough points, you can recover the rest.
@@ -131,7 +131,7 @@ you should understand the following important statement that we'll use over and 
 For now "basis" refers to just the $n$ vectors $ee_1$, ..., $ee_n$.
 But later on we will generalize this notion to some other settings too.
 
-== [RECIPE] Matrix encoding
+== Matrix encoding
 
 A _matrix_ is a way of _encoding_ the _outputs_ of $T$ using as few numbers as possible.
 That is:
@@ -228,7 +228,7 @@ Another example is the identity function:
   (compared to the "well try multiplying by it" you learned in high school).
 ]
 
-== [TEXT] Matrix multiplication <sec-matrix-mult>
+== Matrix multiplication <sec-matrix-mult>
 
 You should already know for example that
 $ mat(5,6;7,8) mat(1,2;3,4) = mat(23, 34; 31, 46). $
@@ -328,7 +328,7 @@ given the encodings of $S$ and $T$.
     matrix multiplication isn't either.
 ]
 
-== [TEXT] General discussion, for any basis
+== General discussion, for any basis
 
 Let's go back to modern language,
 where we work with finite-dimensional spaces,
@@ -434,7 +434,7 @@ Since the map $T$ itself doesn't refer to any basis,
 the abstract definition will imply that the numerical definition
 doesn't depend on the choice of a basis.
 
-== [EXER] Exercises
+== Exercises
 
 General hint:
 @thm-linear-map-basis will be your best friend

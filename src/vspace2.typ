@@ -14,7 +14,7 @@ We consider three such replacements:
 
 Some instructors with more sanity points than me may decide to unilaterally omit this chapter.
 
-== [TEXT] Vector spaces over $CC$
+== Vector spaces over $CC$
 
 Let's recall our definition of a vector space.
 
@@ -48,7 +48,7 @@ Literally nothing changes if you replace "real" with "complex" and "$RR$" with "
 
 #todo[examples]
 
-== [SIDENOTE] Vector spaces over $QQ$
+== $star.filled$ Vector spaces over $QQ$
 
 You can also replace the word "real"/"complex" with "rational", and it's also OK.
 However, the tradition is to say "$QQ$-vector space" rather than "rational vector space".
@@ -57,7 +57,7 @@ But the examples can feel quite different; these types of vector spaces come up 
 
 We will only use $QQ$-vector spaces in the optional chapter @ch-numfield.
 
-== [SIDENOTE] Vector spaces over $FF_2$
+== $star.filled$ Vector spaces over $FF_2$
 
 Hopefully, you've seen $QQ$, $RR$, and $CC$ in your high school education.
 But unless you went to a fairly good school or dabbled in computer science,
@@ -116,7 +116,7 @@ so we can actually write these more concretely.
 In these notes, $FF_2$-vector spaces are only used in the optional chapter @ch-lights-out,
 on the #link("https://en.wikipedia.org/wiki/Lights_Out_(game)")[Lights Out game].
 
-== [EXER] Exercises
+== Exercises
 
 #exer[
   Let $V$ be an $n$-dimensional _complex_ vector space.

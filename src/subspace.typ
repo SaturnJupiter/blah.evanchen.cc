@@ -2,7 +2,7 @@
 
 = Spans and subspaces
 
-== [TEXT] Subspaces
+== Subspaces
 
 In general, when a vector space lives inside a bigger one, we use the word "subspace"
 
@@ -42,7 +42,7 @@ but otherwise be rather boring.
 
 #todo[illustrations from LAMV]
 
-== [TEXT] Spans
+== Spans
 
 Earlier, we referred to the concept that a set of vectors can be spanning.
 We can generalize this as follows:
@@ -75,9 +75,9 @@ So spans and subspaces are two ways of expressing the same idea.
 
 #todo[provide examples]
 
-== [RECIPE] Subspaces of $RR^3$
+== Subspaces of $RR^3$
 
-== [TEXT] Completion of bases
+== Completion of bases
 
 Subspaces behave nicely with respect to bases.
 
@@ -90,7 +90,7 @@ Subspaces behave nicely with respect to bases.
 
 #todo[prove this]
 
-== [TEXT] Direct sums
+== Direct sums
 
 #todo[clean this section up]
 
@@ -129,7 +129,7 @@ The notion which captures this formally is the *direct sum*.
 
 #todo[mention many directed sums]
 
-== [EXER] Exercises
+== Exercises
 
 #todo[$RR^3$ spans from LAMV]
 

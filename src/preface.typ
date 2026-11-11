@@ -5,4 +5,4 @@
 These notes correspond to a first semester of linear algebra, aimed at math-major students,
 at a typical university.
 
-== [TEXT] Prerequisites
+== Prerequisites

@@ -14,7 +14,7 @@ There are two parts of the preceding chapter that I technically should elaborate
 However, I think for typical undergraduates this material may be too confusing.
 So on a first reading, it's possible to skip this section without too many downstream issues.
 
-== [SIDENOTE] Abstract vector spaces <sec-full-def-vspace>
+== $star.filled$ Abstract vector spaces <sec-full-def-vspace>
 
 One of the important philosophies I tried to drive home with this chapter
 is that anything is a vector space as long as it satisfies the axioms
@@ -118,7 +118,7 @@ would be more distracting than helpful for less experienced undergraduates.
 That's why this book restricts attention to "obvious" addition and scaling operations,
 where the truth of the axioms is taken for granted.
 
-== [SIDENOTE] Linear combinations of infinite sets <sec-inf-lincomb>
+== $star.filled$ Linear combinations of infinite sets <sec-inf-lincomb>
 
 Let's go back briefly to the definition of a linear combination.
 There is an annoying technical point for infinite sets $S$ that we mention here,
@@ -153,7 +153,7 @@ Anyway, the good news is most of the time we are going to only work with finite 
 when we take about things like linear combinations or choosing a basis.
 Thus this distinction can usually be ignored.
 
-== [SIDENOTE] Infinite-dimensional vector spaces <sec-inf-dim>
+== $star.filled$ Infinite-dimensional vector spaces <sec-inf-dim>
 
 With the upgrade definition of "linear combination",
 the definition of basis can be extended to infinite sets.
@@ -173,7 +173,7 @@ For example, @propn-50-off-basis no longer makes sense.#footnote[An
   because it gives us results like @propn-50-off-basis that don't work otherwise.
 ]
 
-== [EXER] Exercises
+== Exercises
 
 #todo[an exercise about some exotic vector space with + and dot defined weirdly]
 

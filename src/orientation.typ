@@ -11,7 +11,7 @@ before diving into the actual math.
 
 In @sec-notation we mention some conventions used in this book.
 
-== [TEXT] Develop instincts, then use them <sec-instincts>
+== Develop instincts, then use them <sec-instincts>
 
 My favorite quote from the preface of a math textbook
 comes from #link("https://arxiv.org/abs/1612.09375")[Tom Leinster's _Basic Category Theory_],
@@ -129,7 +129,7 @@ But even though your instructor may ask you to prove things,
 or apply vocabulary that is new to you, *you must never lose sight of common sense*.
 Develop instincts, then use them.
 
-== [TEXT] An roadmap of the landscape <sec-roadmap>
+== An roadmap of the landscape <sec-roadmap>
 
 This book is divided into five phases.
 
@@ -160,7 +160,7 @@ This book is divided into five phases.
   but we made the intentional decision to postpone the dot product as much as possible,
   to showcase how much we're able to do with just ordinary vector spaces first.
 
-== [TEXT] Conventions used in this book <sec-notation>
+== Conventions used in this book <sec-notation>
 
 === Variable names
 

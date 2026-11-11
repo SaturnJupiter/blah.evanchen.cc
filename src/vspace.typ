@@ -2,7 +2,7 @@
 
 = Vector spaces
 
-== [TEXT] Definition and examples of a vector space <sec-example-vspace>
+== Definition and examples of a vector space <sec-example-vspace>
 
 We'll start with the following definition, which is actually a white lie.
 
@@ -139,7 +139,7 @@ In general, the correct instinct is
   + The set of all _differentiable_ functions $f : RR -> RR$ is also a vector space.
 ]
 
-== [TEXT] The definition of basis <sec-basis>
+== The definition of basis <sec-basis>
 
 Our first goal will be to make precise an official definition of "dimension".
 To do this we need to introduce the notion of a *basis*.
@@ -224,7 +224,7 @@ There are words for each of these two halves.
 ] <propn-basis-iff>
 #todo[write proof]
 
-== [TEXT] The many possible bases of each vector space
+== The many possible bases of each vector space
 
 For this discussion let's specialize to $RR^2$.
 We know of course that $bf(e)_1 = vec(1,0)$ and $bf(e)_2 = vec(0,1)$ form a standard basis.
@@ -264,7 +264,7 @@ From start to finish, there is only thing you can do.
 So in fact for $RR^2$ we know how to describe exactly what the possible bases are?
 Unless... why did we only look at the case of two elements?
 
-== [TEXT] Dimension <sec-dim>
+== Dimension <sec-dim>
 
 Well, if you have common sense, you might have instinctively known this
 without even realizing it.
@@ -344,7 +344,7 @@ We can thus finally define "dimension".
   it doesn't depend on which basis we choose.)
 ]
 
-== [TEXT] The 50%-off proposition if you know the dimension
+== The 50%-off proposition if you know the dimension
 
 If you did @exer-R2-abcd, you had to work pretty hard to verify an intuitive fact.
 However, now that we have the concept of dimension,
@@ -391,11 +391,11 @@ Here's some practice with the plane $x+y+z=0$ from before:
   $ V = {⟨x, y, z⟩ | x + y + z = 0 "and" x, y, z in RR}. $
 ]
 
-== [RECAP] Recap
+== Recap
 
 #todo[write a recap]
 
-== [EXER] Exercises
+== Exercises
 
 #exer[
   Recall $PP_2 = { a x^2 + b x + c | a,b,c in RR }$ is the vector space
