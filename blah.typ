@@ -31,7 +31,7 @@
 #include "src/orientation.typ"
 #pagebreak()
 
-#part[Phase I: Vector spaces and linear maps]
+#part[Phase I --- Vector spaces]
 #epigraph(attribution: [Camille in Galactic Puzzle Hunt 2026])[
   But it's guidance, right?
   Sometimes you're lost and you don't really know what to do.
@@ -50,23 +50,21 @@
 #include "src/subspace.typ"
 #pagebreak()
 
+#include "src/wedge.typ"
+#pagebreak()
+
 #include "src/vspace2.typ"
 #pagebreak()
 
 #include "src/lights-out.typ"
 #pagebreak()
 
-#part[Phase II: Linear maps]
+#part[Phase II --- Linear maps]
 #include "src/linmap.typ"
 #pagebreak()
 
 #include "src/ranknull.typ"
 #pagebreak()
-
-#include "src/echelon.typ"
-#pagebreak()
-
-#part[Phase III: Determinants and eigenvectors]
 
 #include "src/dets.typ"
 #pagebreak()
@@ -74,13 +72,18 @@
 #include "src/numfield.typ"
 #pagebreak()
 
+#part[Phase III --- Systems of equations]
+#include "src/echelon.typ"
+#pagebreak()
+
+#part[Phase IV --- Eigenvectors]
 #include "src/eigen.typ"
 #pagebreak()
 
 #include "src/jordan.typ"
 #pagebreak()
 
-#part[Phase IV: Normed vector spaces]
+#part[Phase V --- Normed vector spaces]
 #include "src/dot.typ"
 #pagebreak()
 

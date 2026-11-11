@@ -131,14 +131,14 @@ Develop instincts, then use them.
 
 == [TEXT] An roadmap of the landscape <sec-roadmap>
 
-This book is divided into four phases.
+This book is divided into five phases.
 
 - Phase I and II introduces the concept of a _vector space_ and a _linear map_, respectively.
   The highlights of each part are showing:
 
   - What a basis of a vector space is, leading us to the concept of dimension.
   - How every linear map can be _encoded_ as a matrix,
-    and concepts like matrix multiplication fall out naturally.
+    and concepts like matrix multiplication and determinant fall out naturally.
 
   One intentional gamble in this book is *our treatment of spaces and maps
   as the primary protagonist; matrices are demoted to supporting characters*.
@@ -147,16 +147,15 @@ This book is divided into four phases.
 
   This level of abstraction may be more difficult at the outset.
   But these notes are intended for future math majors, so I make no apology.
-  And there is a reason for paying this initial down payment:
-  with foundations done correctly, Phases III and IV become way easier.
-
-- In Phase III, we will reap the benefits of the foundations in Phase I and II.
+  And there is a reason for paying this initial down payment!
   For example, we are able to define the determinant much earlier than other textbooks,
   by means of the wedge product.
   From our definition, the formula for a determinant,
   and properties like $det(S T) = det(S) det(T)$, will appear for free.
 
-- In Phase IV, we finally introduce the dot product.
+- #todo[still deciding how to structure III and IV]
+
+- In Phase V, we finally introduce the dot product.
   The dot product usually happens earlier in other treatments (as early as Lesson 1),
   but we made the intentional decision to postpone the dot product as much as possible,
   to showcase how much we're able to do with just ordinary vector spaces first.
