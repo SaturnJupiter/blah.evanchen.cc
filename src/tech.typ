@@ -14,7 +14,7 @@ There are two parts of the preceding chapter that I technically should elaborate
 However, I think for typical undergraduates this material may be too confusing.
 So on a first reading, it's possible to skip this section without too many downstream issues.
 
-== $star.filled$ Abstract vector spaces <sec-full-def-vspace>
+== Abstract vector spaces <sec-full-def-vspace>
 
 One of the important philosophies I tried to drive home with this chapter
 is that anything is a vector space as long as it satisfies the axioms

@@ -2,9 +2,9 @@
 
 = Bonus Chapter: _Lights Out_ <ch-lights-out>
 
-_This chapter is an example application and can be safely skipped._
+This chapter is an optional example application and can be safely skipped.
 
-== $star.filled$ Rules of _Lights Out_
+== Rules of _Lights Out_
 
 Here's Wikipedia's description, except I replaced $5$ with $n$:
 
@@ -24,7 +24,7 @@ Here's a picture of someone playing for $n=5$, making two moves:
   (Figure in #link("https://commons.wikimedia.org/wiki/File:LightsOutIllustration.svg")[public domain].)],
 ) <fig-lightsout>
 
-== $star.filled$ Examples of _Lights Out_ theorems
+== Examples of _Lights Out_ theorems
 
 In this chapter we'll show that _Lights Out_ is really a linear algebra problem over $FF_2$.
 As a result, by casting the problem appropriately in linear algebra language,
@@ -230,7 +230,7 @@ At this point, the first advertised theorem, @thm-lights-num-solvable, is comple
   Combine @prop-lights-span with @prop-2-to-the-dim to conclude @thm-lights-num-solvable.
 ]
 
-== $star.filled$ Every $3 times 3$ Lights Out puzzles has a unique solution
+== Every $3 times 3$ Lights Out puzzles has a unique solution
 
 In this section, we will still only focus on $n = 3$,
 but these results do _not_ generalize to all $n$.
