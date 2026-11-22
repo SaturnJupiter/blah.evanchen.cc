@@ -198,11 +198,13 @@ Let's give a few examples.
 
 There is a second way to define a basis.
 Recall that in the definition we just gave,
-we want every vector to be represented as a linear combination in _exactly one_ way.
+we want every vector to be represented as a linear combination in _exactly one way_.
 That's a strong requirement, and when trying to work with proofs,
 it will often be easier to take it in two halves:
-$ "exactly one" = "at least once (existence)" + "at most once (uniqueness)". $
-There are words for each of these two halves.
+#align(center)[
+  "exactly one way" = "at least one way (existence)" + "at most one way (uniqueness)".
+]
+There are words corresponding to each of these two halves.
 
 #defn[Linear independence and spanning][
   Let $bf(v)_1$, ..., $bf(v)_n$ be elements of a vector space $V$.
@@ -221,6 +223,13 @@ There are words for each of these two halves.
   Let $bf(v)_1$, ..., $bf(v)_n$ be elements of a vector space $V$.
   They form a basis if and only it is both spanning and linearly independent.
 ] <propn-basis-iff>
+
+To reiterate, you should internalize this as:
+#align(center)[
+  #math.underbrace([exactly one way], [basis]) =
+  #math.underbrace([at least one way], [spanning]) +
+  #math.underbrace([at most one way], [linearly independent])
+]
 #todo[write proof]
 
 == The many possible bases of each vector space
