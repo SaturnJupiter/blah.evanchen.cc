@@ -43,8 +43,8 @@ Literally nothing changes if you replace "real" with "complex" and "$RR$" with "
 So what else can we replace $RR$ and $CC$ with and still have vector spaces?
 The general answer you'll get from a mathematician is this:
 
-#defn[Field, informal][
-  A *field* $F$ is any structure which supports all four basic operations $+$/$-$/$times$/$div$,
+#defn[Fields, informal definition][
+  A *field* $F$ is any structure which supports all four operations $+$/$-$/$times$/$div$,
   excluding division by zero.
   A field needs at least two elements:
   an "additive identity" denoted $0$ (where $a+0=0+a=a$ for any $a in F$),
@@ -52,6 +52,22 @@ The general answer you'll get from a mathematician is this:
 
   Then, an *$F$-vector space* is the analog of the real vector space with $RR$ replaced by $F$.
 ]
+
+#example(title: [Examples and non-examples of fields])[
+  - $RR$ and $CC$ are fields, of course.
+
+  - $ZZ$, the set of integers, doesn't form a field.
+    The issue is the lack of division: if you divide $1$ by $2$, you get the non-integer $1/2$.
+
+    If you trace your finger through the proofs in the previous chapters
+    trying to replace $ZZ$ with $RR$,
+    you'll find places where the lack of division will break the proof of the theorem.
+    For example, the proof of the Steinitz exchange lemma (@thm-steinitz) has fractions in it,
+    and the lemma is just false with $ZZ$ instead of $RR$.
+
+  - However, $QQ$, the _rational numbers_, do form a field.
+]
+
 Like before, the formal form definition is a list of axioms;
 see #link("https://en.wikipedia.org/wiki/Field_(mathematics)")[Wikipedia] for more on that.
 If you are a fan of Ed Sheeran, this definition is easy to remember
@@ -60,27 +76,17 @@ which isn't an operation).
 
 #figure(
   image("/media/ed-sheeran-math-tour.jpg", width: auto),
-  caption: [The operations in the definition of a field. Adopted from Ed Sheeran's tour.],
+  caption: [The operations in the definition of a field. Adopted from Ed Sheeran's tour art.],
 ) <fig-ed-sheeran-math-tour>
 
 
-#example(title: [Examples and non-examples of fields])[
-  - $RR$ and $CC$ are fields, of course.
-  - $ZZ$, the set of integers, doesn't form a field.
-    The issue is the lack of division: if you divide $1$ by $2$, you get the non-integer $1/2$.
-    If you trace your finger through the proofs in the previous chapters
-    trying to replace $ZZ$ with $RR$,
-    you'll find places where the lack of division support will break the proof of the theorem.
-    For example, the proof of the Steinitz exchange lemma (@thm-steinitz) has a lot of division in it,
-    so that proof won't work, and the lemma in fact doesn't work anymore.
-  - However, $QQ$, the _rational numbers_, do form a field.
+#digression[
+  Incidentally, this is another example of the wishlist philosophy starting to show its usefulness.
+  When writing proofs of things like the Steinitz exchange lemma,
+  rather than asking "what kind of numbers are we using" ---
+  so having to keep track of $RR$ versus $CC$ versus $QQ$ ---
+  we instead ask "what wishlist of things do we need from our field for our proofs"?
 ]
-
-(This is another example of the wishlist philosophy starting to show its usefulness.
-When writing proofs of things like the Steinitz exchange lemma,
-rather than asking "what kind of numbers are we using" ---
-so having to keep track of $RR$ versus $CC$ versus $QQ$ ---
-we instead ask "what wishlist of things do we need from our field"?)
 
 This book will only consider four kinds of fields as the base field of a vector space:
 
