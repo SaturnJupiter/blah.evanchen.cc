@@ -6,7 +6,7 @@
 
 We'll start with the following definition, which is actually a white lie.
 
-#definition(title: [Provisional definition: Vector space])[
+#defn[Vector space, provisional][
   A (real) *vector space* $V$ is any set obeying the following two requirements:
 
   - *Addition axiom*:
@@ -147,9 +147,10 @@ $ PP_2 = {a x^2 + b x + c | a, b, c in RR}. $
 The basic idea is that we "$PP_2$ has ${1,x,x^2}$ as a basis".
 And we can quickly write a definition that makes this precise.
 
-#definition(title: [Definition: Linear combination])[
+#defn[Linear combination][
   Suppose $S = {bf(v)_1, ..., bf(v)_n}$ is a finite set of vectors.
-  A *linear combination* of some vectors is a sum of the form $r_1 bf(v)_1 + dots.c + r_n bf(v)_n$,
+  A *linear combination* of some vectors is a sum of the form
+  $ r_1 bf(v)_1 + dots.c + r_n bf(v)_n, $
   where $r_1, ..., r_n in RR$.
   The linear combination is called *trivial*
   if $r_1 = r_2 = dots.c = r_n = 0$, and *nontrivial* otherwise.
@@ -161,7 +162,7 @@ Colloquially, the way you should think of this in your head is:
 Some complications arise if $S$ is infinite.
 We defer that discussion to @sec-inf-lincomb.
 
-#definition(title: [Definition: Basis])[
+#defn[Basis][
   A *basis* for a vector space $V$ is a set of elements
   $bf(v)_1$, ..., $bf(v)_n$ such that
   every element of $V$ is a linear combination of $bf(v)_i$ in _exactly one way_.
@@ -203,11 +204,11 @@ it will often be easier to take it in two halves:
 $ "exactly one" = "at least once (existence)" + "at most once (uniqueness)". $
 There are words for each of these two halves.
 
-#definition(title: [Definition: Linear independence, spanning, basis])[
+#defn[Linear independence and spanning][
   Let $bf(v)_1$, ..., $bf(v)_n$ be elements of a vector space $V$.
 
   - It is called *spanning* if every $bf(v) in V$ can be written as
-    a linear combination of the ${bf(v)_i}$.
+    a linear combination of the $bf(v)_i$.
 
   - It is called *linearly independent* if there
     is no nontrivial linear combination with value $bf(0)$.
@@ -218,7 +219,7 @@ There are words for each of these two halves.
 
 #propn[
   Let $bf(v)_1$, ..., $bf(v)_n$ be elements of a vector space $V$.
-  Then ${bf(v)_i}$ form a basis if and only it is both spanning and linearly independent.
+  They form a basis if and only it is both spanning and linearly independent.
 ] <propn-basis-iff>
 #todo[write proof]
 

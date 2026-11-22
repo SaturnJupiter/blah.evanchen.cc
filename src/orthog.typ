@@ -11,7 +11,7 @@
 
 Our next goal is to give the geometric notion of "perpendicular".
 The definition is easy enough:
-#definition(title: [Definition: Orthogonal vectors])[
+#defn[Orthogonal vectors][
   Two nonzero vectors $bf(v)$ and $bf(w)$ in $RR^n$
   are *orthogonal* if $bf(v) dot bf(w) = 0$.
 ]
@@ -33,7 +33,7 @@ this implies independence:
 ]
 
 In light of this, we can now consider a stronger condition on our bases:
-#definition(title: [Definition: Orthonormal basis])[
+#defn[Orthonormal basis][
   An *orthonormal* basis of a
   subspace $V subset.eq RR^n$
   is a basis $bf(v)_1$, ..., $bf(v)_m$ such that

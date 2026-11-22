@@ -9,7 +9,7 @@
 
 == Definition and examples <sec-linmap-def>
 
-#definition(title: [Definition: Linear map])[
+#defn[Linear map][
   Let $V$ and $W$ be vector spaces.
   A *linear map* is a map $T : V -> W$ such that:
   #set enum(numbering: "(i)")
@@ -136,7 +136,7 @@ But later on we will generalize this notion to some other settings too.
 A _matrix_ is a way of _encoding_ the _outputs_ of $T$ using as few numbers as possible.
 That is:
 
-#definition(title: [Definition: Matrix encoding])[
+#defn[Matrix encoding][
   A matrix *encodes all outputs* of a linear transformation $T$
   by *writing the outputs* of $T(ee_1)$, ..., $T(ee_n)$ as a list of *column vectors*.
 ]

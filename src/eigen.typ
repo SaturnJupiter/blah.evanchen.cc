@@ -20,7 +20,7 @@ the so-called "Jordan canonical form".
 
 Let's define the relevant term first:
 
-#definition(title: [Definition: Eigenvalue and eigenvector])[
+#defn[Eigenvalue and eigenvector][
   Suppose $T$ is a matrix or linear transformation, $lambda$ a scalar,
   and $bf(v)$ is a vector such that
   $ T(bf(v)) = lambda bf(v); $
@@ -619,7 +619,7 @@ The answer is that you just get some complex numbers instead.
 
 == Trace and determinant <sec-trace-det>
 
-#definition(title: [Definition: Trace])[
+#defn[Trace][
   The trace is the sum of the diagonal entries of the matrix.
 ]
 
@@ -783,7 +783,7 @@ So you can quickly see the following observation.
   Show that the $lambda$-eigenvectors, together with ${bf(0)}$
   form a subspace.
 ]
-#definition(title: [Definition: Eigenspace])[
+#defn[Eigenspace][
   For any $lambda$, we define the $lambda$-*eigenspace*
   as the set of $lambda$-eigenvectors together with $0$.
 ]
@@ -842,7 +842,7 @@ whose entries just happen to be real, for example.
 
 So that you know exactly where I'm going,
 here's the main theorem.
-#definition(title: [Definition: Jordan block])[
+#defn[Jordan block][
   A *Jordan block* is an $n times n$ matrix of the following shape:
   $
     mat(
@@ -937,7 +937,7 @@ which is an eigenvector with eigenvalue $lambda_i$.
 == Nilpotent maps
 
 Bear with me for a moment. First, define:
-#definition(title: [Definition: Nilpotent map])[
+#defn[Nilpotent map][
   A map $T : V -> V$ is *nilpotent* if $T^m$ is the zero map for some integer $m$.
   (Here $T^m$ means "$T$ applied $m$ times".)
 ]
@@ -1024,7 +1024,7 @@ Then Nilpotent Jordan will finish the job.
 
 == Reducing to the nilpotent case
 
-#definition(title: [Definition: Invariant subspace])[
+#defn[Invariant subspace][
   Let $T : V -> V$. A subspace $W subset.eq V$
   is called $T$-*invariant*
   if $T(bf(w)) in W$ for any $bf(w) in W$.
@@ -1033,7 +1033,7 @@ Then Nilpotent Jordan will finish the job.
 In this way, the Jordan form is a decomposition of $V$ into invariant subspaces.
 
 Now I'm going to be cheap, and define:
-#definition(title: [Definition: Indecomposable map])[
+#defn[Indecomposable map][
   A map $T : V -> V$ is called *indecomposable*
   if it's impossible to write $V = W_1 plus.o W_2$
   where both $W_1$ and $W_2$ are nontrivial $T$-invariant spaces.
@@ -1181,7 +1181,7 @@ Both these notions are valid,
 so we will name both.
 To preserve generality,
 we first state the "intrinsic" definition.
-#definition(title: [Definition: Geometric and algebraic multiplicity])[
+#defn[Geometric and algebraic multiplicity][
   Let $T : V -> V$ be a linear map and $lambda$ a scalar.
   - The *geometric multiplicity*
     of $lambda$ is the dimension $dim V_lambda$

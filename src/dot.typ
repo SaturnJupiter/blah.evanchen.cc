@@ -23,7 +23,7 @@ and some "geometric" side.
 
 I promised you two definitions right? So here they are.
 
-#definition(title: [Definition: Dot product])[
+#defn[Dot product][
   Suppose $bf(v) = vec(a_1, dots.v, a_n)$ and $bf(w) = vec(b_1, dots.v, b_n)$ are two vectors in $RR^n$.
 
   The _algebraic definition_ is to take the sum of the component-wise products:
@@ -239,7 +239,7 @@ That works fine, but it's annoying;
 and so we introduce a new word that works in _both_ cases $theta < 90 degree$
 and $theta > 90 degree$:
 
-#definition(title: [Definition: Scalar component])[
+#defn[Scalar component][
   The *scalar component* of $bf(v)$ in the direction of $bf(w)$ is the number defined by
   $  op("comp")_(bf(w))(bf(v)) := |bf(v)| cos theta = (bf(v) dot bf(w)) / (|bf(w)|). $
 ]

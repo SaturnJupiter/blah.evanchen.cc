@@ -5,7 +5,7 @@
 
 == Defining $Lam^2 V$
 
-#definition(title: [Definition: $Lam^2 V$])[
+#defn[$Lam^2 V$][
   We introduce a new symbol $bf(v) and bf(w)$
   which is called the *2-wedge product* of $bf(v)$ and $bf(w)$.
   Again following wishlist philosophy, we'll say what rules it obeys.

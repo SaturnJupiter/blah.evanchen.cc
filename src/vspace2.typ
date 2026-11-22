@@ -11,7 +11,7 @@ Some instructors with more sanity points than me may decide to unilaterally omit
 
 Let's recall our definition of a vector space.
 
-#definition(title: [Definition of a *real* vector space])[
+#defn[*Real* vector space][
   A *real vector space* $V$ is any set obeying the following two requirements:
 
   - *Addition axiom*:
@@ -23,7 +23,7 @@ Let's recall our definition of a vector space.
 If we replace the word "real" with "complex" everywhere,
 everything we did before carries over with no change.
 
-#definition(title: [Definition of a *complex* vector space])[
+#defn[*Complex* vector space][
   A *complex vector space* $V$ is any set obeying the following two requirements:
 
   - *Addition axiom*:
@@ -43,7 +43,7 @@ Literally nothing changes if you replace "real" with "complex" and "$RR$" with "
 So what else can we replace $RR$ and $CC$ with and still have vector spaces?
 The general answer you'll get from a mathematician is this:
 
-#definition(title: [Informal definition of a field])[
+#defn[Field, informal][
   A *field* $F$ is any structure which supports all four basic operations $+$/$-$/$times$/$div$,
   excluding division by zero.
   A field needs at least two elements:

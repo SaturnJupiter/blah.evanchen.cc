@@ -68,7 +68,7 @@ abstract algebra textbook, they go one step further than this book:
 they _also_ use a wishlist-based definition of addition and scaling.
 Here's the full definition:
 
-#definition(title: [Actual official definition: Vector space axioms])[
+#defn[Vector space axioms, actual official version][
   A *vector space* is a set $V$ equipped with an addition $+$
   and a scaling by real numbers.
 
@@ -135,7 +135,7 @@ So if we have an infinite set $S$ of vectors,
 we instead say that a linear combination of $S$ is a sum built out of _finitely_ many vectors in $S$.
 Here's the official definition:
 
-#definition(title: [Definition: Linear combination])[
+#defn[Linear combination][
   Let $S$ be a set of vectors (either finite or infinite) in a vector space $V$.
   A linear combination of $S$ is a sum of the form
   $ r_1 bf(v)_1 + dots.c + r_k bf(v)_k $

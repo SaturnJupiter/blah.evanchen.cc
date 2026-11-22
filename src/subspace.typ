@@ -6,7 +6,7 @@
 
 In general, when a vector space lives inside a bigger one, we use the word "subspace"
 
-#definition(title: [Definition: Subspace])[
+#defn[Subspace][
   Let $V$ be a vector space.
   A *subspace* $V'$ of $V$ is a vector space $V'$
   such that every element of $V'$ is also an element of $V$.
@@ -47,7 +47,7 @@ but otherwise be rather boring.
 Earlier, we referred to the concept that a set of vectors can be spanning.
 We can generalize this as follows:
 
-#definition(title: [Definition: Span of a set])[
+#defn[Span of a set][
   Let $V$ be a vector space and $S$ be any subset of vectors of $V$ (possibly infinite).
   The *span* of $S$, denoted $op("span")(S)$,
   consists of any vector that can be written as a linear combination of vectors in $S$.
@@ -112,7 +112,7 @@ This motivates us to write
 $ V = RR x^2 plus.o RR x plus.o RR. $
 The notion which captures this formally is the *direct sum*.
 
-#definition(title: [Definition: Direct sum of subspaces])[
+#defn[Direct sum of subspaces][
   Let $V$ be a vector space.
   Let $V_1$ and $V_2$ be subsets of $V$ which are themselves vector spaces.
   Then we write $V = V_1 plus.o V_2$ and say $V$ is a *direct sum* of $V_1$ and $V_2$
