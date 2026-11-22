@@ -162,9 +162,9 @@ so we can actually write these more concretely.
 ]
 
 #exer[
-  We let $QQ(sqrt 2)$ denote the set of numbers of the form $a + b sqrt 2$,
+  We let $QQ(sqrt(2))$ denote the set of numbers of the form $a + b sqrt 2$,
   where $a$ and $b$ can be any rational numbers.
 
-  - Show that $QQ(sqrt 2)$ is a two-dimensional $QQ$-vector space.
+  - Show that $QQ(sqrt(2))$ is a two-dimensional $QQ$-vector space.
   - Under the usual multiplication and division, is this a field?
 ]
