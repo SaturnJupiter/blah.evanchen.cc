@@ -417,10 +417,18 @@ Again, we will have to defer the proof to @ch-pfwedge.
 
 == Exercises
 
+In all these exercises, you should assume @thm-wedge-basis.
+
 #todo[some numerical examples]
 
 #exer[
-  For a field trip, some kindergarteners sit in on a college lecture, each holding a name tag.
+  Let $bf(v)_1$, ..., $bf(v)_k$ be vectors in an $n$-dimensional vector space $V$.
+  Prove that the vectors are linearly independent if and only if in $Lam^k V$ we have
+  $ bf(v)_1 and bf(v)_2 and ... and bf(v)_k != 0. $
+]
+
+#exerstar[
+  For a field trip, $n$ kindergarteners sit in on a college lecture, each holding a name tag.
   To stay awake, they entertain themselves by swapping name tags:
   every minute, one pair of kindergarteners makes a swap.
   Suppose the lecture is 75 minutes long (meaning exactly 75 swaps occur).

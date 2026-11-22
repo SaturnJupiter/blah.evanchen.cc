@@ -46,9 +46,10 @@ The general answer you'll get from a mathematician is this:
 #defn[Fields, informal definition][
   A *field* $F$ is any structure which supports all four operations $+$/$-$/$times$/$div$,
   excluding division by zero.
-  A field needs at least two elements:
-  an "additive identity" denoted $0$ (where $a+0=0+a=a$ for any $a in F$),
-  and a "multiplicative identity" denoted $1$ (where $a dot 1 = 1 dot a = a$ for any $a in F$).
+  /* A field needs at least two elements:
+    an "additive identity" denoted $0$ (where $a+0=0+a=a$ for any $a in F$),
+    and a "multiplicative identity" denoted $1$
+    (where $a dot 1 = 1 dot a = a$ for any $a in F$). */
 
   Then, an *$F$-vector space* is the analog of the real vector space with $RR$ replaced by $F$.
 ]

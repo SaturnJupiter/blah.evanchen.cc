@@ -161,7 +161,7 @@ The notion which captures this formally is the *direct sum*.
 ]
 
 #exer[
-  Let $V$ be a vector space, let $bf(v)_1$, ..., $bf(v)_k$ be vectors,
+  Let $V$ be an $n$-dimensional vector space, let $bf(v)_1$, ..., $bf(v)_k$ be vectors,
   and set $W = op("span")(bf(v)_1, ..., bf(v)_k)$.
   Consider the following nine assertions:
 
