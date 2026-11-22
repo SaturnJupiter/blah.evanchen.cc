@@ -160,7 +160,7 @@ The notion which captures this formally is the *direct sum*.
 #exer[
   Let $V$ be a vector space, let $bf(v)_1$, ..., $bf(v)_k$ be vectors,
   and set $W = op("span")(bf(v)_1, ..., bf(v)_k)$.
-  Consider the following eight assertions:
+  Consider the following nine assertions:
 
   1. $bf(v)_1$, ..., $bf(v)_k$ are linearly independent.
   2. $bf(v)_1$, ..., $bf(v)_k$ span $V$.
@@ -168,27 +168,28 @@ The notion which captures this formally is the *direct sum*.
   4. $bf(v)_1$, ..., $bf(v)_k$ span $W$.
   5. $bf(v)_1$, ..., $bf(v)_k$ are a basis of $W$.
   6. $V = W$.
-  7. $2 + 2 = 4$.
-  8. $2 + 2 = 5$.
+  7. $n = k$.
+  8. $2 + 2 = 4$.
+  9. $2 + 2 = 5$.
 
-  Label @fig-logictree with the numbers $1$ through $8$ showing the logical dependence
-  between these statements.
+  Label @fig-logictree with the numbers 1 through 9
+  showing the logical dependencies between these statements.
   (There are exactly $16$ possible valid labellings.)
 ] <exer-logictree>
 
 #figure(
   image("/figures/logictree.svg", width: auto),
-  caption: [The diagram of implications on @exer-logictree. Fill in with 1 through 8.],
+  caption: [The diagram of implications in @exer-logictree. Fill in with 1 through 9.],
 ) <fig-logictree>
 
-
-#exer[
-  Let $V_1$ and $V_2$ be two three-dimensional subspaces of $RR^5$.
-  Prove that there exists a nonzero vector that is in both $V_1$ and $V_2$.
-]
 
 #exer[
   - Show that the odd polynomials in $PP_(100)$ form a subspace $V_1$, and compute $deg V_1$.
   - Show that the even polynomials in $PP_(100)$ form a subspace $V_2$, and compute $deg V_2$.
   - Show that $PP_(100) = V_1 plus.o V_2$.
+]
+
+#exer[
+  Let $V$ and $W$ be two subspaces of $RR^7$, with $dim V = 3$ and $dim W = 5$.
+  Prove that there exists a nonzero vector in both $V$ and $W$.
 ]
