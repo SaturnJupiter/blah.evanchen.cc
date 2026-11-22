@@ -18,11 +18,14 @@ This short chapter will introduce the words we use to describe them,
 but otherwise be rather boring.
 
 #example(title: [Example: Subspaces of $PP_2$])[
-  The following are examples of subspaces of $PP_2$:
+  The following are examples of subspaces of $PP_2 = {a x^2 + b x + c | a,b,c in RR}$:
 
-  - The subset of polynomials in $PP_2$ that are even (that is, $b=0$).
-  - The subset of polynomials in $PP_2$ that are divisible by $x-3$.
-  - The subset of polynomials in $PP_2$ which have $x = 2+i$ as a root.
+  - The subset of polynomials $f$ in $PP_2$ that are even functions, meaning $f(x) = f(-x)$.\
+    (In $PP_2$, this is equivalent to $b = 0$.)
+  - The subset of polynomials $f$ in $PP_2$ that are odd functions, meaning $f(x) = -f(x)$.\
+    (In $PP_2$, this is equivalent to $a = c = 0$.)
+  - The subset of polynomials $f$ in $PP_2$ such that $x-3$ divides $f(x)$.
+  - The subset of polynomials $f$ in $PP_2$ such that $f(2+i) = 0$.
     (Here $i=sqrt(-1)$.)
 ]
 
