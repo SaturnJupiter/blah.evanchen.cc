@@ -159,7 +159,7 @@ the proof is recorded in @ch-pfwedge.
   that would somehow transform $bf(e)_1 and bf(e)_2$ into $0$".
 ]
 
-== The wedge product $bf(v) and bf(w)$ interprets the area of a parallelogram formed by $bf(v)$ and $bf(w)$
+== The wedge product $bf(v) and bf(w)$ interprets the area of a parallelogram formed by $bf(v)$ and $bf(w)$ <sec-2d-wedge-area>
 
 Let $V = RR^2$, and let $bf(v) = a bf(e)_1 + b bf(e)_2$, $bf(w) = c bf(e)_1 + d bf(e)_2$.
 We can simplify $bf(v) and bf(w)$ in $Lam^2 V$.
@@ -384,6 +384,21 @@ Let's do an example in $Lam^3 RR^3$.
   $
   Adding up the six things gives
   $ (75 - 162 - 5 + 18 + 24 - 40) bf(e)_1 and bf(e)_2 and bf(e)_3 = -90 bf(e)_1 and bf(e)_2 and bf(e)_3. $
+]
+
+As you see, $Lam^3 RR^3$ is going to be one-dimensional; that is, $binom(3,3)=1$.
+
+#remark[
+  There is of course a 3D analog to @sec-2d-wedge-area.
+  This time, the right way to think about
+  $ bf(v)_1 and bf(v)_2 and bf(v)_3 = -90 bf(e)_1 and bf(e)_2 and bf(e)_3 $
+  is that the parallelepiped made by $bf(v)_1 and bf(v)_2 and bf(v)_3$ has signed volume
+  equal to $-90$ times that of the unit cube $bf(e)_1 and bf(e)_2 and bf(e)_3$.
+
+  In this case, the "right-hand rule" is the convention that lets us describe
+  which volumes are positive and which ones are negative.
+  We content ourselves with just this remark rather than redoing the 3D version
+  of @sec-2d-wedge-area in full-blown detail.
 ]
 
 In analogy to earlier, @thm-2-wedge-basis is true with $2$ replaced by $k$.
