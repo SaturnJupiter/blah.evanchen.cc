@@ -91,3 +91,11 @@
 #pagebreak()
 
 #include "src/orthog.typ"
+#pagebreak()
+
+#part[Appendix]
+#include "src/pfwedge.typ"
+#pagebreak()
+
+#include "src/pfdot.typ"
+#pagebreak()

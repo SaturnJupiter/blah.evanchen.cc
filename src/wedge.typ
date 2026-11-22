@@ -73,6 +73,14 @@ This will make a lot more sense if I show an example calculation.
     &= -3 bf(e_1) and bf(e)_2 - 6 bf(e_1) and bf(e)_3 - 3 bf(e_2) and bf(e)_3.  $
 ]
 
+You can try one yourself now:
+
+#exer[
+  In $Lam^2 RR^3$, show that
+  $ (bf(e)_1 + 2 bf(e)_2) and (3 bf(e)_1 + 4 bf(e)_2 + 5 bf(e)_3)
+    = - 2 bf(e)_1 and bf(e)_2 + 5 bf(e)_1 and bf(e)_3 + 10 bf(e)_2 and bf(e)_3. $
+]
+
 #remark(title: [Anticommutativity actually follows from $bf(v) and bf(v) = 0$])[
   Actually, if you read a normal textbook, instead of the anticommutative axiom,
   they use $ bf(v) and bf(v) = 0 $ as the given instead.
@@ -82,12 +90,6 @@ This will make a lot more sense if I show an example calculation.
       &= bf(v) and bf(v) + bf(v) and bf(w) + bf(w) and bf(v) + bf(w) and bf(w) \
       &= 0 + bf(v) and bf(w) + bf(w) and bf(v) + 0 $
   and so the anticommutative axiom follows.
-]
-
-#exer[
-  In $Lam^2 RR^3$, show that
-  $ (bf(e)_1 + 2 bf(e)_2) and (3 bf(e)_1 + 4 bf(e)_2 + 5 bf(e)_3)
-    = - 2 bf(e)_1 and bf(e)_2 + 5 bf(e)_1 and bf(e)_3 + 10 bf(e)_2 and bf(e)_3. $
 ]
 
 == $Lam^2 V$ is $binom(n,2)$-dimensional with the expected basis
@@ -156,7 +158,11 @@ at which point we do so in the starred section #todo[link].
 - explain first two axioms
 - explain why signed areas matter (draw an example of plus going the "other" way)
 
-== Defining $Lam^k (V)$
+== Defining $Lam^k V$
+
+#thm[
+  $Lam^k V$ is $binom(n,k)$-dimensional
+] <thm-wedge-basis>
 
 == $star.filled$ Cross products are a poor man's wedge product
 
