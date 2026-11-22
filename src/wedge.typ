@@ -131,8 +131,8 @@ With this in place, we can now write the theorem you are expecting to see:
 
 We will not prove this theorem here, as this is actually the most difficult theorem
 (by a long shot) in all of Phase I.
-In fact, we will not be able to prove it until Phase V,
-at which point we do so in the starred section #todo[link].
+In fact, we will not be able to prove it until Phase V;
+the proof is recorded in @ch-pfwedge.
 
 #digression(title: [Digression: What is there to even prove in @thm-2-wedge-basis?])[
   The difficulty of @thm-2-wedge-basis might be surprising to you
