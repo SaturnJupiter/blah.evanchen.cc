@@ -3,6 +3,11 @@
 
 = Wedge products <ch-wedge>
 
+To give you further practice with vector spaces that aren't $RR^n$ or thin variations thereof,
+we'll define a new vector space in this chapter called $Lam^k V$.
+The wedge product will really shine in @ch-dets,
+when we use them to give a better definition of determinant than you learned in school.
+
 == Defining $Lam^2 V$
 
 #defn[$Lam^2 V$][
@@ -140,10 +145,10 @@ at which point we do so in the starred section #todo[link].
 
   To be concrete, consider even the expression $bf(e)_1 and bf(e)_2$ in $RR^2$.
   It's actually not even obvious that this is nonzero.
-  The statement "$bf(e)_1 and bf(e)_2 != bf(0)$" is actually saying that
+  The statement "$bf(e)_1 and bf(e)_2 != 0$" is actually saying that
   "there is no sequence of operations we can do, using the wedge product axioms,
   no matter how hard we try,
-  that would somehow transform $bf(e)_1 and bf(e)_2$ into $bf(0)$".
+  that would somehow transform $bf(e)_1 and bf(e)_2$ into $0$".
 ]
 
 == The wedge product $bf(v) and bf(w)$ interprets the area of a parallelogram formed by $bf(v)$ and $bf(w)$

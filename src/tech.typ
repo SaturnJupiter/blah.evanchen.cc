@@ -146,7 +146,7 @@ The difference here is that we are only sampling $k$ of the vectors from $S$.
 
 - When $S = {bf(v)_1, ..., bf(v)_n}$ was finite,
   this distinction was irrelevant because you could always just pick $k = n$.
-  If you have a vector you don't want to use, just set the coefficient to $0$.
+  (If you have a vector you don't want to use, just set the coefficient to $0$.)
   So this definition is not any different from the one we saw in @sec-basis.
 
 - However, if $S$ is infinite, the distinction now actually matters.
@@ -159,7 +159,7 @@ Thus this distinction can usually be ignored.
 
 == $star.filled$ Infinite-dimensional vector spaces <sec-inf-dim>
 
-With the upgrade definition of "linear combination",
+With the upgraded definition of "linear combination",
 the definition of basis can be extended to infinite sets.
 You can either use "every vector is a linear combination in exactly one way"
 or "linearly independent and spanning".
@@ -167,19 +167,13 @@ or "linearly independent and spanning".
 However, with infinite-dimensional vector spaces,
 many of the previous theorems we stated no longer apply.
 Roughly speaking, if the theorem has "$n$" in its statement, it is not legal to just set $n = oo$ and pray.
-For example, @propn-50-off-basis no longer makes sense.#footnote[An
-  optimist might hope that you could replace it with something like the following statement:
-  #quote[
-  "In an infinite dimensional vector space, an infinite (linearly independent / spanning set) is a basis."
-  ]
-  But this is not true at all.
-  So the finiteness of the dimension is actually doing something real,
-  because it gives us results like @propn-50-off-basis that don't work otherwise.
-]
+For example, it's not even clear how one would interpret @propn-50-off-basis.
+(In an infinite-dimensional vector space,
+an infinite set can be linearly independent or spanning without being a basis.)
+So the finiteness of the dimension is actually doing something substantial,
+because it gives us results like @propn-50-off-basis that don't work otherwise.
 
 == Exercises
-
-#todo[an exercise about some exotic vector space with + and dot defined weirdly]
 
 #exer[
   Consider the vector space of all polynomials $RR[x]$.
@@ -196,3 +190,5 @@ For example, @propn-50-off-basis no longer makes sense.#footnote[An
   Show that the $(s_k)$ are linearly independent but not spanning.
   Thus, in contrast to the example for $RR[x]$, the $s_i$ do _not_ form a basis.
 ]
+
+#todo[maybe an exercise about some exotic vector space with + and dot defined weirdly]

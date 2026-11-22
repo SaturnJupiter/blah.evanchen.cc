@@ -1,6 +1,6 @@
 #import "@local/evan:1.0.0":*
 
-= Determinants <sec-dets>
+= Determinants <ch-dets>
 
 #danger[
   *THIS CHAPTER HAS NOT BEEN WRITTEN YET.*

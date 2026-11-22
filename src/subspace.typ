@@ -40,7 +40,7 @@ but otherwise be rather boring.
   Show that this subspace has dimension $n-1$.
 ]
 
-#todo[illustrations from LAMV]
+// #todo[illustrations from LAMV]
 
 == Spans
 

@@ -47,10 +47,10 @@
 #include "src/tech.typ"
 #pagebreak()
 
-#include "src/subspace.typ"
+#include "src/wedge.typ"
 #pagebreak()
 
-#include "src/wedge.typ"
+#include "src/subspace.typ"
 #pagebreak()
 
 #include "src/vspace2.typ"
