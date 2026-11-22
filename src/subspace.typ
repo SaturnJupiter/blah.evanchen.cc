@@ -146,17 +146,45 @@ The notion which captures this formally is the *direct sum*.
 ] <exer-basis-birthday>
 
 #exer[
-  Let $V_1$ and $V_2$ be two three-dimensional subspaces of $RR^5$.
-  Prove that there exists a nonzero vector that is in both $V_1$ and $V_2$.
+  Let $V$ be a vector space and $S$ a subset of $V$ (not necessarily finite).
+
+  - Wrap your head around the following tongue-twister:
+    #align(center)[
+      $S$ is subspace $<==>$ $S$ is $op("span")(S)$.
+    ]
+
+  - Come up with a better (true) tongue-twister.
+  // In other words, prove that $S$ is a subspace of $V$ if and only if $S = op("span")(S)$.
 ]
 
 #exer[
-  Let $V$ be a vector space and $S$ a subset of $V$ (not necessarily finite).
-  Make sense of the following statement, and prove it:
+  Let $V$ be a vector space, let $bf(v)_1$, ..., $bf(v)_k$ be vectors,
+  and set $W = op("span")(bf(v)_1, ..., bf(v)_k)$.
+  Consider the following eight assertions:
 
-  #align(center)[
-    "$S$ is a subspace of $V$ if and only if $op("span")(S) = S$".
-  ]
+  1. $bf(v)_1$, ..., $bf(v)_k$ are linearly independent.
+  2. $bf(v)_1$, ..., $bf(v)_k$ span $V$.
+  3. $bf(v)_1$, ..., $bf(v)_k$ are a basis of $V$.
+  4. $bf(v)_1$, ..., $bf(v)_k$ span $W$.
+  5. $bf(v)_1$, ..., $bf(v)_k$ are a basis of $W$.
+  6. $V = W$.
+  7. $2 + 2 = 4$.
+  8. $2 + 2 = 5$.
+
+  Label @fig-logictree with the numbers $1$ through $8$ showing the logical dependence
+  between these statements.
+  (There are exactly $16$ possible valid labellings.)
+] <exer-logictree>
+
+#figure(
+  image("/figures/logictree.svg", width: auto),
+  caption: [The diagram of implications on @exer-logictree. Fill in with 1 through 8.],
+) <fig-logictree>
+
+
+#exer[
+  Let $V_1$ and $V_2$ be two three-dimensional subspaces of $RR^5$.
+  Prove that there exists a nonzero vector that is in both $V_1$ and $V_2$.
 ]
 
 #exer[
