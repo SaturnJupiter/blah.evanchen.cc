@@ -263,6 +263,10 @@ and then we're done.
   Finish the proof of @propn-lights-out-3-unique.
 ]
 
+== How to beat the 1995 video game
+
+#todo[write this]
+
 == Exercises
 
 #exer[
