@@ -30,7 +30,6 @@ it will be obvious what addition or scaling are intended to be.
   Until then, any expression like $bf(v) bf(w)$ or
   $bf(v) dot bf(w)$ will always be considered a
   #link("https://web.evanchen.cc/upload/1802/tsafe-1802.pdf")[type error].
-
   (This prohibition doesn't apply to wedge products, defined in @ch-wedge.)
 ]
 
@@ -39,9 +38,8 @@ qualifies as a vector space.
 This is an intentionally wide net.
 In textbooks written by sane people, vector spaces are often restricted to $RR^n$
 or its subspaces, in order to make things more concrete for beginners.
-But that won't be good enough for us: for example, @sec-dets
-(where we define the wedge product and determinant)
-will rely critically on our ability to work in this generality.
+But that won't be good enough for us: for example, @ch-wedge won't be possible to do
+restricted to a subspace of $RR^n$.
 
 Here is one example to start:
 
@@ -284,7 +282,7 @@ And we can already prove this, and more.
   - $bf(w)_1$, ..., $bf(w)_m$ is a linearly independent set.
 
   Then $n >= m$.
-]
+] <thm-steinitz>
 
 That means spanning sets are always at least as large as linearly independent sets.
 

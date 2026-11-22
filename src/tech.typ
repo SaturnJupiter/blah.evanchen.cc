@@ -29,8 +29,12 @@ but I may as well tell you the full truth if you want to know it.
 
 Here's some context that might help you as you progress in math.
 In high school, you often saw concrete definitions of the shape "[new term] *is* [this thing]".
-For example, a polynomial *is* a sum of the form $sum c_k x^k$,
-or the derivative $f'(x)$ *is* the value of $lim_(h -> 0) (f(x+h)-f(x)) / h$, and so on.
+For example,
+
+- A polynomial *is* a sum of the form $sum c_k x^k$,
+- The derivative $f'(x)$ *is* the value of $lim_(h -> 0) (f(x+h)-f(x)) / h$
+
+... and so on.
 
 As you progress further in undergraduate mathematics,
 *you will increasingly often replace "is" with "satisfying"*.
