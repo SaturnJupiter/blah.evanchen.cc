@@ -98,16 +98,16 @@ After getting your hands dirty with arithmetic in $Lam^2 RR^2$ and $Lam^2 RR^3$,
 you can probably tell that:
 
 - $Lam^2 RR^2$ seems to be one-dimensional, with basis $bf(e)_1 and bf(e)_2$
-- $Lam^2 RR^3$ seems to be two-dimensional, with basis
+- $Lam^2 RR^3$ seems to be three-dimensional, with basis
   $bf(e)_1 and bf(e)_2$, $bf(e)_1 and bf(e)_3$, and $bf(e)_2 and bf(e)_3$.
 
 Suppose we're now working in $Lam^2 RR^5$, and with a standard basis $bf(e)_1$ through $bf(e)_5$.
 If you see where this is going, you might be able to tell this should be $10$-dimensional,
 with basis given by
-$ & bf(e)_1 and bf(e)_2, #h(2em) bf(e)_1 and bf(e)_3, #h(2em) bf(e)_1 and bf(e)_4, #h(2em) bf(e)_1 and bf(e)_5, \
-  & bf(e)_2 and bf(e)_3, #h(2em) bf(e)_2 and bf(e)_4, #h(2em) bf(e)_2 and bf(e)_5, \
-  & bf(e)_3 and bf(e)_4, #h(2em) bf(e)_3 and bf(e)_5, \
-  & bf(e)_4 and bf(e)_5. $
+$ bf(e)_1 and bf(e)_2, #h(2em) bf(e)_1 and bf(e)_3, #h(2em) bf(e)_1 and bf(e)_4, #h(2em) bf(e)_1 and bf(e)_5,& \
+  bf(e)_2 and bf(e)_3, #h(2em) bf(e)_2 and bf(e)_4, #h(2em) bf(e)_2 and bf(e)_5,& \
+  bf(e)_3 and bf(e)_4, #h(2em) bf(e)_3 and bf(e)_5,& \
+  bf(e)_4 and bf(e)_5.& $
 There is a notation from combinatorics for this sort of counting:
 we write $binom(5,2) = 10$,
 because there are $10$ ways to pick two different numbers from ${1,2,3,4,5}$,
@@ -118,7 +118,13 @@ More generally,
   The notation $binom(n,k)$ denotes the number of ways to pick $k$ numbers from ${1,...,n}$.
 ]
 
-(The name for this notation is "binomial coefficient".)
+The name for this notation is "binomial coefficient".
+Here's some optional counting practice if you want it:
+
+#exerstar[
+  Show that $binom(n,2) = 1/2 n (n-1)$.
+]
+
 With this in place, we can now write the theorem you are expecting to see:
 
 #thm[
@@ -155,20 +161,160 @@ the proof is recorded in @ch-pfwedge.
 
 == The wedge product $bf(v) and bf(w)$ interprets the area of a parallelogram formed by $bf(v)$ and $bf(w)$
 
-- explain first two axioms
-- explain why signed areas matter (draw an example of plus going the "other" way)
+Let $V = RR^2$, and let $bf(v) = a bf(e)_1 + b bf(e)_2$, $bf(w) = c bf(e)_1 + d bf(e)_2$.
+We can simplify $bf(v) and bf(w)$ in $and.big^2(V)$.
+$
+  bf(v) and bf(w) &= (a bf(e)_1 + b bf(e)_2) and (c bf(e)_1 + d bf(e)_2) \
+  &= a c (bf(e)_1 and bf(e)_1) + b d (bf(e)_2 and bf(e)_2)
+    + a d (bf(e)_1 and bf(e)_2) + b c (bf(e)_2 and bf(e)_1) \
+  &= a d (bf(e)_1 and bf(e)_2) + b c (bf(e)_2 and bf(e)_1) \
+  &= (a d - b c) (bf(e)_1 and bf(e)_2).
+$
 
-== Defining $Lam^k V$
+So what is $a d - b c$; how do we interpret it?
+You might already recognize it:
 
-#thm[
-  $Lam^k V$ is $binom(n,k)$-dimensional
-] <thm-wedge-basis>
+- You might know that the area of the parallelogram
+  formed by $bf(v)$ and $bf(w)$ is $a d - b c$.
+- You might recognize it as the determinant of $mat(a, c; b, d)$.
+  In fact, you might even know that the determinant
+  is meant to interpret hypervolumes.
 
-== $star.filled$ Cross products are a poor man's wedge product
+#figure(
+  image("/figures/wedge-area.svg", width: auto),
+  caption: [The wedge $bf(v) and bf(w)$ measures the signed area of a parallelogram.],
+) <fig-wedge-area>
+
+Here's what I will try to convince you this section:
+#idea[
+  The wedge product $bf(v) and bf(w)$ is meant to interpret
+  the signed area of the parallelogram formed by $bf(v)$ and $bf(w)$.
+  More precisely, the equation
+  $ bf(v) and bf(w) = (a d - b c) (bf(e)_1 and bf(e)_2) $
+  should be interpreted as saying the signed area of the parallelogram made by $bf(v)$ and $bf(w)$
+  is $a d - b c$ times that of the unit square $bf(e)_1 and bf(e)_2$.
+]
+Here, by "signed" area, we have to adopt a convention.
+We'll agree that when reading $bf(v) and bf(w)$,
+
+- The area is considered positive if going from $bf(v)$ to $bf(w)$ goes counterclockwise;
+- The area is considered negative if going from $bf(w)$ to $bf(v)$ goes clockwise.
+
+So $bf(e)_1 and bf(e)_2$ really is the unit square with area considered as $+1$.
+
+Now, how can I convince you?
+What I propose is to *explain how each axiom in our wedge product
+corresponds to a _property_ of area you already believe*.
+If you agree with each of those,
+then it follows that whatever number appears in front of $bf(e)_1 and bf(e)_2$
+has to correspond to what you think of as the area of the parallelogram.#footnote[
+  I say "what you think of" intentionally.
+  The catch is that you probably never learned a formal definition of "area" in school geometry,
+  even though you intuitively know how areas should behave.
+  This is for good reason: defining area formally is actually quite technical.
+  (What does it really mean to say a unit circle has area $pi$ but a unit square has area $1$?
+  If you really want to know, check out "Formal Definition" under the
+  #link("https://en.wikipedia.org/wiki/Area#Formal_definition")[Wikipedia article for "Area"].
+  But this is a undergraduate linear algebra class
+  and I don't want to turn it into measure theory class.)
+]
+
+=== Distributive axiom: corresponds to parallelogram addition
+
+In @fig-wedge-distrib1 we illustrate what the distributivity axiom
+$ bf(v)_1 and bf(w) + bf(v)_2 and bf(w) = (bf(v)_1 + bf(v)_2) and bf(w) $
+is saying:
+the two shaded areas in the left figure sum to the one on the right.
+You can verify this is true in a couple ways.
+If you think the area of a parallelogram as base times height,
+then using the $bf(w)$ as a base proves it.
+Alternatively, you can cut the little triangle in the bottom
+(formed by $bf(0)$, $bf(v)_1$ and $bf(v)_1+bf(v)_2$) and slide it upwards.
+
+You can verify this is true in a couple ways.
+If you think the area of a parallelogram as base times height,
+then using the $bf(w)$ as a base proves it.
+Alternatively, you can cut the little triangle in the bottom
+(formed by $bf(0)$, $bf(v)_1$ and $bf(v)_1+bf(v)_2$) and slide it upwards.
+
+#figure(
+  image("/figures/wedge-distrib1.svg", width: auto),
+  caption: [The blue regions and the green one have the same area.],
+) <fig-wedge-distrib1>
+
+Truthfully, we probably want to think a bit about cases because of the signed areas.
+For example, @fig-wedge-distrib2 shows another way to draw the picture.
+Here, in the left half, the light blue area is considered positive,
+and the dark blue area is considered negative.
+(In contrast, @fig-wedge-distrib1 was chosen to have all positive areas.)
+So they still sum up to the (positive) green area on the right, and we're okay.
+
+#figure(
+  image("/figures/wedge-distrib2.svg", width: auto),
+  caption: [The blue regions on the left still sum to the green one,
+    so long as we are accounting for _signed_ areas.],
+) <fig-wedge-distrib2>
+
+=== Scaling axiom: corresponds to scaling the side of length
+
+The axiom
+$ (c dot bf(v)) and bf(w) = bf(v) and (c dot bf(w)) = c(bf(v) and bf(w)) $
+is saying that if I scale either side of a parallelogram by a factor of $c$,
+then the area scales by a factor of $c$ as well.
+This is clearly true.
+
+=== Anticommutative axiom: corresponds to sign convention
+
+The anticommutativity $bf(v) and bf(w) = - bf(w) and bf(v)$
+follows by noting that in our signed area convention,
+switching the two vectors goes from counterclockwise to clockwise or vice-versa.
+
+Alternatively, as we mentioned earlier in the chapter,
+anticommutativity also follows from just $bf(v) and bf(v) = 0$,
+which is the same as saying a degenerate parallelogram has no area.
+This may be more convincing to you if you don't like anticommutativity.
+
+== $star.filled$ Cross products are a poor man's $Lam^2 RR^3$
 
 You should only read this section if you already know what a "cross product" is.
 In that case, we'll show the cross product is a thinly disguised version of $Lam^2 RR^3$.
 
 #todo[three dragons meme: "$bf(v) dot bf(w)$", "$bf(v) and bf(w)$", "$bf(v) times bf(w)$"]
+
+== Defining $Lam^k V$
+
+There's actually nothing special about $Lam^2 V$.
+We can just as easily define $Lam^k V$.
+
+#defn[Wedge product $Lam^k (V)$][
+  Let $V$ be a vector space and $k$ a positive integer.
+  The space $Lam^k (V)$ is defined by symbols of the form
+  $ bf(v)_1 and bf(v)_2 and ... and bf(v)_k $
+  subject to the following axioms:
+
+  / Distributive axiom: As before, it's fully distributive.
+
+  / Scaling axiom: As before, scaling in any vector is fine:
+    $ c dot (bf(v)_1 and bf(v)_2 and ... and bf(v)_k)
+      &= (c bf(v)_1) and bf(v)_2 and ... and bf(v)_k \
+      &= bf(v)_1 and (c bf(v)_2) and ... and bf(v)_k \
+      &= ... = bf(v)_1 and bf(v)_2 and ... and (c bf(v)_k). $
+
+  / Anticommutative axiom: Switching _any_ two vectors negates the whole thing:
+    $ ... and bf(v) and ... and bf(w) and ... =
+      - (... and bf(w) and ... and bf(v) and ...). $
+]
+
+Let's do an example in $Lam^3 RR^3$.
+#todo[]
+
+In analogy to earlier, @thm-2-wedge-basis is true with $2$ replaced by $k$.
+
+#thm[
+  $Lam^k V$ is $binom(n,k)$-dimensional.
+] <thm-wedge-basis>
+
+
+Again, we will have to defer the proof to @ch-pfwedge.
 
 == Exercises
