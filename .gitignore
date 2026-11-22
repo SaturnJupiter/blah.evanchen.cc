@@ -1,3 +1,5 @@
 blah.pdf
 figures/*.svg
 figures/lights-out/*.svg
+
+**.xcf

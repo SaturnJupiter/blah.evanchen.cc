@@ -162,7 +162,7 @@ the proof is recorded in @ch-pfwedge.
 == The wedge product $bf(v) and bf(w)$ interprets the area of a parallelogram formed by $bf(v)$ and $bf(w)$
 
 Let $V = RR^2$, and let $bf(v) = a bf(e)_1 + b bf(e)_2$, $bf(w) = c bf(e)_1 + d bf(e)_2$.
-We can simplify $bf(v) and bf(w)$ in $and.big^2(V)$.
+We can simplify $bf(v) and bf(w)$ in $Lam^2 V$.
 $
   bf(v) and bf(w) &= (a bf(e)_1 + b bf(e)_2) and (c bf(e)_1 + d bf(e)_2) \
   &= a c (bf(e)_1 and bf(e)_1) + b d (bf(e)_2 and bf(e)_2)
@@ -274,21 +274,70 @@ anticommutativity also follows from just $bf(v) and bf(v) = 0$,
 which is the same as saying a degenerate parallelogram has no area.
 This may be more convincing to you if you don't like anticommutativity.
 
-== $star.filled$ Cross products are a poor man's $Lam^2 RR^3$
+== $star.filled$ The cross products is $Lam^2 RR^3$ in disguise
 
-You should only read this section if you already know what a "cross product" is.
-In that case, we'll show the cross product is a thinly disguised version of $Lam^2 RR^3$.
+You may have seen something before called the "cross product" in $RR^3$
+(if not, just skip this section).
+This was probably defined by something resembling the following rule:
+$ bf(a) times bf(b) = vec(a_1, a_2, a_3) times vec(b_1, b_2, b_3)
+  := vec(a_2 b_3 - a_3 b_2, a_3 b_1 - a_1 b_3, a_1 b_2 - a_2 b_1). $
+This may have seemed like a weird definition when you first saw it.
 
-#todo[three dragons meme: "$bf(v) dot bf(w)$", "$bf(v) and bf(w)$", "$bf(v) times bf(w)$"]
+But let's compare that with what happens if we take the wedge product
+of the same two vectors in $RR^3$, in our notation:
+$ bf(a) times bf(b) &= (a_1 bf(e)_1 + a_2 bf(e)_2 + a_3 bf(e)_3) and (b_1 bf(e)_1 + b_2 bf(e)_2 + b_3 bf(e)_3) \
+  &= a_1 bf(e)_1 and (b_1 bf(e)_1 + b_2 bf(e)_2 + b_3 bf(e)_3)
+    + a_2 bf(e)_2 and (b_1 bf(e)_1 + b_2 bf(e)_2 + b_3 bf(e)_3) \
+  &#h(8em) + a_3 bf(e)_3 and (b_1 bf(e)_1 + b_2 bf(e)_2 + b_3 bf(e)_3) \
+  &= a_1 b_2 bf(e)_1 and bf(e)_2 + a_1 b_3 bf(e)_1 and bf(e)_3
+    + a_2 b_1 bf(e)_2 and bf(e)_1 + a_2 b_3 bf(e)_2 and bf(e)_3
+    + a_3 b_1 bf(e)_3 and bf(e)_1 + a_3 b_2 bf(e)_3 and bf(e)_2 \
+  &= (a_2 b_3 - a_3 b_2) bf(e)_2 and bf(e)_3
+    + (a_1 b_2 - a_2 b_1) bf(e)_1 and bf(e)_2
+    + (a_3 b_1 - a_1 b_3) bf(e)_3 and bf(e)_1. $
+
+... huh. Look familiar?
+
+To spell this out:
+
+- The $bf(e)_1$ coefficient of $bf(a) times bf(b)$ is the $bf(e)_2 and bf(e)_3$ coefficient of $bf(a) and bf(b)$.
+- The $bf(e)_2$ coefficient of $bf(a) times bf(b)$ is the $bf(e)_3 and bf(e)_1$ coefficient of $bf(a) and bf(b)$
+  (note sign flip).
+- The $bf(e)_3$ coefficient of $bf(a) times bf(b)$ is the $bf(e)_1 and bf(e)_2$ coefficient of $bf(a) and bf(b)$.
+
+So the strange definition of $bf(a) times bf(b)$ you might have seen in past school classes
+is actually just the wedge product with the $and$ symbols being suppressed,
+by exploiting the fact that $binom(3,2)$ happens to also be $3$.
+
+However, thinking via $Lam^2 RR^3$ instead has a few advantages over the one above:
+
+- The wedge product works in any vector space, whereas the cross product only works in $RR^3$.
+- The wedge product does not intrinsically rely on the choice of basis.
+- You don't need to think about the so-called "right-hand rule".
+- It's philosophically better to think of $bf(a) and bf(b)$ as a different _kind_ of object,
+  rather than trying to coerce $bf(a) and bf(b)$ back into a vector in $RR^3$,
+  where it doesn't quite belong.
+- As we will see momentarily, $bf(v)_1 and bf(v)_2 and bf(v)_3$ makes sense too,
+  and in $Lam^3 RR^n$ it's associative.
+  (The cross product is not associative.)
+- When handwriting, $and$ only requires one stroke, but $times$ requires two strokes.
+- It's classier. Think Winnie the Pooh in a tuxedo.
+
+Consequently, I think the following meme (@fig-unmask-cross) is appropriate.
+
+#figure(
+  image("/media/unmask-cross.jpg", width: 60%),
+  caption: [The wisdom of the Internet.],
+) <fig-unmask-cross>
 
 == Defining $Lam^k V$
 
 There's actually nothing special about $Lam^2 V$.
 We can just as easily define $Lam^k V$.
 
-#defn[Wedge product $Lam^k (V)$][
+#defn[Wedge product $Lam^k V$][
   Let $V$ be a vector space and $k$ a positive integer.
-  The space $Lam^k (V)$ is defined by symbols of the form
+  The space $Lam^k V$ is defined by symbols of the form
   $ bf(v)_1 and bf(v)_2 and ... and bf(v)_k $
   subject to the following axioms:
 
@@ -303,18 +352,62 @@ We can just as easily define $Lam^k V$.
   / Anticommutative axiom: Switching _any_ two vectors negates the whole thing:
     $ ... and bf(v) and ... and bf(w) and ... =
       - (... and bf(w) and ... and bf(v) and ...). $
+    In particular, any term with a repeated vector in it is $0$.
 ]
 
 Let's do an example in $Lam^3 RR^3$.
-#todo[]
+#example(title: [An example calculation in $Lam^3 RR^3$])[
+  Let's compute
+  $ (3 bf(e)_1 + bf(e)_2 + 4 bf(e)_3) and
+    (bf(e)_1 + 5 bf(e)_2 + 9 bf(e)_3) and
+    (2 bf(e)_1 + 6 bf(e)_2 + 5 bf(e)_3). $
+  If we tried to use brute force, we would end up with twenty-seven terms.
+  However, the trick is to notice that most of these terms have a repeated $bf(e)_i$ in them.
+  There are only six that do not:
+  $
+  3 bf(e)_1 and 5 bf(e)_2 and 5 bf(e)_3 &= 75 bf(e)_1 and bf(e)_2 and bf(e)_3 \
+  3 bf(e)_1 and 9 bf(e)_3 and 6 bf(e)_2 &= 162 bf(e)_1 and bf(e)_3 and bf(e)_2 \
+  bf(e)_2 and bf(e)_1 and 5 bf(e)_3 &= 5 bf(e)_2 and bf(e)_1 and bf(e)_3 \
+  bf(e)_2 and 9 bf(e)_3 and 2 bf(e)_1 &= 18 bf(e)_2 and bf(e)_3 and bf(e)_1 \
+  4 bf(e)_3 and bf(e)_1 and 6 bf(e)_2 &= 24 bf(e)_3 and bf(e)_1 and bf(e)_2 \
+  4 bf(e)_3 and 5 bf(e)_2 and 2 bf(e)_1 &= 40 bf(e)_3 and bf(e)_2 and bf(e)_1
+  $
+  We can then use anticommutativity to sort each resulting number so that
+  the indices are in increasing order.
+  $
+  75 bf(e)_1 and bf(e)_2 and bf(e)_3 &= 75 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(0 swaps needed)" \
+  162 bf(e)_1 and bf(e)_3 and bf(e)_2 &= -162 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(1 swap needed)" \
+  5 bf(e)_2 and bf(e)_1 and bf(e)_3 &= -5 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(1 swap needed)" \
+  18 bf(e)_2 and bf(e)_3 and bf(e)_1 &= 18 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(2 swaps needed)" \
+  24 bf(e)_3 and bf(e)_1 and bf(e)_2 &= 24 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(2 swaps needed)" \
+  40 bf(e)_3 and bf(e)_2 and bf(e)_1 &= -40 bf(e)_1 and bf(e)_2 and bf(e)_3 & #h(2em) & "(1 swap needed)".
+  $
+  Adding up the six things gives
+  $ (75 - 162 - 5 + 18 + 24 - 40) bf(e)_1 and bf(e)_2 and bf(e)_3 = -90 bf(e)_1 and bf(e)_2 and bf(e)_3. $
+]
 
 In analogy to earlier, @thm-2-wedge-basis is true with $2$ replaced by $k$.
 
 #thm[
-  $Lam^k V$ is $binom(n,k)$-dimensional.
+  If $V$ is an $n$-dimensional vector space with $bf(v)_1$, ..., $bf(v)_n$ being a basis,
+  then $Lam^k V$ has a basis given by
+  $ bf(v)_(i_1) and bf(v)_(i_2) and ... and bf(v)_(i_k) $
+  across the $binom(n,k)$ choices of $i_1 < i_2 < ... < i_k$.
+  In particular,
+  $ dim Lam^k V = binom(n,k). $
 ] <thm-wedge-basis>
 
 
 Again, we will have to defer the proof to @ch-pfwedge.
 
 == Exercises
+
+#todo[some numerical examples]
+
+#exer[
+  For a field trip, some kindergarteners sit in on a college lecture, each holding a name tag.
+  To stay awake, they entertain themselves by swapping name tags:
+  every minute, one pair of kindergarteners makes a swap.
+  Suppose the lecture is 75 minutes long (meaning exactly 75 swaps occur).
+  Prove that when the lecture ends, at least one child does not have their own name tag.
+]
