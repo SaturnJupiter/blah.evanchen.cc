@@ -17,7 +17,7 @@
 
 #todo[provide actual cover artwork rather than placeholder]
 
-#image("figures/lovevectors.png")
+#image("/media/lovevectors.png")
 
 #pagebreak()
 
