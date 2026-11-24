@@ -47,7 +47,7 @@ we will be able to prove three theorems:
 
 We'll be able to prove @thm-lights-num-solvable by the end of this chapter.
 Proving @thm-lights-num-solutions and @thm-lights-grobber
-will need to wait until the end of @ch-rank,
+will need to wait until the end of @ch-linmap,
 at which point we'll provide exercises to complete those proofs.
 
 These are by no means the only results you can prove about Lights Out.

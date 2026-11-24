@@ -59,7 +59,9 @@ where the numbers have been chosen randomly#footnote[Just kidding they're actual
 
 #table(
   columns: (auto, auto, auto),
-  table.header([System 1], [System 2], [System 3]),
+  align: center,
+  stroke: none,
+  table.header([*System 1*], [*System 2*], [*System 3*]),
   [
     $
       31 a + 41 b + 59 c &= 26 \
@@ -123,7 +125,7 @@ what you often already unconsciously know.#footnote[Linguistics
 It does this by giving you a toolbox of new vocabulary and theorem statements
 that pin these instincts into place.
 For example, you will soon be able to replace the words "very likely"
-with "has full rank" (@ch-rank), or reason in terms of dimensions (@sec-dim).
+with "has full rank" (@sec-rank), or reason in terms of dimensions (@sec-dim).
 But even though your instructor may ask you to prove things,
 or apply vocabulary that is new to you, *you must never lose sight of common sense*.
 Develop instincts, then use them.

@@ -63,7 +63,7 @@
 #include "src/linmap.typ"
 #pagebreak()
 
-#include "src/ranknull.typ"
+#include "src/matrices.typ"
 #pagebreak()
 
 #include "src/dets.typ"
