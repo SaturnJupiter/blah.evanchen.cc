@@ -65,12 +65,10 @@ For this example $PP_2$, we can check the two axioms in the definition above are
 
 From the way $PP_2$ is written, you probably already have a hunch this vector space
 has "dimension $3$", in the sense "it takes three real numbers to specify an element of $PP_2$".
+That's right.
 In general, the correct instinct is
-#idea[
-  The dimension of a vector space $V$ is
-  the number of real numbers needed to identify a vector in $V$.
-  By the end of this chapter, we'll make this into a real definition.
-]
+"the dimension the number of real parameters".
+By the end of this chapter, we'll make this into a real definition.
 
 #exer[
   In the quadratic polynomial example,
