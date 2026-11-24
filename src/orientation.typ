@@ -6,10 +6,10 @@ There are two things that I'd like every student to know
 before diving into the actual math.
 
 - @sec-instincts: Most of basic linear algebra is about making "common sense" precise.
-- @sec-roadmap: The high-level roadmap of where we're going,
-   and how it's likely to be different from other textbooks.
+- @sec-wishlist: About wishlist-based definitions.
 
-In @sec-notation we mention some conventions used in this book.
+In @sec-roadmap we give a high-level roadmap,
+and in @sec-notation we mention some conventions used in this book.
 
 == Develop instincts, then use them <sec-instincts>
 
@@ -50,7 +50,8 @@ To elaborate on this, in linear algebra, the following heuristics often help:
    Good bookkeeping will be much more important than ingenuity.
 
 This is not true for a lot of other places in undergraduate math.
-(For example, I would say it's not true for multivariable calculus or real analysis.)
+(For example, I would say it's not true for multivariable calculus, or real analysis,
+or number theory, or combinatorics.)
 
 To make this concrete, let's give an example that is familiar to you: systems of linear equations.
 Consider the following three systems of equations,
@@ -58,7 +59,7 @@ where the numbers have been chosen randomly#footnote[Just kidding they're actual
 
 #table(
   columns: (auto, auto, auto),
-  table.header([Exhibit I], [Exhibit II], [Exhibit III]),
+  table.header([System 1], [System 2], [System 3]),
   [
     $
       31 a + 41 b + 59 c &= 26 \
@@ -87,11 +88,9 @@ If you follow what you learned in high school algebra
 However, even before reaching for paper and pencil,
 you may already know what you _expect_ to happen:
 
-- In Exhibit I, the number of variables is less than the number of equations,
-  so _very likely_ there will be infinitely many solutions.
-- In Exhibit II, the number of variables equals the number of equations, so _very likely_ there will be exactly one solution.
-- In Exhibit III, the number of variables is greater than the number of equations,
-  so _very likely_ there will be no solutions at all.
+1. There are fewer variables than equations, so _very likely_ there will be infinitely many solutions.
+2. The number of variables matches the number of equations, so _very likely_ there will be exactly one solution.
+3. There are more variables than equations, so _very likely_ there will be no solutions at all.
 
 At the moment, you probably don't have a way to say exactly what "very likely" means,
 or exactly why you already have these suspicions.
@@ -129,7 +128,55 @@ But even though your instructor may ask you to prove things,
 or apply vocabulary that is new to you, *you must never lose sight of common sense*.
 Develop instincts, then use them.
 
-== An roadmap of the landscape <sec-roadmap>
+== Wishlist-based definitions <sec-wishlist>
+
+In high school, you often saw concrete definitions of the shape "[new term] *is* [this thing]".
+For example,
+
+- A polynomial *is* a sum of the form $sum c_k x^k$,
+- The derivative $f'(x)$ *is* the value of $lim_(h -> 0) (f(x+h)-f(x)) / h$
+
+... and so on.
+
+As you progress further in mathematics,
+*you will increasingly often replace "is" with "satisfying"*.
+Rather than concrete definitions like in high school,
+your professors will instead tell you a wishlist of properties,
+and any object that passes the wishlist is covered by the definition.#footnote[If
+  you've written code before,
+  one possible analogy is "mathematical #link("https://en.wikipedia.org/wiki/API")[API]".
+  For example, suppose I run an online school,
+  and I'm using #link("https://docs.stripe.com/api")[Stripe API] to handle credit card payments.
+  Stripe's documentation makes me some promises like,
+  when I call `redirectToCheckout` in this way, this will happen.
+  Importantly, I never know nor care how Stripe's server is written.
+  I only care about the promises made by the documentation;
+  the exact details of Stripe's inner workings become irrelevant.]
+
+For example, in just a moment (@sec-example-vspace),
+we're going to write the following:
+#quote[
+  A vector space $V$ is defined as any collection of objects (called "vectors") obeying two axioms:
+  - Addition axiom: If $bf(v)$ and $bf(w)$ are in $V$, so is $bf(v) + bf(w)$.
+  - Scaling axiom: If $bf(v)$ is in $V$ and $c$ is a real number, then $c dot bf(v)$ is in $V$.
+]
+
+This is the first of many wishlist-based definitions you'll see.
+Rather than say, "a vector space *is* [specific concrete object]",
+we instead said "a vector space is *anything which satisfies* [two axioms]".
+In other words, we come up with a wishlist of the _properties_ that we can use,
+without telling you necessarily how the object is built.
+Then, when we prove a theorem about our vector space,
+it will automatically apply in every situation where our axioms are satisfied.
+The wishlist approach allows us to cover more ground
+than if we were confined to only predefined vector spaces like $RR^n$.
+
+This isn't the approach many other undergraduate textbooks take.
+A lot of them think of a vector space as just $RR^n$, or at best subspaces of $RR^n$,
+and mention the idea of a general vector space as a small aside.
+We won't do so; our vector spaces will be abstract from the beginning.
+
+== An roadmap of this book <sec-roadmap>
 
 This book is divided into five phases.
 
@@ -141,7 +188,7 @@ This book is divided into five phases.
     and concepts like matrix multiplication and determinant fall out naturally.
 
   One intentional gamble in this book is *our treatment of spaces and maps
-  as the primary protagonist; matrices are demoted to supporting characters*.
+  as the primary protagonists; matrices are demoted to supporting characters*.
   This is vastly different from most other undergraduate texts,
   where everything is about matrices from beginning to end.
 

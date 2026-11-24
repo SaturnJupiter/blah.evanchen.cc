@@ -7,14 +7,12 @@ There are two parts of the preceding chapter that I technically should elaborate
 - One is how to define addition and scaling correctly,
   which I deferred in @sec-example-vspace.
   This is done in @sec-full-def-vspace.
-
 - The other is about linear combinations of infinite sets (@sec-inf-lincomb).
   As a benefit, this unlocks infinite-dimensional vector spaces (@sec-inf-dim).
 
-However, I think for typical undergraduates this material may be too confusing.
-So on a first reading, it's possible to skip this section without too many downstream issues.
+For typical undergraduates this material may be too confusing; skipping this chapter is OK if so.
 
-== Abstract vector spaces <sec-full-def-vspace>
+== The official definition of vector space <sec-full-def-vspace>
 
 One of the important philosophies I tried to drive home with this chapter
 is that anything is a vector space as long as it satisfies the axioms
@@ -25,50 +23,13 @@ the addition or scaling was something you were already familiar with.
 That will remain true for the rest of these notes,
 but I may as well tell you the full truth if you want to know it.
 
-=== Concreteness versus wishlists
-
-Here's some context that might help you as you progress in math.
-In high school, you often saw concrete definitions of the shape "[new term] *is* [this thing]".
-For example,
-
-- A polynomial *is* a sum of the form $sum c_k x^k$,
-- The derivative $f'(x)$ *is* the value of $lim_(h -> 0) (f(x+h)-f(x)) / h$
-
-... and so on.
-
-As you progress further in undergraduate mathematics,
-*you will increasingly often replace "is" with "satisfying"*.
-Rather than concrete definitions like in high school,
-your professors will instead tell you a wishlist of properties,
-and any object that passes the wishlist is covered by the definition.#footnote[If
-  you've written code before,
-  one possible analogy is "mathematical #link("https://en.wikipedia.org/wiki/API")[API]".
-  For example, suppose I run an online school,
-  and I'm using #link("https://docs.stripe.com/api")[Stripe API] to handle credit card payments.
-  Stripe's documentation makes me some promises like,
-  when I call `redirectToCheckout` in this way, this will happen.
-  Importantly, I never know or care how Stripe's server is written.
-  I only care about the promises made by the documentation;
-  the exact details of Stripe's inner workings become irrelevant.]
-
-Our definition of vector space in @sec-example-vspace is an example of this.
-Rather than say, "a vector space *is* [specific concrete object]",
-we instead said "a vector space is *anything which satisfies* [two axioms]".
-That is, we come up with a wishlist of the _properties_ that we can use,
-without telling you necessarily how the object is built.
-That means we can write theorems like @thm-dimension which will apply in
-_every situation where our axioms hold_.
-The wishlist approach allows us to cover more ground
-than if we were confined to only predefined vector spaces like $RR^n$.
-
-=== The axioms of addition and scaling
-
+Remember what I told you about wishlists in @sec-wishlist?
 The punch line is that if you look at how a vector space is defined in an
-abstract algebra textbook, they go one step further than this book:
+abstract algebra textbook, they go one step further than us:
 they _also_ use a wishlist-based definition of addition and scaling.
 Here's the full definition:
 
-#defn[Vector space axioms, actual official version][
+#defn[Vector space axioms, actual official definition][
   A *vector space* is a set $V$ equipped with an addition $+$
   and a scaling by real numbers.
 
@@ -87,10 +48,8 @@ Here's the full definition:
 
   #set enum(numbering: "(i)", start: 5)
   + $r_1 dot (r_2 dot bf(v)) = (r_1 r_2) dot bf(v)$.
-  + Multiplication is distributive, meaning
-    $ (r_1 + r_2) dot bf(v) = r_1 dot bf(v) + r_2 dot bf(v)
-      "and"
-      r dot (bf(v)_1 + bf(v)_2) = r dot bf(v)_1 + r dot bf(v)_2. $
+  + $(r_1 + r_2) dot bf(v) = r_1 dot bf(v) + r_2 dot bf(v)$
+    and $r dot (bf(v)_1 + bf(v)_2) = r dot bf(v)_1 + r dot bf(v)_2$.
   + $1 dot bf(v) = bf(v)$.
 ]
 
@@ -103,14 +62,14 @@ we will only use the "obvious" ones.
 
 === Example: $RR^n$
 
-For example, in $RR^n$, the addition operation is the obvious component-wise one:
+Then when we move to define the specific vector space $RR^n$,
+the addition and scaling operations are _defined_ as the obvious ones:
 $ vec(x_1, dots.v, x_n) + vec(y_1, dots.v, y_n) :=
-  vec(x_1 + y_1, dots.v, x_n + y_n). $
-The scaling operation is also the obvious component-wise one:
-$ c dot vec(x_1, dots.v, x_n) := vec(c x_1, dots.v, c x_n). $
-Again, these are definitions.
+  vec(x_1 + y_1, dots.v, x_n + y_n)
+  #h(2em) "and" #h(2em)
+  c dot vec(x_1, dots.v, x_n) := vec(c x_1, dots.v, c x_n). $
 
-Strictly speaking, to officially confirm $RR^n$ is a vector space,
+Strictly speaking, to then officially certify $RR^n$ is a vector space,
 I would then have to manually verify seven axioms (i)-(vii) above are true.
 This is almost tautological; they follow from the corresponding axioms about real numbers.
 For example, because addition of real numbers is commutative,
@@ -119,6 +78,8 @@ that adding two vectors in $RR^n$ is commutative too. And so on.
 
 My sense is asking a student to verify these seven axioms for every vector space they encounter
 would be more distracting than helpful for less experienced undergraduates.
+(Indeed, the proofs are not too hard, but rather _too easy_:
+the statements are so obvious it becomes confusing what there is to prove.)
 That's why this book restricts attention to "obvious" addition and scaling operations,
 where the truth of the axioms is taken for granted.
 

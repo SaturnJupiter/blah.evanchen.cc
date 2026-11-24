@@ -24,13 +24,14 @@ However, practically speaking in every example of a vector space we encounter,
 it will be obvious what addition or scaling are intended to be.
 
 #warning(title: [Warning: Multiplication of vectors is banned until Phase V])[
-  In contrast, we do _not_ talk about multiplying two vectors yet,
-  and in fact we explicitly prohibit this operation until Phase V (when we define a dot product).
+  In contrast, we do _not_ talk about multiplying two vectors yet.
   That is, at present, we *only* allow scaling vectors by real numbers.
   Until then, any expression like $bf(v) bf(w)$ or
   $bf(v) dot bf(w)$ will always be considered a
   #link("https://web.evanchen.cc/upload/1802/tsafe-1802.pdf")[type error].
-  (This prohibition doesn't apply to wedge products, defined in @ch-wedge.)
+
+  The first time we allow any sort of "product" is the wedge products, defined in @ch-wedge.
+  Later on in Phase V we then define a "dot product".
 ]
 
 This means that _any_ kind of collection $V$ where the two rules above are satisfied
