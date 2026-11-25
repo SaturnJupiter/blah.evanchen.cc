@@ -210,13 +210,13 @@ However, they may not be obviously related at first:
   - We say $T$ is *surjective* if,
     for every $bf(w) in W$, there is _at most_ one $bf(v)$ such that $T(bf(v)) = bf(w)$.
   - We say $T$ is *bijective* or an *isomorphism* if,
-    for every $bf(w) in W$, there is _exactly most_ one $bf(v)$ such that $T(bf(v)) = bf(w)$.
+    for every $bf(w) in W$, there is _exactly_ one $bf(v)$ such that $T(bf(v)) = bf(w)$.
     In this case, we also write $V tilde.equiv W$.
 ]
 
 #exer[
   Show that $T$ is injective if and only if $ker T = {bf(0)}$.
-]
+] <exer-inj-iff-no-kernel>
 
 Depending on your prior education, you may recognize the words
 "injective", "surjective", "bijective" from many other contexts.
@@ -230,12 +230,16 @@ What does this have to do with rank? Because of this:
   Let $T : V -> W$ be a linear map, with $V$ and $W$ finite-dimensional.
   Then:
 
-  - $T$ is injective if and only if $rank(T) = dim V$.
-  - $T$ is surjective if and only if $rank(T) = dim W$.
-  - $T$ is an isomorphism if and only if $rank(T) = dim V = dim W$.
+  1. $T$ is injective if and only if $rank(T) = dim V$.
+  2. $T$ is surjective if and only if $rank(T) = dim W$.
+  3. $T$ is an isomorphism if and only if $rank(T) = dim V = dim W$.
 ] <thm-inj-surj-full-rank>
 
-#todo[Prove this.]
+#proof[
+  The first item is just @exer-inj-iff-no-kernel restated.
+  The second item is by definition.
+  The third item follows by putting the other two together.
+]
 
 
 == Example: Lagrange interpolation
