@@ -81,7 +81,7 @@ You can try one yourself now:
     = - 2 bf(e)_1 and bf(e)_2 + 5 bf(e)_1 and bf(e)_3 + 10 bf(e)_2 and bf(e)_3. $
 ]
 
-#remark(title: [Anticommutativity actually follows from $bf(v) and bf(v) = 0$])[
+#rmk[Anticommutativity actually follows from $bf(v) and bf(v) = 0$][
   Actually, if you read a normal textbook, instead of the anticommutative axiom,
   they use $ bf(v) and bf(v) = 0 $ as the given instead.
   The reason this is enough is because you can _deduce_ the anticommutative axiom
@@ -388,7 +388,7 @@ Let's do an example in $Lam^3 RR^3$.
 
 As you see, $Lam^3 RR^3$ is going to be one-dimensional; that is, $binom(3,3)=1$.
 
-#remark[
+#rmk[
   There is of course a 3D analog to @sec-2d-wedge-area.
   This time, the right way to think about
   $ bf(v)_1 and bf(v)_2 and bf(v)_3 = -90 bf(e)_1 and bf(e)_2 and bf(e)_3 $

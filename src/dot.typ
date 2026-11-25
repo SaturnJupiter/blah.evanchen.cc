@@ -213,7 +213,7 @@ See the purple vector in @fig-dot-project1.
     = 11/sqrt(17) vec(4/sqrt(17), 1/sqrt(17)) = vec(44/17, 11/17). #qedhere $
 ]
 
-#remark[
+#rmk[
   The projection only depends on the direction of $bf(w)$.
   So if one had re-done the problem above with $bf(w) = vec(200, 300)$
   instead of $vec(2,3)$, the answer would be the same.

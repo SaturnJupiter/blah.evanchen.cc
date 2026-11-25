@@ -16,7 +16,7 @@ A _matrix_ is a way of _encoding_ the _outputs_ of $T$ as follows:
   2. Glue them together to get an $m times n$ array of numbers, which we call a "matrix".
 ]
 
-#remark[
+#rmk[
   Whenever we say "$m times n$ matrix", the understanding is $m$ rows and $n$ columns.
 ]
 

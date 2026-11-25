@@ -351,7 +351,7 @@ We can thus finally define "dimension".
   it doesn't depend on which basis we choose.)
 ]
 
-#remark(title: [Remark: We agree $0$-dimensional means only the zero vector])[
+#rmk[We agree $0$-dimensional means only the zero vector][
   The case $dim V = 0$ can be confusing if you're too pedantic,
   so let's just agree on the following conventions:
 

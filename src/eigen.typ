@@ -42,7 +42,7 @@ Let's define the relevant term first:
   so $vec(20,10)$ is an eigenvector with the same eigenvalue $100$, etc.
 ]
 
-#remark[
+#rmk[
   The stupid solution $bf(v) = bf(0)$ always satisfies the eigenvector equation for any $lambda$,
   so we will pretty much ignore it and focus only on finding nonzero eigenvectors.
 ]
@@ -149,7 +149,7 @@ $
 #todo[The fact used here ("degenerate iff $det = 0$") is only an exercise in the
   determinants chapter right now; it should be stated properly somewhere.]
 
-#remark[
+#rmk[
   At this point, you might notice that this is secretly an explanation
   of why $A - lambda I$ keeps showing up on your formula sheet.
   Writing $A bf(v) = lambda bf(v)$
@@ -255,7 +255,7 @@ To repeat the story:
     (You should find there is at least a one-dimensional space of solutions.)
 ]
 
-#remark[
+#rmk[
   Eigenvectors are sometimes grouped into so-called _eigenlines_ because
   every multiple of an eigenvector is also an eigenvector.
   For example, if you get $2x + y = 0$ for $lambda = 2$,
@@ -1330,7 +1330,7 @@ then the theorem is almost obvious:
   So $p_T (T)$ is zero on $J_1$.
   Similarly it's zero on each of the other $J_i$'s --- end of story.
 ]
-#remark[
+#rmk[
   The Cayley-Hamilton theorem holds for real vector spaces too,
   because any real matrix can be regarded
   as a matrix with complex coefficients.
