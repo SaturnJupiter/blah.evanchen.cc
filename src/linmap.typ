@@ -245,7 +245,7 @@ What does this have to do with rank? Because of this:
 == Example: Lagrange interpolation
 
 In a lot of situations, you might already _know_ that $dim V = dim W$
-In some case, @thm-inj-surj-full-rank plays a similar role to
+In that case, @thm-inj-surj-full-rank plays a similar role to
 @propn-50-off-basis as a "50% off" result:
 if you want $T$ to be an isomorphism, you only need _one_ of injective or surjective.
 
