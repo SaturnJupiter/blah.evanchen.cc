@@ -166,7 +166,7 @@ rather than a corollary of the better definition using wedge products.
   $
 ]
 
-#prob[Extension to @prob-equal-dimension][
+#prob[
   Let $T : V -> V$ be a map of finite-dimensional vector spaces.
   Prove that $T$ is an isomorphism
   if and only if $det T != 0$.

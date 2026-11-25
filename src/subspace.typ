@@ -196,3 +196,9 @@ The notion which captures this formally is the *direct sum*.
   Let $V$ and $W$ be two subspaces of $RR^7$, with $dim V = 3$ and $dim W = 5$.
   Prove that there exists a nonzero vector in both $V$ and $W$.
 ]
+
+#exerstar[Putnam 2003][
+  Do there exist polynomials $a(x)$, $b(x)$, $c(y)$, $d(y)$ such that
+  $ 1 + x y + (x y)^2 = a(x) c(y) + b(x) d(y) $
+  holds identically?
+]

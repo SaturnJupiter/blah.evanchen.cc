@@ -146,7 +146,7 @@ because it's too easy to write down illegal expressions without noticing.
   Also, let $bf(v) = vec(7,8)$. Compute $T(bf(v))$.
 
   But that doesn't make any sense.
-  The function $T$ accepts as inputs vectors in $RR^3$.
+  The function $T$ accepts vectors in $RR^3$ as input.
   But $vec(7,8)$ is a vector in $RR^2$.
   So the student's expression can't be interpreted in a meaningful way.
 ]
@@ -209,6 +209,7 @@ given the encodings of $S$ and $T$.
     matrix multiplication isn't either.
 ]
 
+/*
 == General discussion, for any basis
 
 Let's go back to modern language,
@@ -314,3 +315,22 @@ and in terms of the entries of the matrix.
 Since the map $T$ itself doesn't refer to any basis,
 the abstract definition will imply that the numerical definition
 doesn't depend on the choice of a basis.
+
+*/
+
+== Exercises
+
+#exer[
+  Let $T : RR^2 -> RR^2$ be the linear map that rotates each vector in $RR^2$
+  by $30 degree$ counterclockwise about the origin,
+  then reflects around the line $y = x$.
+  Write $T$ as a $2 times 2$ matrix.
+] <exer-matrix-rotrefl>
+
+#exer[Multiplication by $sqrt(5)$][
+  Let $V = QQ[sqrt(5)] = {a + b sqrt(5)}$
+  be a two-dimensional $QQ$-vector space,
+  and fix the basis ${1, sqrt(5)}$ for it.
+  Write down the $2 times 2$ matrix with rational coefficients
+  that corresponds to multiplication by $sqrt(5)$.
+]

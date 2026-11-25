@@ -2,11 +2,6 @@
 
 = Linear maps <ch-linmap>
 
-#danger[
-  *THIS CHAPTER HAS NOT BEEN WRITTEN YET.*
-  For now, this is just a dump of loosely corresponding content from Napkin/LAMV.
-]
-
 Up until now we have looked only at individual vector spaces in isolation.
 We now study how different vector spaces talk to each other.
 
@@ -102,127 +97,189 @@ you should understand the following important statement that we'll use over and 
 
 Let's make sure you understand this principle well.
 #exer[
-  hi
+  Let $T colon RR^3 -> RR^2$ be a linear map for which
+  $T(bf(e)_1) = ⟨1,3⟩$, $T(bf(e)_2) = ⟨5,7⟩$ and  $T(bf(e)_3) = ⟨9,11⟩$.
+  Find nonzero integers $a$, $b$, $c$ such that $T(⟨a,b,c⟩) = bf(0)$.
 ]
 
-== Kernels
+== Kernels and images
 
-#example(title: [Kernels])[
-  The *kernel* of a map $T : V -> W$ (written $ker T$) is
-  the set of $bf(v) in V$ such that $T(bf(v)) = bf(0)$.
-  It is a subspace of $V$, since it's closed under addition and scaling (why?).
+Suppose $T : V -> W$ is a linear map.
+There are two important subspaces associated to $T$ we'll define now.
+
+#defn[Kernel][
+  Let $T : V -> W$ be a linear map.
+  - The *kernel* of $T$, denoted $ker T$, is the subspace of $V$ defined by
+    $ ker T := { bf(v) in V | T(bf(v)) = bf(0) }. $
+    The kernel is also called the _nullspace_,
+    but we will never use this term.
+    (I've never heard a serious mathematician use this term.)
+
+  - The *image* or *column space* of $T$, denoted $im T$, is the subspace of $W$ defined by
+    $ im T := { T(bf(v)) | bf(v) in V }. $
+    (We explain why the name "column space" makes sense in the next chapter.)
 ]
 
-#todo[Define the image $op("im") T$ alongside the kernel.]
+#exer[Verify that these are indeed subspaces.]
 
-A very common use case is picking a convenient basis for a map $T$.
+#todo[write a LOT of examples]
+
+The theorem @thm-linear-map-basis gives a picture @fig-linmap-basis
+that shows how you can think about how this.
+
 #thm[Picking a basis for linear maps][
   Let $T : V -> W$ be a map of finite-dimensional vector spaces,
   with $n = dim V$, $m = dim W$.
   Then there exists a basis $bf(v)_1$, ..., $bf(v)_n$ of $V$
   and a basis $bf(w)_1$, ..., $bf(w)_m$ of $W$,
-  as well as a nonnegative integer $k$, such that
+  as well as an integer $0 <= k <= min(m,n)$, such that
   $
     T(bf(v)_i) = cases(
       bf(w)_i & "if" i <= k,
       bf(0) & "if" i > k.
     )
   $
-  Moreover $dim ker T = n - k$ and $dim op("im") T = k$.
+  In particular, $dim ker T = n - k$ and $dim op("im") T = k$.
 ] <thm-linear-map-basis>
-#proof[Sketch of proof][
-  You might like to try this one yourself before reading on:
-  it's a repeated application of @thm-basis-completion.
 
-  Let $ker T$ have dimension $n - k$.
-  We can pick $bf(v)_(k+1)$, ..., $bf(v)_n$ a basis of $ker T$.
-  Then extend it to a basis $bf(v)_1$, ..., $bf(v)_n$ of $V$.
-  The map $T$ is injective over the span of $bf(v)_1$, ..., $bf(v)_k$
-  (since only $bf(0)$ is in the kernel) so its images in $W$ are linearly independent.
-  Setting $bf(w)_i = T(bf(v)_i)$ for each $i$,
-  we get some linearly independent set in $W$.
-  Then extend it again to a basis of $W$.
-]
-
-This theorem is super important,
-not only because of applications but also
-because it will give you the right picture in your head
-of how a linear map is supposed to look.
-I'll even draw a cartoon of it to make sure you remember:
+@thm-linear-map-basis is ultra important and forms the foundation for our study of $T$.
+I'll even draw a cartoon of it to make sure you remember.
 
 #figure(
   image("../figures/linmap-basis.svg", width: auto),
   caption: [The picture of a linear map $T : V -> W$ in a convenient basis.],
 ) <fig-linmap-basis>
 
-In particular, for $T : V -> W$,
-one can write $V = ker T plus.o V'$,
-so that $T$ annihilates its kernel while sending $V'$
-to an isomorphic copy in $W$.
+#proof[of @thm-linear-map-basis][
+  Let $ker T$ have dimension $n - k$.
+  We can pick $bf(v)_(k+1)$, ..., $bf(v)_n$ a basis of $ker T$.
+  Then extend it to a basis $bf(v)_1$, ..., $bf(v)_n$ of $V$.
 
-A corollary of this (which you should have expected anyways)
-is the so called rank-nullity theorem.
-#thm[Rank-nullity theorem][
-  Let $V$ and $W$ be finite-dimensional vector spaces.
-  If $T : V -> W$, then
-  $ dim V = dim ker T + dim op("im") T. $
-] <thm-rank-nullity>
-#exer[
-  Conclude the rank-nullity theorem from @thm-linear-map-basis.
+  I claim that $bf(w)_1 = T(bf(v)_1)$, $bf(w)_2 = T(bf(v)_2)$,
+  ..., $bf(w)_k = T(bf(v)_k)$ are linearly dependent.
+  Indeed, if there was some linear dependence between them, we would get
+  $ bf(0) = sum_(i=1)^k a_i T(bf(v)_i)
+    = T( sum_(i=1)^k a_i bf(v)_i ) $
+  which would mean that the vector $sum_(i=1)^k a_i bf(v)_i$ was in $ker T$.
+  But we chose $ker T$ is the span of the _other_ basis vectors $bf(v)_(k+1)$, ..., $bf(v)_n$
+  so this could only happen if all $a_i$ were $0$.
+
+  Hence, $bf(w)_i$ are linearly independent in $V$.
+  By definition, they also span the subspace $im T$ of $W$,
+  and we can complete it to a basis of $W$.
 ]
 
 == Rank <sec-rank>
 
-== $star.filled$ A cute application: Lagrange interpolation
+In Phase I, you probably figured out the most important number
+to know about each vector space was its dimension.
+Similarly, the most important number about a linear map is its _rank_:
+that's the number $k$ in @thm-linear-map-basis and @fig-linmap-basis.
 
-Here's a cute application#footnote[Source: Communicated to me
-by Joe Harris at the first Harvard-MIT Undergraduate Math Symposium.]
-of linear algebra to a theorem from high school.
+#defn[Rank][
+  Let $T : V -> W$ be a linear map between finite-dimensional vector spaces.
+  The *rank* of $T$ is defined as
+  $ rank(T) := dim im T. $
+
+]
+
+Using this term, we could rephrase the conclusion $dim ker T = n-k$ in @thm-linear-map-basis
+as the following corollary:
+#cor[Rank-nullity theorem][
+  Let $V$ and $W$ be finite-dimensional vector spaces.
+  If $T : V -> W$, then
+  $ dim V = dim ker T + rank(T). $
+] <thm-rank-nullity>
+(Some other textbooks use the word _nullity_ to refer to $dim ker T$, but we won't do so.)
+
+From @thm-linear-map-basis, we know $ rank(T) <= min(dim V, dim W). $
+We use the words "full rank" to mean "largest possible rank under @thm-linear-map-basis", that is:
+#defn[Full rank][
+  Let $T : V -> W$ be a linear map between finite-dimensional vector spaces.
+  We say $T$ has *full rank* if $ rank(T) = min(dim V, dim W). $
+]
+
+There are special words for particular cases of "full rank".
+However, they may not be obviously related at first:
+
+#defn[Injectivity and surjectivity][
+  Let $T : V -> W$ be a linear map.
+
+  - We say $T$ is *injective* if,
+    for every $bf(w) in W$, there is _at least_ one $bf(v)$ such that $T(bf(v)) = bf(w)$.
+  - We say $T$ is *surjective* if,
+    for every $bf(w) in W$, there is _at most_ one $bf(v)$ such that $T(bf(v)) = bf(w)$.
+  - We say $T$ is *bijective* or an *isomorphism* if,
+    for every $bf(w) in W$, there is _exactly most_ one $bf(v)$ such that $T(bf(v)) = bf(w)$.
+    In this case, we also write $V tilde.equiv W$.
+]
+
+#exer[
+  Show that $T$ is injective if and only if $ker T = {bf(0)}$.
+]
+
+Depending on your prior education, you may recognize the words
+"injective", "surjective", "bijective" from many other contexts.
+They aren't specific to linear algebra; you can use these words for any sort of function.
+Also, the words _one-to-one_ and _onto_ are older synonyms for "injective" and "surjective",
+but we won't use these words because they are too easy to confuse with each other.
+
+What does this have to do with rank? Because of this:
+
+#thm[Injectivity and surjectivity are special cases of full rank][
+  Let $T : V -> W$ be a linear map, with $V$ and $W$ finite-dimensional.
+  Then:
+
+  - $T$ is injective if and only if $rank(T) = dim V$.
+  - $T$ is surjective if and only if $rank(T) = dim W$.
+  - $T$ is an isomorphism if and only if $rank(T) = dim V = dim W$.
+] <thm-inj-surj-full-rank>
+
+#todo[Prove this.]
+
+
+== Example: Lagrange interpolation
+
+In a lot of situations, you might already _know_ that $dim V = dim W$
+In some case, @thm-inj-surj-full-rank plays a similar role to
+@propn-50-off-basis as a "50% off" result:
+if you want $T$ to be an isomorphism, you only need _one_ of injective or surjective.
+
+Here's an example application of this situation that might look at first
+like it comes out of your high school algebra class,
+since it doesn't reference linear algebra at all.
+Don't worry, it's related.
+
 #thm[Lagrange interpolation][
-  Let $x_1$, ..., $x_(n+1)$ be distinct real numbers
-  and $y_1$, ..., $y_(n+1)$ any real numbers.
-  Then there exists a _unique_
-  polynomial $P$ of degree at most $n$
-  such that $ P(x_i) = y_i $ for every $i$.
+  Suppose $(x_1, y_1)$, $(x_2, y_2)$, ..., $(x_(n+1), y_(n+1))$ are $n$ points
+  with different $x$-coordinates.
+  Then there exists a unique polynomial $P in PP_n$
+  such that $P(x_i) = y_i$ for all $i$.
 ]
 When $n = 1$ for example, this loosely
 says there is a unique line joining two points.
+
+#todo[draw an illustration for $n = 2$]
+
 #proof[
-  The idea is to consider the vector space $V$
-  of polynomials with degree at most $n$,
-  as well as the vector space $W = RR^(n+1)$.
-  #exer[
-    Check that $dim V = n + 1 = dim W$.
-    This is easiest to do if you pick a basis for $V$,
-    but you can then immediately forget about the basis
-    once you finish this exercise.
-  ]
-  Then consider the linear map $T : V -> W$ given by
-  $ P |-> ⟨P(x_1), ..., P(x_(n+1))⟩. $
+  Consider the linear map
+  $ T : PP_n -> RR^(n+1) " defined by " P |-> vec(P(x_1), P(x_2), dots.v, P(x_(n+1))). $
   This is indeed a linear map because,
   well, $T(P + Q) = T(P) + T(Q)$ and $T(c P) = c T(P)$.
-  It also happens to be injective: if $P in ker T$,
-  then $P(x_1) = dots.c = P(x_(n+1)) = 0$,
-  but $deg P <= n$ and so $P$ can only be the zero polynomial.
+  The problem is to show that $T$ is an isomorphism
 
-  So $T$ is an injective map between vector spaces of the same dimension.
-  Thus it is actually a bijection by @prob-equal-dimension, which is exactly what we wanted.
+  Since $dim PP_n = n+1 = dim RR^(n+1)$, by @thm-inj-surj-full-rank,
+  we only need to prove $T$ is injective to obtain that it is bijective.
+  Equivalently, we need to show that $dim ker T = 0$.
+
+  But suppose $P in ker T$, meaning $P(x_1) = dots.c = P(x_(n+1)) = 0$.
+  Then $P$ has roots at $n+1$ different inputs, yet $deg P <= n$.
+  So $P$ must be exactly the zero polynomial, as desired.
 ]
 
 == Exercises
 
-General hint:
-@thm-linear-map-basis will be your best friend
-for many of these problems.
-
-#prob[
-  Let $T : RR^2 -> RR^2$ be the linear map that rotates each vector in $RR^2$
-  by $30 degree$ counterclockwise about the origin,
-  then reflects around the line $y = x$.
-  Write $T$ as a $2 times 2$ matrix.
-] <exer-matrix-rotrefl>
-
-#prob[
+#exer[
   Let $V$ and $W$ be finite-dimensional vector spaces
   with nonzero dimension, and consider linear maps $T : V -> W$.
   Complete the following table by writing
@@ -234,51 +291,22 @@ for many of these problems.
     [If $dim V = dim W$...], [], [], [],
     [If $dim V < dim W$...], [], [], [],
   ))
-] <prob-injective-table>
+] <exer-injective-table>
 
-#prob[Equal dimension vector spaces are usually isomorphisms][
-  Let $V$ and $W$ be finite-dimensional vector
-  spaces with $dim V = dim W$.
-  Prove that for a map $T : V -> W$,
-  the following are equivalent:
-  - $T$ is injective,
-  - $T$ is surjective,
-  - $T$ is bijective.
-] <prob-equal-dimension>
-
-#prob[Multiplication by $sqrt(5)$][
-  Let $V = QQ[sqrt(5)] = {a + b sqrt(5)}$
-  be a two-dimensional $QQ$-vector space,
-  and fix the basis ${1, sqrt(5)}$ for it.
-  Write down the $2 times 2$ matrix with rational coefficients
-  that corresponds to multiplication by $sqrt(5)$.
-]
-
-#prob[Putnam 2003][
-  Do there exist polynomials $a(x)$, $b(x)$, $c(y)$, $d(y)$ such that
-  $ 1 + x y + (x y)^2 = a(x) c(y) + b(x) d(y) $
-  holds identically?
-]
-
-#prob[TSTST 2014][
+#exerstar[TSTST 2014][
   Let $P(x)$ and $Q(x)$ be arbitrary polynomials with real coefficients,
   and let $d$ be the degree of $P(x)$.
   Assume that $P(x)$ is not the zero polynomial.
   Prove that there exist polynomials $A(x)$ and $B(x)$ such that
-  #set enum(numbering: "(i)")
-  + Both $A$ and $B$ have degree at most $d/2$,
-  + At most one of $A$ and $B$ is the zero polynomial,
-  + $P$ divides $A + Q dot B$.
+
+  1. Both $A$ and $B$ have degree at most $d/2$,
+  2. At most one of $A$ and $B$ is the zero polynomial,
+  3. $P$ divides $A + Q dot B$.
 ]
 
-#prob[Idempotents are projection maps][
-  Let $P : V -> V$ be a linear map,
-  where $V$ is a vector space
-  (not necessarily finite-dimensional).
-  Suppose $P$ is *idempotent*,
-  meaning $P(P(bf(v))) = P(bf(v))$ for each $bf(v) in V$,
-  or equivalently $P$ is the identity on its image.
-  Prove that $ V = ker P plus.o op("im") P. $
-  Thus we can think of $P$ as _projection_
-  onto the subspace $op("im") P$.
-] <prob-idempotent>
+#exer[
+  Let $V$ be a finite-dimensional vector space.
+  Let $T : V -> V$ be a linear map which is idempotent,
+  meaning $T(T(bf(v))) = T(bf(v))$ for each $bf(v) in V$.
+  Prove that $ V = ker T plus.o im T. $
+]

@@ -351,6 +351,17 @@ We can thus finally define "dimension".
   it doesn't depend on which basis we choose.)
 ]
 
+#remark(title: [Remark: We agree $0$-dimensional means only the zero vector])[
+  The case $dim V = 0$ can be confusing if you're too pedantic,
+  so let's just agree on the following conventions:
+
+  - We always require vector spaces $V$ to have at least one vector
+    (denoted $bf(0)$), no matter what.
+  - A space is zero-dimensional if and only if $bf(0)$ is the _only_ vector in $V$,
+    i.e. $V$ has no nonzero vectors in it.
+  - In that case the basis of $V$ is the empty set.
+]
+
 == The 50%-off proposition if you know the dimension
 
 If you did @exer-R2-abcd, you had to work pretty hard to verify an intuitive fact.
