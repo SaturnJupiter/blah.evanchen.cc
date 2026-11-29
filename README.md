@@ -5,27 +5,36 @@ BLAH is a basic linear algebra textbook aimed at prospective undergraduate math 
 > [!CAUTION]
 > This is a work in progress and most chapters are not written yet.
 > You probably don't want to use it in production for a while.
+>
+> So far, Phase I and II have a skeleton written out,
+> but Phase III, IV, V are not started yet.
 
-## Download link
+## Download links
 
-The outputted textbook can be downloaded at the following link:
+- [Full PDF textbook (??? pages)](https://web.evanchen.cc/textbooks/blah.pdf)
+- [Accessible HTML version (experimental)](https://blah.evanchen.cc)
+- [Listing on evanchen.cc](https://web.evanchen.cc/blah.html)
 
-> <https://web.evanchen.cc/textbooks/blah.pdf>
+## License and contributing
 
-## Status
+License TBD. Issues and pull requests are welcome.
 
-- Phase I has a skeleton written out.
-- Phase II, III, IV are not started yet.
+## Build process
 
-## Technical details
+### Install Typst and packages
 
-### Dependencies
+The main text is written in [Typst 0.15](https://typst.app).
+It uses the custom package
+[evan@1.0.0](https://github.com/vEnhance/dotfiles/blob/main/typst/packages/local/evan/1.0.0).
+The command `make install-evan` will try to download this for you.
+Or you can manually place the relevant files in
+`~/.local/share/typst/packages/local/`.
 
-- [Typst](https://typst.app)
-- [Asymptote](https://github.com/vectorgraphics/asymptote/), for figures.
-- evan.typ from [vEnhance/dotfiles](https://github.com/vEnhance/dotfiles).
-  We provide `make install-evan` to download that.
+### Asymptote
 
-### Build
+The figures are all in `figures/`.
+These are [Asymptote figures](https://web.evanchen.cc/asyguide.html).
 
-`make all`
+### Compiling
+
+Run `make all`.
