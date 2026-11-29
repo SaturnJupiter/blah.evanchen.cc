@@ -425,17 +425,21 @@ In analogy to earlier, @thm-2-wedge-basis is true with $2$ replaced by $k$.
 
 Again, we will have to defer the proof to @ch-pfwedge.
 
+== Linear independence via the wedge product
+
+#thm[
+  Let $bf(v)_1$, ..., $bf(v)_k$ be vectors in an $n$-dimensional vector space $V$.
+  The vectors are linearly independent if and only if in $Lam^k V$ we have
+  $ bf(v)_1 and bf(v)_2 and ... and bf(v)_k != 0. $
+]
+
+#todo[examples]
+
 == Exercises
 
 In all these exercises, you should assume @thm-wedge-basis.
 
 #todo[some numerical examples]
-
-#exer[
-  Let $bf(v)_1$, ..., $bf(v)_k$ be vectors in an $n$-dimensional vector space $V$.
-  Prove that the vectors are linearly independent if and only if in $Lam^k V$ we have
-  $ bf(v)_1 and bf(v)_2 and ... and bf(v)_k != 0. $
-]
 
 #exerstar[
   For a field trip, $n$ kindergarteners sit in on a college lecture, each holding a name tag.
