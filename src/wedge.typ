@@ -36,8 +36,9 @@ when we use them to give a better definition of determinant than you learned in 
   two expressions are equal if I can get from one to the other like this.
   The space of sums of 2-wedges is denoted $Lam^2 V$.
 ]
-(It is customary to just write $0$ for the zero vector of $Lam^2 V$,
-rather than an abomination like $bf(0) and bf(0)$.)
+Other names include _bivector_ or _$2$-blade_, but we won't use these names.
+It is customary to just write $0$ as shorthand for the zero vector of $Lam^2 V$,
+rather than an abomination like $bf(0) and bf(0)$.
 
 This will make a lot more sense if I show an example calculation.
 #example(title: [Example:
@@ -56,6 +57,15 @@ This will make a lot more sense if I show an example calculation.
     &= -2 bf(e)_1 and bf(e)_2. $
   (You could also write $2 bf(e)_2 and bf(e)_1$ if you prefer, it makes no difference.
   To choose an arbitrary convention, let's just agree to put the smaller subscript first.)
+]
+
+#digression[
+  In some advanced contexts, the wedge product is applied to something called a _form_.
+  This allows the following joke whose punch line you can now understand:
+
+  #quote[
+    🎶 Old MacDonald had a form, $bf(e)_i and bf(e)_i = 0$. 🎵
+  ]
 ]
 
 #example(title: [Example: Simplifying
@@ -337,7 +347,7 @@ We can just as easily define $Lam^k V$.
 
 #defn[Wedge product $Lam^k V$][
   Let $V$ be a vector space and $k$ a positive integer.
-  The space $Lam^k V$ is defined by symbols of the form
+  The space $Lam^k V$ is defined by sums of symbols of the form
   $ bf(v)_1 and bf(v)_2 and ... and bf(v)_k $
   subject to the following axioms:
 

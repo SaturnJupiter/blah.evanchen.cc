@@ -2,6 +2,13 @@
 
 = Matrices <ch-matrix>
 
+Linear maps generally have a lot of information in them.
+It's customary to use a *matrix*, an array of numbers, to encode a linear map.
+This chapter describes how to do so.
+
+For concreteness, we first do the case of maps from $RR^n$ to $RR^m$.
+The general case is similar and covered later.
+
 == Matrix encoding for $RR^n -> RR^m$
 
 A _matrix_ is a way of _encoding_ the _outputs_ of $T$ as follows:
@@ -102,6 +109,7 @@ To reiterate this formally:
 ]
 
 Let's make this concrete by looking at the full notation and the new shorthand for it.
+
 #table(
   columns: (70%, 30%),
   align: left,
@@ -118,6 +126,7 @@ Let's make this concrete by looking at the full notation and the new shorthand f
     Compute $ mat(1,2,3;4,5,6) vec(7,8,9). $
   ]
 )
+
 What we've done is hide all the boilerplate,
 stripping everything down to just the numbers we need for this calculation.
 Let's give you some practice with shorthand.
@@ -136,58 +145,103 @@ So the shorthand seems like it saves a lot of writing.
 However, if you're a beginner, you've got to be careful with it,
 because it's too easy to write down illegal expressions without noticing.
 
-#danger(title: [Danger: What happens when you play with fire])[
-  An unsuspecting student writes down the expression $mat(1,2,3;4,5,6) vec(7,8)$.
-  What would this expression mean?
-  Well, if we unwind the shorthand, it would have said this:
-
+For example, suppose
+an unsuspecting student writes down the expression $mat(1,2,3;4,5,6) vec(7,8)$.
+What would this expression mean?
+Well, if we unwind the shorthand, it would have said this:
+#quote[
   Let $T : RR^3 -> RR^2$ be defined by
   $T(bf(e)_1) = vec(1,4)$, $T(bf(e)_2) = vec(2,5)$, $T(bf(e)_3) = vec(3,6)$.
   Also, let $bf(v) = vec(7,8)$. Compute $T(bf(v))$.
-
-  But that doesn't make any sense.
-  The function $T$ accepts vectors in $RR^3$ as input.
-  But $vec(7,8)$ is a vector in $RR^2$.
-  So the student's expression can't be interpreted in a meaningful way.
 ]
+But that doesn't make any sense.
+The function $T$ accepts vectors in $RR^3$ as input.
+But $vec(7,8)$ is a vector in $RR^2$.
+So the student's expression can't be interpreted in a meaningful way.
 
-== Shorthand for $S compose T$: Matrix multiplication <sec-matrix-mult>
+== Shorthand for $S compose T$: multiplying two matrices
 
-Now, any time we have functions in math, we can _compose_ them.
-So let's play the same game with a pair of functions $S$ and $T$,
-and think about their composition $S compose T$.
-Imagine we got asked the following question:
-
+Next suppose we have two linear maps:
+$ T : RR^n -> RR^m #h(2em) " and " #h(2em) S : RR^m -> RR^p. $
+Then, as in @sec-lin-compose, we ought to be able to compose them.
+Here's an example with $m=n=2$ and $p=3$ to show you what I'm talking about.
 #ques[
   Let $T : RR^2 -> RR^2$ be a linear transform such that
   $ T( vec(1,0) ) = vec(1, 3) " and " T( vec(0,1) ) = vec(2, 4). $
   Then let $S : RR^2 -> RR^2$ be the linear transform such that
-  $ S( vec(1,0) ) = vec(5, 7) " and " S( vec(0,1) ) = vec(6, 8). $
+  $ S( vec(1,0) ) = vec(5, 7, 9) " and " S( vec(0,1) ) = vec(6, 8, 10). $
   Evaluate $S(T(vec(1, 0)))$ and $S(T(vec(0, 1)))$.
-]
+] <ques-mult-1234-5678>
 #soln[
   $
-  S(T(vec(1, 0))) = S(vec(1, 3)) = 1 vec(5,7) + 3 vec(6, 8) = vec(23, 31) \
-  S(T(vec(0, 1))) = S(vec(2, 4)) = 2 vec(5,7) + 4 vec(6, 8) = vec(34, 46). #qedhere
+  S(T(vec(1, 0))) = S(vec(1, 3)) = 1 vec(5,7,9) + 3 vec(6, 8, 10) = vec(23, 31, 39) \
+  S(T(vec(0, 1))) = S(vec(2, 4)) = 2 vec(5,7,9) + 4 vec(6, 8, 10) = vec(34, 46, 58). #qedhere
   $
 ]
 
-Now, $S compose T$ is _itself_ a function, so it makes sense to encode $S compose T$ as a matrix too,
-and we now know what it is:
+This of course means we can now compute $S(T(vec(a,b)))$ for any $a$ and $b$.
+
+However, as we saw in @sec-lin-compose, $S compose T$ is itself a linear map;
+hence, we can encode it too.
+In any case, due to @ques-mult-1234-5678, we know what $S compose T$ is on basis elements:
 $
-  S(T(vec(1, 0))) = vec(23, 31) " and "
-  S(T(vec(0, 1))) = vec(34, 46)
+  S(T(vec(1, 0))) = vec(23, 31, 39) " and "
+  S(T(vec(0, 1))) = vec(34, 46, 58)
   <==>
-  S compose T " encoded as " mat(23, 34; 31, 46).
+  S compose T " encoded as " mat(23, 34; 31, 46; 39, 58).
 $
 
-#defn[The shorthand $M N$][
-  Suppose that
-  - $T : RR^n -> RR^m$
+Now the idea is that if we are working with just encodings,
+in order to express $S compose T$,
+we just write the matrices for $S$ and $T$ next to each other, and call it a day.
+Here is the official shorthand rule:
 
+#defn[The shorthand $N M$][
+  Suppose that
+  - $T : RR^n -> RR^m$ is a linear map, encoded as the matrix $M$;
+  - $S : RR^m -> RR^p$ is a linear map, encoded as the matrix $N$.
+  Then $N M$ is shorthand for the matrix corresponding to the composed map $S compose T$.
 ]
 
+This one really needs to be spelled out.
+To compare with @ques-mult-1234-5678:
 
+#table(
+  columns: (70%, 30%),
+  align: left,
+  table.header([Full notation], [New shorthand]),
+  [
+    Let $T : RR^2 -> RR^2$ be defined by
+    $ T(bf(e)_1) = vec(1,3), #h(1em) T(bf(e)_2) = vec(2,4). $
+    Let $S : RR^2 -> RR^3$ be defined by
+    $ S(bf(e)_1) = vec(5,7,9), #h(1em) S(bf(e)_2) = vec(6,8,10). $
+    Compute $S(T(bf(e)_1))$ and $S(T(bf(e)_2))$.
+  ],
+  [
+    Compute $ mat(5,6;7,8;9,10) mat(1,2;3,4). $
+  ]
+)
+
+Let's do some practice.
+
+However, when written this way, you have to be _really_ careful.
+The shorthand is so compact it is _very common_ for beginners to accidentally screw it up.
+You have to pay attention to the following things:
+
+- The _codomain_ of $T$ must match the _domain_ of $S$ for $S compose T$ to make any sense.
+  Translated, this means the number of _columns_ of $S$ must equal the number of _rows_ of $T$.
+- The order is a little bit unnatural: in $S compose T$, you apply the map $T$ on the right _first_.
+  Accordingly, in the matrix shorthand $N M$, the matrix $M$ is the first to be used.
+
+#todo[warning]
+
+== Matrix multiplication <sec-matrix-mult>
+
+#todo[write out the high school recipe]
+
+== Example: trig addition formula
+
+== Example: matrix powers (reprise)
 
 == All the wrong ways to think about matrix multiplication
 

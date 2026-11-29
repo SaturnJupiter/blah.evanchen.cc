@@ -102,6 +102,18 @@ Let's make sure you understand this principle well.
   Find nonzero integers $a$, $b$, $c$ such that $T(⟨a,b,c⟩) = bf(0)$.
 ]
 
+== Composing linear maps <sec-lin-compose>
+
+#todo[write this]
+
+#propn[
+  If $T : V -> W$ and $S : W -> X$ are linear maps, then $S compose T : V -> X$ is a linear map.
+]
+
+== Example: repeatedly applying a map $T$
+
+#todo[write this]
+
 == Kernels and images
 
 Suppose $T : V -> W$ is a linear map.
@@ -192,6 +204,10 @@ as the following corollary:
 ] <thm-rank-nullity>
 (Some other textbooks use the word _nullity_ to refer to $dim ker T$, but we won't do so.)
 
+#todo[examples]
+
+== Full rank
+
 From @thm-linear-map-basis, we know $ rank(T) <= min(dim V, dim W). $
 We use the words "full rank" to mean "largest possible rank under @thm-linear-map-basis", that is:
 #defn[Full rank][
@@ -241,6 +257,7 @@ What does this have to do with rank? Because of this:
   The third item follows by putting the other two together.
 ]
 
+#todo[examples]
 
 == Example: Lagrange interpolation
 
@@ -282,6 +299,15 @@ says there is a unique line joining two points.
 ]
 
 == Exercises
+
+#todo[these exercises are probably still too abstract right now and should be concretized a bit]
+#todo[eigen exercise here might be good]
+
+#exer[
+  Let $V$ and $W$ be finite-dimensional vector spaces, with $n = dim V$ and $m = dim W$.
+  Show that the set of all linear maps from $V$ to $W$ is itself a vector space,
+  and calculate its dimension in terms of $m$ and $n$.
+]
 
 #exer[
   Let $V$ and $W$ be finite-dimensional vector spaces
