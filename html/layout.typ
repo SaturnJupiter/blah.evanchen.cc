@@ -89,6 +89,16 @@
   }),
 )
 
+/// Typst stores image sizes as `relative` (e.g. `60% + 0pt`, `0% + 311.81pt`);
+/// convert to CSS, or none for `auto`.
+#let _css-size(v) = {
+  if type(v) == relative {
+    if v.length == 0pt { repr(v.ratio) } else if v.ratio == 0% { repr(v.length) } else {
+      "calc(" + repr(v.ratio) + " + " + repr(v.length) + ")"
+    }
+  } else if type(v) in (ratio, length) { repr(v) } else { none }
+}
+
 /// Render chapter images as <img src="figures/..."> pointing at bundle assets.
 /// Chapters write root-relative "/figures/..." or "/media/...", so strip the leading "/".
 #let external-images(body) = {
@@ -96,10 +106,11 @@
     let src = if type(it.source) == str { it.source.trim("/", at: start, repeat: false) }
     if src != none and (src.starts-with("figures/") or src.starts-with("media/")) {
       let attrs = (src: src, alt: if it.alt == none { "" } else { it.alt }, loading: "lazy")
-      // Percentages and absolute lengths (e.g. 1.9cm) are both valid CSS as-is.
       let css = ()
-      if type(it.width) in (ratio, length) { css.push("width: " + repr(it.width)) }
-      if type(it.height) == length { css.push("height: " + repr(it.height)) }
+      let w = _css-size(it.width)
+      let h = _css-size(it.height)
+      if w != none { css.push("width: " + w) }
+      if h != none { css.push("height: " + h) }
       if css.len() > 0 { attrs.insert("style", css.join("; ")) }
       html.elem("img", attrs: attrs)
     } else { it }
@@ -125,12 +136,14 @@
 
 /// Typst's HTML export flattens `grid` into a bare <div> with no columns, so every cell
 /// stacks vertically. Emit a CSS grid instead, keeping the column count, per-column
-/// horizontal alignment, and gutters.
+/// horizontal alignment, and gutters. Column gutters can vary per column (e.g. pairing
+/// each image with its caption), which CSS `column-gap` can't express, so each one
+/// becomes right padding on the cells before it.
 #let css-grids(body) = {
   show grid: it => {
     let n = if type(it.columns) == int { it.columns } else { it.columns.len() }
     let pick(v, i) = if type(v) == array { if v.len() == 0 { none } else { v.at(calc.rem(i, v.len())) } } else { v }
-    let css-len(v) = if type(v) == length { repr(v) } else { "0.6em" }
+    let gap(v) = { let c = _css-size(v); if c == none { "0pt" } else { c } }
     let justify(a) = if a == none or type(a) == function { "center" } else {
       let x = if type(a) == alignment and a.axis() == "vertical" { none } else { a.x }
       if x == left or x == start { "start" } else if x == right or x == end { "end" } else { "center" }
@@ -141,14 +154,15 @@
       "justify-content: safe center",
       "overflow-x: auto",
       "align-items: center",
-      "column-gap: " + css-len(pick(it.column-gutter, 0)),
-      "row-gap: " + css-len(pick(it.row-gutter, 0)),
+      "row-gap: " + gap(pick(it.row-gutter, 0)),
     ).join("; ")
     html.elem("div", attrs: (class: "grid", style: style), {
       for (i, c) in it.children.enumerate() {
         let body = if c.func() == grid.cell { c.body } else { c }
-        let a = pick(it.align, calc.rem(i, n))
-        html.elem("div", attrs: (style: "justify-self: " + justify(a)), body)
+        let col = calc.rem(i, n)
+        let cell-style = "justify-self: " + justify(pick(it.align, col))
+        if col < n - 1 { cell-style += "; padding-right: " + gap(pick(it.column-gutter, col)) }
+        html.elem("div", attrs: (style: cell-style), body)
       }
     })
   }
