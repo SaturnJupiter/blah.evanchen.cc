@@ -146,7 +146,7 @@ that shows how you can think about how this.
 I'll even draw a cartoon of it to make sure you remember.
 
 #figure(
-  image("../figures/linmap-basis.svg", width: auto),
+  image("/figures/linmap-basis.svg", width: auto),
   caption: [The picture of a linear map $T : V -> W$ in a convenient basis.],
 ) <fig-linmap-basis>
 

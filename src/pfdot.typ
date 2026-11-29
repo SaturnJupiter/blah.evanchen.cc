@@ -23,7 +23,7 @@ when we draw them as arrows emanating from the origin.
 Hence $bf(v) - bf(u)$ is a vector pointing from $A$ to $B$.
 
 #figure(
-  image("../figures/appendix-dotpf-loc.svg", width: auto),
+  image("/figures/appendix-dotpf-loc.svg", width: auto),
   caption: [We use the law of cosines on triangle $A B C$ together with
     three applications of @eqn-dot-sq to show the geometric definition of dot product.],
 ) <fig-appendix-dotpf-loc>
@@ -72,7 +72,7 @@ Then we want to show that the projection of $bf(v)$ onto $bf(u)$ has length $x a
 See @fig-appendix-dotpf-proj.
 
 #figure(
-  image("../figures/appendix-dotpf-proj.svg", width: 75%),
+  image("/figures/appendix-dotpf-proj.svg", width: 75%),
   caption: [Proof that the dot product is given by the projection],
 ) <fig-appendix-dotpf-proj>
 
