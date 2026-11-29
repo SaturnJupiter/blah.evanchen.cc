@@ -67,6 +67,9 @@
 #include "src/matrices.typ"
 #pagebreak()
 
+#include "src/rank.typ"
+#pagebreak()
+
 #include "src/dets.typ"
 #pagebreak()
 

@@ -310,6 +310,9 @@ $
     a_(m 1), a_(m 2), ..., a_(m n)
   ).
 $
+(Notice that annoyingly, the two displays get flip-flopped in the typesetting.
+In the system of equations, $a_(m 1)$, shows up in the _upper-right_,
+but it corresponds to the _bottom-left_ entry of the matrix.)
 
 We haven't really done anything new here.
 The point is just that if we have general vector spaces $V$ and $W$,
