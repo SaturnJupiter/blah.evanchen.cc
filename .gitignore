@@ -4,3 +4,6 @@ figures/lights-out/*.svg
 
 **.xcf
 .last-sync
+html/main.typ
+html/_site/
+.wrangler/
