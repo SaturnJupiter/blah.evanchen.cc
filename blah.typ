@@ -70,9 +70,6 @@
 #include "src/dets.typ"
 #pagebreak()
 
-#include "src/numfield.typ"
-#pagebreak()
-
 #part[Phase III --- Systems of equations]
 #include "src/echelon.typ"
 #pagebreak()

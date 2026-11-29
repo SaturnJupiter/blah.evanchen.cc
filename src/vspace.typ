@@ -351,6 +351,18 @@ We can thus finally define "dimension".
   it doesn't depend on which basis we choose.)
 ]
 
+#tip[
+  *The dimension of a vector space is the most important number associated to that vector space*.
+  If you meet a new vector space, and you want to get to know it,
+  the first thing you should ask for is its dimension.
+
+  To draw an analogy, suppose your aunt or uncle walks up to you and asks
+  if you'd be willing to help tutor your cousin in school math.
+  The first question you might ask is, "what grade is the student in?",
+  because tutoring a 5th grader in math versus a 11th grader is totally different.
+  The dimension of a vector space should be treated with that same level of interest.
+]
+
 #rmk[We agree $0$-dimensional means only the zero vector][
   The case $dim V = 0$ can be confusing if you're too pedantic,
   so let's just agree on the following conventions:

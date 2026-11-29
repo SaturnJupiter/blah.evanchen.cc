@@ -237,140 +237,86 @@ You have to pay attention to the following things:
 
 == Matrix multiplication <sec-matrix-mult>
 
-#todo[write out the high school recipe]
+At this point, we can spell out the procedure for multiplying two matrices.
 
-== Example: trig addition formula
+#todo[write the standard recipe]
 
-== Example: matrix powers (reprise)
-
-== All the wrong ways to think about matrix multiplication
-
-This shows why our definition of matrix as the _encoding_
-of a linear function is better than what many of you have seen.
-In high school, the recipe for matrix multiplication
+Most linear algebra books will start you off with this as the _definition_,
+which I think is a mistake.
+Our definition of matrix as the _encoding_ of a linear function is better.
+In many high schools, the recipe for matrix multiplication
 is provided as an unnatural definition:
 "here is this contrived rule about taking products of columns and rows, trust me bro".
 However, for us, the recipe is a _theorem_:
 we can _derive_ how to get the encoding of $S compose T$
 given the encodings of $S$ and $T$.
 
-#digression[
-  As an aside, this should explain why matrix multiplication is associative but not commutative:
-
-  - Because #link("https://w.wiki/BAHh")[function composition is associative],
-    so is matrix multiplication.
-  - Because function composition is _not_ commutative in general,
-    matrix multiplication isn't either.
-]
-
 /*
-== General discussion, for any basis
+As an aside, this should explain why matrix multiplication is associative but not commutative:
 
-Let's go back to modern language,
-where we work with finite-dimensional spaces,
-and any basis of the spaces (rather than a fixed basis like in the previous section).
+- Because #link("https://w.wiki/BAHh")[function composition is associative],
+  so is matrix multiplication.
+- Because function composition is _not_ commutative in general,
+  matrix multiplication isn't either.
+*/
 
-Pick a finite-dimensional vector space $V$ with _some_ basis $bf(v)_1$, ..., $bf(v)_m$
-and a vector space $W$ with basis $bf(w)_1$, ..., $bf(w)_n$.
-Suppose I have a map $T : V -> W$ and I want to tell you what $T$ is.
-It would be awfully inconsiderate of me to try and tell you what $T(bf(v))$
-is at every point $bf(v)$.
-But we saw I only have to tell you what $T(bf(v)_1)$, ..., $T(bf(v)_m)$ are,
-because from there you can work out
-$T(a_1 bf(v)_1 + dots.c + a_m bf(v)_m)$ for yourself:
-$ T(a_1 bf(v)_1 + dots.c + a_m bf(v)_m) = a_1 T(bf(v)_1) + dots.c + a_m T(bf(v)_m). $
-Since the $bf(v)_i$ are a basis, that tells you all you need to know about $T$.
-#example(title: [Extending linear maps])[
-  Let $V = {a x^2 + b x + c | a, b, c in RR}$.
-  Then $T(a x^2 + b x + c) = a T(x^2) + b T(x) + c T(1)$.
+#todo[write out the high school recipe]
+
+== Example: trig addition formula
+
+== Example: matrix powers (reprise)
+
+== General vector spaces
+
+Let's return to the generality of $T : V -> W$, where $V$ and $W$
+are any finite-dimensional vector spaces.
+Suppose further we agree on some particular choice of basis
+$bf(v)_1$, ..., $bf(v)_n$ for the domain
+and $bf(w)_1$, ..., $bf(w)_m$ for the codomain.
+Then we can write a matrix in the obvious way:
+
+#defn[
+  Let $T : V -> W$ be a linear map of vector spaces.
+  Consider a basis $bf(v)_1$, ..., $bf(v)_n$ of $V$
+  and a basis $bf(w)_1$, ..., $bf(w)_m$ of $W$.
+  The matrix encoding of $T$ with respect to $(bf(v)_i)$ and $(bf(w)_i)$
+  is the $m times n$ array $M$ defined by writing
+  $
+    M = underbrace(
+      mat(
+        bar.v, bar.v, , bar.v;
+        T(bf(v)_1), T(bf(v)_2), dots.c, T(bf(v)_n);
+        bar.v, bar.v, , bar.v
+      ),
+      m "columns"
+    ) lr(}, size:#4em) script(n "rows").
+  $
+  Here the $i$th column is the $m$ coefficients of $T(bf(v)_i)$
+  expressed in the basis $(bf(w)_i)$, from top to bottom.
 ]
 
-Now I can even be more concrete.
-I could tell you what $T(bf(v)_1)$ is, but seeing as I have a basis of $W$,
-I can actually just tell you what $T(bf(v)_1)$ is in terms of this basis.
-Specifically, there are unique $a_(11), a_(21), ..., a_(n 1) in RR$ such that
-$ T(bf(v)_1) = a_(11) bf(w)_1 + a_(21) bf(w)_2 + dots.c + a_(n 1) bf(w)_n. $
-So rather than telling you the value of $T(bf(v)_1)$ in some abstract space $W$,
-I could just tell you what $a_(11)$, $a_(21)$, ..., $a_(n 1)$ were.
-Then I'd repeat this for $T(bf(v)_2)$, $T(bf(v)_3)$, all the way up to $T(bf(v)_m)$,
-and that would tell you everything you need to know about $T$.
-
-That's where the matrix $T$ comes from!
-It's a concise way of writing down all $m n$ numbers
-I need to tell you.
-
-To be explicit, the matrix for $T$ is defined as the array
+We can rewrite this definition more explicitly as follows.
+Suppose we have
+$ T(bf(v)_1) &= a_11 bf(w)_1 + a_21 bf(w)_2 + ... + a_(m 1) bf(w)_m \
+  T(bf(v)_2) &= a_12 bf(w)_1 + a_22 bf(w)_2 + ... + a_(m 2) bf(w)_m \
+  &dots.v \
+  T(bf(v)_n) &= a_(1 n) bf(w)_1 + a_(2 n) bf(w)_2 + ... + a_(m n) bf(w)_n. $
+Then we set the encoding as the matrix
 $
-  T &= underbrace(
-    mat(
-      bar.v, bar.v, , bar.v;
-      T(bf(v)_1), T(bf(v)_2), dots.c, T(bf(v)_m);
-      bar.v, bar.v, , bar.v
-    ),
-    m "columns"
-  ) lr(}, size: #300%) n "rows" \
-  &= mat(
-    a_(11), a_(12), dots.c, a_(1 m);
-    a_(21), a_(22), dots.c, a_(2 m);
+  M = mat(
+    a_(11), a_(12), ..., a_(1 n);
+    a_(21), a_(22), ..., a_(2 n);
     dots.v, dots.v, dots.down, dots.v;
-    a_(n 1), a_(n 2), dots.c, a_(n m)
+    a_(m 1), a_(m 2), ..., a_(m n)
   ).
 $
-To drive this point home,
-#idea[
-  A matrix is the laziest possible way to specify
-  a linear map from $V$ to $W$.
-]
 
-#example(title: [An example of a matrix])[
-  Here is a concrete example in terms of a basis.
-  Let $V = RR^3$ with basis $bf(v)_1$, $bf(v)_2$, $bf(v)_3$
-  and let $W = RR^2$ with basis $bf(w)_1$, $bf(w)_2$.
-  If I have $T : V -> W$
-  then uniquely determined by three values, for example:
-  $
-    T(bf(v)_1) &= 4 bf(w)_1 + 7 bf(w)_2 \
-    T(bf(v)_2) &= 2 bf(w)_1 + 3 bf(w)_2 \
-    T(bf(v)_3) &= bf(w)_1
-  $
-  The columns then correspond to $T(bf(v)_1)$, $T(bf(v)_2)$, $T(bf(v)_3)$:
-  $ T = mat(4, 2, 1; 7, 3, 0) $
-]
+We haven't really done anything new here.
+The point is just that if we have general vector spaces $V$ and $W$,
+and we want to use matrix encoding for a map $T : V -> W$,
+we first pick a basis for each space and then treat $V$ and $W$ like we did $RR^n$ and $RR^m$.
 
-#example(title: [An example of a matrix after choosing a basis])[
-  We again let $V = {a x^2 + b x + c}$
-  be the vector space of polynomials of degree at most $2$.
-  We fix the basis $1$, $x$, $x^2$ for it.
-
-  Consider the "evaluation at $3$" map,
-  a map $V -> RR$.
-  We pick $1$ as the basis element of the RHS;
-  then we can write it as a $1 times 3$ matrix
-  $ mat(1, 3, 9) $
-  with the columns corresponding to $T(1)$, $T(x)$, $T(x^2)$.
-]
-
-From here you can actually work out for yourself
-what it means to multiply two matrices.
-Suppose we have picked a basis for three spaces $U$, $V$, $W$.
-Given maps $T : U -> V$ and $S : V -> W$,
-we can consider their composition $S compose T$, i.e.
-$ U stretch(->)^T V stretch(->)^S W. $
-Matrix multiplication is defined exactly so that the matrix $S T$
-is the same thing we get from interpreting the composed function $S compose T$ as a matrix,
-as we saw last section.
-
-In particular, since function composition is associative,
-it follows that matrix multiplication is as well.
-
-This means you can define concepts like the determinant or the trace of a matrix
-both in terms of an "intrinsic" map $T : V -> W$
-and in terms of the entries of the matrix.
-Since the map $T$ itself doesn't refer to any basis,
-the abstract definition will imply that the numerical definition
-doesn't depend on the choice of a basis.
-
-*/
+#todo[examples with $PP_n$]
 
 == Exercises
 

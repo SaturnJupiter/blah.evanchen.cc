@@ -93,7 +93,7 @@ This book will only consider four kinds of fields as the base field of a vector 
 
 - $RR$, the real numbers, of course.
 - $CC$, the complex numbers, as we mentioned in the last section.
-- $QQ$, the rational numbers. Used only in the optional chapter @ch-numfield.
+- $QQ$, the rational numbers. Used only in @sec-norms and a few scattered optional exercises.
 - $FF_2$, the integers modulo $2$. Used only in the optional chapter @ch-lights-out.
 
 == $star.filled$ Vector spaces over $QQ$
@@ -103,7 +103,7 @@ However, the tradition is to say "$QQ$-vector space" rather than "rational vecto
 As before, this change works fine.
 But the examples can feel quite different; these types of vector spaces come up in number theory.
 
-We will only use $QQ$-vector spaces in the optional chapter @ch-numfield.
+A few scattered optional exercises, and @sec-norms, will use this.
 
 == $star.filled$ Vector spaces over $FF_2$
 

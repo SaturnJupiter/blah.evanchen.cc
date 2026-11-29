@@ -439,7 +439,7 @@ Again, we will have to defer the proof to @ch-pfwedge.
 
 In all these exercises, you should assume @thm-wedge-basis.
 
-#todo[some numerical examples]
+#todo[some numerical examples, e.g. "find the volume of this parallelepiped"]
 
 #exerstar[
   For a field trip, $n$ kindergarteners sit in on a college lecture, each holding a name tag.

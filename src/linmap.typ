@@ -183,16 +183,18 @@ I'll even draw a cartoon of it to make sure you remember.
 
 == Rank <sec-rank>
 
-In Phase I, you probably figured out the most important number
-to know about each vector space was its dimension.
-Similarly, the most important number about a linear map is its _rank_:
-that's the number $k$ in @thm-linear-map-basis and @fig-linmap-basis.
+The number $k$ in @thm-linear-map-basis and @fig-linmap-basis has a special name:
 
 #defn[Rank][
   Let $T : V -> W$ be a linear map between finite-dimensional vector spaces.
   The *rank* of $T$ is defined as
   $ rank(T) := dim im T. $
+]
 
+#tip[
+  Remember how the dimension of a vector space is its most important number?
+  Rank plays a similar role:
+  *the rank is the most important number associated to a linear map*.
 ]
 
 Using this term, we could rephrase the conclusion $dim ker T = n-k$ in @thm-linear-map-basis
