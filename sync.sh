@@ -10,3 +10,6 @@ make all
 [[ -e blah.pdf ]]
 
 rclone copyto -v --progress blah.pdf web:textbooks/blah.pdf
+#
+# Records the commit that was last deployed
+git rev-parse HEAD >.last-sync

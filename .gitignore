@@ -3,3 +3,4 @@ figures/*.svg
 figures/lights-out/*.svg
 
 **.xcf
+.last-sync
