@@ -241,7 +241,7 @@ $
   bf(e)_1 := vec(1,0,dots.v,0), #h(1em)
   bf(e)_2 := vec(0,1,dots.v,0), #h(1em)
   ..., #h(1em)
-  bf(e)_n := vec(0,0,dots.v,n).
+  bf(e)_n := vec(0,0,dots.v,1).
 $
 
 For the zero vector, we use the notation $bf(0)$.
