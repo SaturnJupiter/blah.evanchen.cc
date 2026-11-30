@@ -30,7 +30,7 @@ but otherwise be rather boring.
 ]
 
 #exer[
-  Show that the subspaces in the previous example have dimension $2$, $2$, $1$, respectively.
+  Show that the subspaces in the previous example have dimension $2$, $2$, $2$, $1$, respectively.
 ]
 
 #example(title: [Example: Subspaces of $RR^n$])[
