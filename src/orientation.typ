@@ -178,7 +178,7 @@ A lot of them think of a vector space as just $RR^n$, or at best subspaces of $R
 and mention the idea of a general vector space as a small aside.
 We won't do so; our vector spaces will be abstract from the beginning.
 
-== An roadmap of this book <sec-roadmap>
+== A roadmap of this book <sec-roadmap>
 
 This book is divided into five phases.
 
