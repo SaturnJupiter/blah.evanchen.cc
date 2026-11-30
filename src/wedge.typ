@@ -1,5 +1,4 @@
 #import "@local/evan:1.0.0":*
-#let Lam = $inline(scripts(and.big))$
 
 = Wedge products <ch-wedge>
 
