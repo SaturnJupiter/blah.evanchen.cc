@@ -359,7 +359,7 @@ We can thus finally define "dimension".
   To draw an analogy, suppose your aunt or uncle walks up to you and asks
   if you'd be willing to help tutor your cousin in school math.
   The first question you might ask is, "what grade is the student in?",
-  because tutoring a 5th grader in math versus a 11th grader is totally different.
+  because tutoring a 5th grader versus a 11th grader is totally different.
   The dimension of a vector space should be treated with that same level of interest.
 ]
 
