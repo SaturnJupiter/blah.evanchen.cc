@@ -15,7 +15,7 @@ We'll start with the following definition, which is actually a white lie.
     If $bf(v)$ is in $V$ and $c$ is a real number, then $c dot bf(v)$ is in $V$.
 
   The elements of $V$ are then referred to as "vectors".
-]
+] <defn-provisional-vspace>
 
 I say this is a white lie because I haven't actually defined "addition"
 $bf(v)+bf(w)$ or "scaling" yet.
@@ -369,8 +369,8 @@ We can thus finally define "dimension".
 
   - We always require vector spaces $V$ to have at least one vector
     (denoted $bf(0)$), no matter what.
-  - A space is zero-dimensional if and only if $bf(0)$ is the _only_ vector in $V$,
-    i.e. $V$ has no nonzero vectors in it.
+  - A space is zero-dimensional if and only if $bf(0)$ is the _only_ vector in $V$.
+    You can draw $V$ as just a single dot if you like.
   - In that case the basis of $V$ is the empty set.
 ]
 

@@ -59,7 +59,6 @@
   _shell(none, prev, next, {
     html.elem("header", attrs: (class: "titleblock"), {
       html.elem("h1", site-title)
-      html.elem("p", attrs: (class: "subtitle"))[Notes from Duke's Math 221D course in spring 2027]
       html.elem("p", attrs: (class: "author"))[Evan Chen]
     })
     html.elem("div", attrs: (class: "buttons"), {

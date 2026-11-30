@@ -10,7 +10,6 @@
 
 #show: evan.with(
   title: [Basic Linear Algebra Handbook],
-  subtitle: [Notes from Duke's Math 221D in spring 2027],
   author: "Evan Chen",
   date: datetime.today(),
   report-style: true,
