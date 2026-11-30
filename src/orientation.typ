@@ -65,22 +65,22 @@ where the numbers have been chosen randomly#footnote[Just kidding they're actual
   [
     $
       31 a + 41 b + 59 c &= 26 \
-      53 a + 89 b + 79 c &= 32
+      53 a + 58 b + 97 c &= 93
     $
   ],
   [
     $
-      38 p + 46 q + 26 r &= 43 \
-      38 p + 32 q + 79 r &= 50 \
-      28 p + 84 q + 19 r &= 71
+      23 p + 84 q + 62 r &= 64 \
+      33 p + 83 q + 27 r &= 95 \
+      2 p + 88 q + 41 r &= 97
     $
   ],
   [
     $
-      69 x + 39 y + 93 z &= 75 \
-      10 x + 58 y + 20 z &= 97 \
-      49 x + 44 y + 59 z &= 23 \
-      7 x + 81 y + 64 z &= 6
+      16 x + 93 y + 99 z &= 37 \
+      51 x + 5 y + 82 z &= 9 \
+      74 x + 94 y + 45 z &= 92 \
+      30 x + 78 y + 16 z &= 40
     $
   ]
 )
@@ -90,9 +90,9 @@ If you follow what you learned in high school algebra
 However, even before reaching for paper and pencil,
 you may already know what you _expect_ to happen:
 
-1. There are fewer variables than equations, so _very likely_ there will be infinitely many solutions.
+1. There are more variables than equations, so _very likely_ there will be infinitely many solutions.
 2. The number of variables matches the number of equations, so _very likely_ there will be exactly one solution.
-3. There are more variables than equations, so _very likely_ there will be no solutions at all.
+3. There are fewer variables than equations, so _very likely_ there will be no solutions at all.
 
 At the moment, you probably don't have a way to say exactly what "very likely" means,
 or exactly why you already have these suspicions.
