@@ -3,11 +3,10 @@
 = Rank
 
 Remember how the dimension of a vector space is its most important number?
-Rank plays a similar role:
+For a linear map, the _rank_, which we define in this chapter, plays a similar role:
 #tip[
-  *The rank is the most important number associated to a linear map*.
+  The rank is the most important number associated to a linear map.
 ]
-This chapter will define rank.
 
 Note that in this chapter and the next chapter,
 *we use matrices only to make examples more concrete*;
@@ -70,7 +69,7 @@ I'll even draw a cartoon of it to make sure you remember.
   Then extend it to a basis $bf(v)_1$, ..., $bf(v)_n$ of $V$.
 
   I claim that $bf(w)_1 = T(bf(v)_1)$, $bf(w)_2 = T(bf(v)_2)$,
-  ..., $bf(w)_k = T(bf(v)_k)$ are linearly dependent.
+  ..., $bf(w)_k = T(bf(v)_k)$ are linearly independent.
   Indeed, if there was some linear dependence between them, we would get
   $ bf(0) = sum_(i=1)^k a_i T(bf(v)_i)
     = T( sum_(i=1)^k a_i bf(v)_i ) $

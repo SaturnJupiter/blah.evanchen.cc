@@ -234,22 +234,17 @@ In @fig-wedge-distrib1 we illustrate what the distributivity axiom
 $ bf(v)_1 and bf(w) + bf(v)_2 and bf(w) = (bf(v)_1 + bf(v)_2) and bf(w) $
 is saying:
 the two shaded areas in the left figure sum to the one on the right.
-You can verify this is true in a couple ways.
-If you think the area of a parallelogram as base times height,
-then using the $bf(w)$ as a base proves it.
-Alternatively, you can cut the little triangle in the bottom
-(formed by $bf(0)$, $bf(v)_1$ and $bf(v)_1+bf(v)_2$) and slide it upwards.
-
-You can verify this is true in a couple ways.
-If you think the area of a parallelogram as base times height,
-then using the $bf(w)$ as a base proves it.
-Alternatively, you can cut the little triangle in the bottom
-(formed by $bf(0)$, $bf(v)_1$ and $bf(v)_1+bf(v)_2$) and slide it upwards.
 
 #figure(
   image("/figures/wedge-distrib1.svg", width: auto),
   caption: [The blue regions and the green one have the same area.],
 ) <fig-wedge-distrib1>
+
+You can verify this is true in a couple ways.
+If you think the area of a parallelogram as base times height,
+then using the $bf(w)$ as a base proves it.
+Alternatively, you can cut the little triangle in the bottom
+(formed by $bf(0)$, $bf(v)_1$ and $bf(v)_1+bf(v)_2$) and slide it upwards.
 
 Truthfully, we probably want to think a bit about cases because of the signed areas.
 For example, @fig-wedge-distrib2 shows another way to draw the picture.
@@ -318,7 +313,7 @@ So the strange definition of $bf(a) times bf(b)$ you might have seen in past sch
 is actually just the wedge product with the $and$ symbols being suppressed,
 by exploiting the fact that $binom(3,2)$ happens to also be $3$.
 
-However, thinking via $Lam^2 RR^3$ instead has a few advantages over the one above:
+However, thinking via $Lam^2 RR^3$ instead has a few advantages over this cross product:
 
 - The wedge product works in any vector space, whereas the cross product only works in $RR^3$.
 - The wedge product does not intrinsically rely on the choice of basis.

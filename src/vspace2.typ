@@ -29,10 +29,8 @@ everything we did before carries over with no change.
   - *Addition axiom*:
     If $bf(v)$ and $bf(w)$ are in $V$, so is $bf(v) + bf(w)$.
   - *Scaling axiom*:
-    If $bf(v)$ is in $V$ and $z in CC$, then $z dot bf(v)$ is in $V$.
+    If $bf(v)$ is in $V$ and $c in CC$, then $z dot bf(v)$ is in $V$.
 ]
-
-(We've changed the letter $c$ to $z$ to emphasize $z$ is now a complex number.)
 
 That's all. End of story.
 Scroll through the last however many pages if you don't believe me.
@@ -169,7 +167,7 @@ so we can actually write these more concretely.
 ]
 
 #exer[
-  We let $QQ(sqrt(2))$ denote the set of numbers of the form $a + b sqrt 2$,
+  We let $QQ(sqrt(2))$ denote the set of numbers of the form $a + b sqrt(2)$,
   where $a$ and $b$ can be any rational numbers.
 
   - Show that $QQ(sqrt(2))$ is a two-dimensional $QQ$-vector space.
