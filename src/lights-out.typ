@@ -254,7 +254,7 @@ and then we're done.
 
   - If the $1$ is on an "edge" (2,4,6,8), use @exer-one-light once.
   - If the $1$ is on an "corner" (1,3,7,9), use @exer-one-light twice.
-  - If the $1$ is the "center" (5), use the @exer-one-light times.
+  - If the $1$ is the "center" (5), use @exer-one-light 4 times.
 
   Conclude that $bf(m)_1$, ..., $bf(m)_9$ are indeed spanning.
 ]
