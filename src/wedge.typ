@@ -230,6 +230,9 @@ has to correspond to what you think of as the area of the parallelogram.#footnot
 
 === Distributive axiom: corresponds to parallelogram addition
 
+#todo[this probably needs better motivation, one way is to interpret via height to $bf(w)$]
+#todo[consider moving this after the other two axioms]
+
 In @fig-wedge-distrib1 we illustrate what the distributivity axiom
 $ bf(v)_1 and bf(w) + bf(v)_2 and bf(w) = (bf(v)_1 + bf(v)_2) and bf(w) $
 is saying:
