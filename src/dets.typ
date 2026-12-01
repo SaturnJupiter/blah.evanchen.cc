@@ -47,7 +47,7 @@ Suppose $V$ is finite-dimensional, with $n = dim V$.
 Then $Lam^n V$ should be a space of dimension $binom(n, n) = 1$,
 i.e. it's a one-dimensional space.
 But we know that _a linear map from $RR$ to $RR$ is just multiplication by a constant_.
-Hence $and.big^n(T)$ is multiplication by some constant.
+Hence $Lam^n T$ is multiplication by some constant.
 #defn[Determinant][
   Let $T : V -> V$, where $n = dim V$.
   Then $Lam^n T$ is multiplication by a constant $c$;
